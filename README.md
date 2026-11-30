@@ -120,6 +120,7 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 - 参考にするのは実在するアプリだけです。テンプレート配布サイト、コンセプト作品、AI生成のショーケースは参考にしません。
 - 撮影用のブラウザは `--isolated` で起動し、利用者の端末のデータには触れません。空状態しか撮れない画面は、`project.md` の「データの準備」に撮影用のデータの入れ方を書けます。
 - `/ui-review` は明示的に呼んだときだけ動きます（`disable-model-invocation: true`）。
+- `/opsx:propose`（と `openspec-propose` スキル）は、change を作る前に `grilling`（`/grill-me` の本体）で計画を詰めるよう手順 1b を追記しています。これは OpenSpec が生成したファイルへの手作業の変更なので、`openspec update` で再生成したときは同じ手順を入れ直してください。
 
 ## ライセンス
 

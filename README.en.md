@@ -120,6 +120,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
 - `/ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
+- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
 
 ## License
 
