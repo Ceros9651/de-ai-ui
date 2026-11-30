@@ -8,7 +8,7 @@ Rounded cards everywhere, icons and emoji on every label, purple-to-blue gradien
 
 Running `/ui-review <screen>` does the following:
 
-1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports up to 5 issues, most important first.
+1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, most important first, with no cap on the count.
 2. For each issue, offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option, a preview, and the impact on other screens; "leave as is" is always an option).
 3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it.
@@ -107,7 +107,7 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
 ## Design decisions
 
 - Subagents cannot ask the user questions, so analysis (`ui-reviewer`) and consultation (AskUserQuestion in the main conversation) are separated.
-- At most 5 issues per review. The rest are summarized and can be left for the next review.
+- There is no cap on the number of issues. A single review consults you on all of them, and every adopted fix goes into one change (nothing is deferred to a later review).
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
 - `/ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
