@@ -8,12 +8,12 @@
 
 `/ui-review <画面名>` を実行すると、次の流れで進みます。
 
-1. 画面のコードと実際の画面（Playwright のスクショと計測値）を突き合わせて、見つかった問題を件数の上限なく、重要度順にすべて指摘する
-2. 指摘ごとに、実在アプリの手法を参考にした修正案を2〜3個、選択式で相談する（推奨案・プレビュー・影響範囲付き。「そのままにする」も選べる）
+1. 画面のコードと実際の画面（Playwright のスクショと計測値）を突き合わせて、見つかった問題を件数の上限なく、すべて指摘する。計測値は各カテゴリの数値の閾値で機械的に判定し、閾値を超えた項目は必ず検討する。各指摘には重大度スコア（影響範囲・ファーストビュー・操作の妨げを各0〜3点、合計0〜9）と確信度（高/中/低）が付き、重大度の高い順に並ぶ
+2. 指摘ごとに（重大度の高い順に、`【重大度 7/9・確信度 高】` のような表示付きで）、実在アプリの手法を参考にした修正案を2〜3個、選択式で相談する（推奨案・プレビュー・影響範囲付き。「そのままにする」も選べる）
 3. 採用した案を変更計画として起票する（OpenSpec の change、または `docs/ui-reviews/` の proposal / tasks）
 4. 採用した方針を `docs/design-principles.md` に一行ルールとして溜め、次回のレビューと新しい画面づくりに引き継ぐ
 
-実装した後は、`/ui-review --verify <change名>` で Before/After のスクショを比べ、タスクごとに直っているかを判定します。計測は同梱の固定スクリプトで行い、結果を change の `screenshots/` に `before-metrics.json` / `after-metrics.json` として保存するので、角丸・影・余白の種類・コントラストなどの Before/After の差分も表で載ります。修正で新たに生まれた「AIっぽさ」や副作用（はみ出し、コントラスト、タップ領域など）も確かめます。
+実装した後は、`/ui-review --verify <change名>` で Before/After のスクショを比べ、タスクごとに直っているかを判定します。計測は同梱の固定スクリプトで行い、結果を change の `screenshots/` に `before-metrics.json` / `after-metrics.json` として保存するので、角丸・影・余白の種類・コントラストなどの Before/After の差分と、After でまだ超えている閾値も表で載ります。修正で新たに生まれた「AIっぽさ」や副作用（はみ出し、コントラスト、タップ領域など）も確かめます。
 
 判断の基準は「装飾を剥がすこと」ではなく、**情報の重みと操作の流れに合っているか**です。装飾を消しただけで使いにくくなる案は出しません。
 
@@ -27,7 +27,7 @@
 | 均一な余白と中央寄せ | どこも同じ余白、数値の中央寄せ、結論がスクロールしないと見えない   |
 | 方針違反             | `docs/design-principles.md` に溜めたルールに反している箇所         |
 
-基準の詳細は [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) にあります。
+基準の詳細（カテゴリごとの閾値、重大度と確信度の付け方）は [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) にあります。
 
 ## 必要なもの
 
@@ -105,11 +105,11 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
   agents/ui-reviewer.md              分析担当のサブエージェント（コード読解・スクショ・計測・案作成。編集しない）
   skills/ui-review/
     SKILL.md                         /ui-review の流れ（設定・相談・起票・検証）
-    anti-patterns.md                 検出基準（4カテゴリ＋方針違反）
+    anti-patterns.md                 検出基準（4カテゴリ＋方針違反。数値の閾値、重大度と確信度の基準）
     references.md                    厳選した参考アプリ（初回に候補から選んで登録）
     templates/project.md             プロジェクト設定のひな形（初回に project.md として埋める）
     fixtures/measure.js              固定の計測スクリプト（表示中の要素だけを件数と面積で集計。コントラスト比も測る）
-    fixtures/metrics.mjs             計測値（metrics JSON）の結合と Before/After の差分表
+    fixtures/metrics.mjs             計測値（metrics JSON）の結合、Before/After の差分表、閾値の判定（judge）
     templates/design-principles.md   デザイン方針ファイルのひな形
   skills/grill-me/                   /grill-me の入口（grilling を呼ぶだけ。mattpocock/skills から無改変で取り込み）
   skills/grilling/                   質問攻めで計画を詰める本体（同上。SOURCE.md に取り込み元のコミット）

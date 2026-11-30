@@ -35,15 +35,15 @@
 | G2 | グラデ・影 | `boxShadow.count >= 5` または `boxShadow.areaRatio >= 0.30` | `count` が 4、または `areaRatio` が 0.24 以上 |
 | G3 | グラデ・影 | `backdropFilter.count >= 1` | なし |
 | G4 | グラデ・影 | `contrast.failing.count >= 1` | なし |
-| S1 | 余白・中央寄せ | `spacing.padding.kinds <= 2`（padding を持つ要素が3つ以上）、または `spacing.gap.kinds <= 1`（gap を持つ要素が3つ以上） | `kinds` が上限+1 |
-| S2 | 余白・中央寄せ | padding の値のうち最大の `areaRatio` ÷ padding の `areaRatio` の合計 `>= 0.60` | 0.48 以上 |
+| S1 | 余白・中央寄せ | `spacing.padding.kinds <= 2`（`spacing.padding.values` の count の合計が 3 以上のとき）、または `spacing.gap.kinds <= 1`（`spacing.gap.values` の count の合計が 3 以上のとき） | `kinds` が上限+1 |
+| S2 | 余白・中央寄せ | `spacing.padding.values` の最大の `areaRatio` ÷ `areaRatio` の合計 `>= 0.60` | 0.48 以上 |
 | S3 | 余白・中央寄せ | `textAlignCenter.center.areaRatio / textAlignCenter.textElements.areaRatio >= 0.50` | 0.40 以上 |
-| S4 | 余白・中央寄せ | `typography.fontSize.kinds <= 3`（文字要素が1つ以上） | `kinds` が 4 |
+| S4 | 余白・中央寄せ | `typography.fontSize.kinds <= 3`（`textAlignCenter.textElements.count >= 1` のとき） | `kinds` が 4 |
 | S5 | 余白・中央寄せ | `firstView.items` に h1 / h2 があり、そのどれも `inFirstView` でない | なし |
 
 - 「手前」は、`>=` の条件なら閾値の8割以上、`<=` の条件なら上限+1。0/1 の判定（絵文字・グラデ・すりガラス・コントラスト・S5）には手前を設けない。
 - 「かつ」の条件は、すべての部分が「超え」なら超え、すべての部分が「超え」か「手前」でどれかが「手前」なら手前。「または」の条件は、どれかが超えなら超え、そうでなくどれかが手前なら手前。
-- 判定に必要な値が無い・分母が0（例: 文字要素が0、h1/h2 が1つも無い、padding を持つ要素が3つ未満）のときは「対象外」とする。
+- 判定に必要な値が無い・分母が0（例: 文字要素が0、h1/h2 が1つも無い、padding の値の count の合計が3未満）のときは「対象外」とする。measure.js は padding の値ごとに要素を数えるため、count の合計は「padding を持つ要素の数」以上になる（近似として使う）。
 - R1 の 0.30 は PBI の例（40%）より厳しめにした（グリル時のユーザー判断）。ほかは推奨値。値はグリルで合意したもので、実画面での較正は今回行わない（Risks 参照）。
 - 採らなかった案: 見出しの数と SVG の数を比べる → measure.js に見出しの総数が無い。measure.js を変えると VERSION が上がり、既存の Before と比べられなくなるため、文字要素の数を分母にした。
 
