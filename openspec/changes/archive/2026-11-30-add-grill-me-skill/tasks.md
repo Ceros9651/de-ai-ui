@@ -14,5 +14,5 @@
 
 ## 3. 動作確認
 
-- [ ] 3.1 Claude Code を再起動してスキル一覧に `grill-me` と `grilling` が出ることを確認し、`/grill-me` を実行して `grilling` が呼ばれ、番号付きの質問と推奨回答（➡️）のラウンドが始まることを確認する
+- [x] 3.1 Claude Code を再起動してスキル一覧に `grill-me` と `grilling` が出ることを確認し、`/grill-me` を実行して `grilling` が呼ばれ、番号付きの質問と推奨回答（➡️）のラウンドが始まることを確認する
 - [x] 3.2 `openspec validate add-grill-me-skill --strict` が通ることを確認する
