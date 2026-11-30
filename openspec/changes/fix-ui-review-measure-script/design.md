@@ -32,7 +32,7 @@
 ui-reviewer は各ビューポートで `browser_evaluate` を `filename: ".ui-review-tmp/before-metrics-<ビューポート名>.json"`（verify は `after-`、ダークは `before-metrics-dark-<ビューポート名>.json`）で実行する。メイン側が `node .claude/skills/ui-review/fixtures/metrics.mjs merge before .ui-review-tmp` で `before-metrics.json` にまとめ、ビューポート別の一時ファイルは移動しない。
 
 - 採らなかった案: ui-reviewer がレポートに JSON を貼り、メイン側が Write する → 値の書き写しが入り、再現性の要件を満たせない。1回の evaluate で全ビューポートを測る → ビューポートの変更は MCP の `browser_resize` が必要で、ページ内からはできない。
-- `filename` で保存される形式（オブジェクトの JSON か、文字列化された JSON か、前後に説明文が付くか）は MCP のバージョンで変わりうるため、merge は「ファイル中の最初の `{` から最後の `}` までを JSON として読み、文字列ならもう一度 parse する」ように寛容に読む。
+- `filename` で保存される形式は、実装時（@playwright/mcp latest、2026-11-30）に確かめたところ、戻り値のオブジェクトをインデント2で整形した JSON そのもの（前後の文なし）だった。ただし MCP のバージョンで変わりうるため、merge は「ファイル中の最初の `{` から最後の `}` までを JSON として読み、文字列ならもう一度 parse する」ように寛容に読む。
 
 ### 3. metrics.mjs は Node 標準だけで書く（merge / diff の2コマンド）
 
@@ -53,7 +53,7 @@ ui-reviewer は各ビューポートで `browser_evaluate` を `filename: ".ui-r
 
 - `meta`: version, url, viewport { width, height }, colorScheme, documentSize, measuredAt（比較対象外）
 - `elements`: 計測対象の要素数と面積合計
-- `borderRadius`: 値ごとの分布（4隅の最大値を px に丸める）、`>= 8px` の集計
+- `borderRadius`: 値ごとの分布（4隅の最大値を px にし、短辺の半分で頭打ちにして小数第1位で丸める）、`any` と `ge8`（8px 以上）の集計。数えるのは「見える箱」（背景色・背景画像・枠線・影のどれかがある要素、または img / input / button などの置換要素）だけとし、見た目に出ない角丸は数えない
 - `boxShadow` / `gradient`（`background-image` に `gradient(` を含む）/ `backdropFilter`: 該当の集計
 - `spacing`: padding・margin・gap それぞれの値の分布と、値の種類数
 - `textAlignCenter`: 文字を直接含む要素のうち中央揃えの集計
@@ -66,7 +66,7 @@ ui-reviewer は各ビューポートで `browser_evaluate` を `filename: ".ui-r
 
 ### 6. コントラストの実効背景色
 
-要素自身から祖先へ向かって `background-color` を集め、不透明になるまでアルファ合成する（最後は白 `#fff`、ダークモード時は `html` の背景、それも透明なら黒）。途中の祖先に `background-image` がある場合は判定不能とする。文字色のアルファも背景に合成してから比を出す。大きな文字は 24px 以上、または 18.66px 以上かつ font-weight 700 以上とする（WCAG 2.x）。
+要素自身から祖先へ向かって `background-color` を集め、不透明になるまでアルファ合成する（`html` まで透明なら、キャンバスの色を土台にする。ルートの `color-scheme` がダークになっていれば Chromium のダークのキャンバス色 `#121212`、それ以外は白 `#fff`）。途中の祖先に `background-image` がある場合は判定不能とする。文字色のアルファも背景に合成してから比を出す。大きな文字は 24px 以上、または 18.66px 以上かつ font-weight 700 以上とする（WCAG 2.x）。
 
 - 採らなかった案: 位置の重なり（`elementsFromPoint`）で背後の要素を探す → `position: absolute` の重なりに強いが、決定性と速度が落ちる。まずは祖先方式とし、限界は Risks に書く。
 

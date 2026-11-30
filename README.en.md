@@ -13,7 +13,7 @@ Running `/ui-review <screen>` does the following:
 3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it.
 
-After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on).
+After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on). It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on).
 
 The goal is not to strip decoration. It is to make the screen match **the weight of its information and the flow of its tasks**. Fixes that only remove decoration and make the screen harder to use are not proposed.
 
@@ -32,7 +32,7 @@ See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full c
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code)
-- Node.js (Playwright MCP is started with `npx`)
+- Node.js (Playwright MCP is started with `npx`; also used to merge and diff the measurements)
 - A web frontend with a dev server (React / Vue / Svelte, etc.; plain CSS, Tailwind, CSS Modules, or a UI library)
 - Optional: [OpenSpec](https://github.com/Fission-AI/OpenSpec). If your repo uses it, fixes are filed as changes; otherwise they go to `docs/ui-reviews/`.
 
@@ -100,6 +100,8 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
     anti-patterns.md                 Detection criteria (4 categories + principle violations)
     references.md                    Curated reference apps (picked on the first run)
     templates/project.md             Project settings template (filled in as project.md on the first run)
+    fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
+    fixtures/metrics.mjs             Merges the metrics JSON and prints the Before/After diff table
     templates/design-principles.md   Design principles template
 .mcp.json                            Example Playwright MCP config
 ```

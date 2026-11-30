@@ -4,6 +4,8 @@
 
 兆候は「CSS で見るとき」と「Tailwind で見るとき」の両方で書いている。このリポジトリのスタイリング手段は `project.md` を見ること。
 
+「計測の目安」のキー名は、固定の計測スクリプト `fixtures/measure.js` の出力（`before-metrics-*.json`）のもの。各値は件数（`count`）・面積（`area`）・文書全体の面積に対する割合（`areaRatio`）で出るので、**件数だけでなく面積の割合でも見る**（小さなバッジが多いだけか、画面の大部分を覆っているのかを区別する）。目安はあくまで目安で、スクショとコードで確かめてから指摘する。
+
 ## 1. 角丸カードの多用
 
 ### 兆候
@@ -16,9 +18,10 @@
 
 ### 計測の目安
 
-- 表示要素のうち `border-radius` ≥ 8px の要素が多数を占める。
-- 背景か枠を持つ塊の入れ子が2段以上。
-- 箱の中でも罫線で行を区切っていて、区切りが二重になっている。
+- `borderRadius.ge8.areaRatio` が大きい（見える箱のうち角丸 8px 以上のものが、画面の大部分を覆っている）。`borderRadius.ge8.count` が多いのに `areaRatio` が小さければ、小さな部品が多いだけなので優先度は下がる。
+- `borderRadius.distribution.kinds` が1〜2で、ボタン・入力欄・カードがすべて同じ値になっている。
+- 背景か枠を持つ塊の入れ子が2段以上（measure.js では数えない。スクショとコードで見る）。
+- 箱の中でも罫線で行を区切っていて、区切りが二重になっている（同上）。
 
 ### 置き換えの方向
 
@@ -37,6 +40,11 @@
 - 見出し、ボタン、空状態、ナビゲーションに絵文字（✨🚀📊🏠⚙️ 等）。絵文字は OS ごとに見た目が変わり、色も制御できないため、アプリの配色と馴染まない。
 - アイコンライブラリ（lucide-react / heroicons など）が画面の至る所から import されている。
 
+### 計測の目安
+
+- `icons.svg.count` が見出し・項目の数と同じくらいある（`icons.svgList` の位置で、見出しやラベルの横に並んでいるかを確かめる）。
+- `icons.emoji.chars` が1以上（`icons.emoji` に出る要素の位置は `icons.emojiList` で分かる）。
+
 ### 置き換えの方向
 
 - アイコンは「文字なしで機能するもの」（閉じる、検索、メニュー、並べ替え、前後の移動）と、狭い場所での操作に限る。
@@ -53,6 +61,14 @@
 - ガラス風（`backdrop-filter: blur()` / `backdrop-blur` ＋ 半透明の背景）が重要でない場所に使われている。
 - 主色が Tailwind の indigo / violet / purple の既定値そのまま。
 - 意味を持つ色（収入＝緑、エラー＝赤など）が、グラフや飾りにも流用されていて、色を見ても意味が分からない。アクセント色が何種類も増えている。
+- 落ち着いた見た目にするために文字を薄い灰色にしすぎて、背景との差が足りない。
+
+### 計測の目安
+
+- `boxShadow.count` が見える箱の数に近い、または `boxShadow.areaRatio` が大きい（影が一部の浮く要素に限られていない）。
+- `gradient.count` が1以上（`gradient.areaRatio` で、ヒーローなど大きな面積か、ボタンなど小さな部品かを見る）。
+- `backdropFilter.count` が1以上で、メニューやモーダルなど実際に重なる要素ではない。
+- `contrast.failing.count` が1以上（WCAG 2.x の基準: 通常の文字 4.5、大きな文字 3.0）。該当箇所は `contrast.worst` のうち `ratio < threshold` のもの。`contrast.undetermined.count` は背景が画像・グラデーションで判定できなかった文字の数で、スクショで目視する。
 
 ### 置き換えの方向
 
@@ -75,9 +91,10 @@
 
 ### 計測の目安
 
-- padding / margin / gap の値の種類が1〜2種類しかない。
-- 主要コンテンツの text-align が center。
-- 主要な情報の縦位置が、主ビューポートの見える範囲の外にある。
+- `spacing.padding.kinds` / `spacing.gap.kinds` が1〜2しかない、または1つの値（例: `spacing.padding.values["24"]`）に面積が集中している。
+- `textAlignCenter.center.areaRatio` が `textAlignCenter.textElements.areaRatio` の大半を占める（主要な文が中央揃え）。
+- `typography.fontSize.kinds` が少ない、または一番大きい文字の要素が結論ではない。
+- 主要な情報の見出しが `firstView.items` で `inFirstView: false`（主ビューポートの見える範囲の外にある）。
 
 ### 置き換えの方向
 
