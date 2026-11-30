@@ -56,9 +56,9 @@ disable-model-invocation: true
 ## レビューフロー
 
 1. `ui-reviewer` を `mode: review`、`screen: <画面名> (<URL>)` で呼ぶ。
-2. 返ってきた指摘を件数の上限なく全件、1指摘＝1問として AskUserQuestion で提示する（1回4問まで。超えたら4問ずつ複数回に分け、全件聞き終えるまで続ける）。
+2. 返ってきた指摘を件数の上限なく全件、1指摘＝1問として AskUserQuestion で提示する（1回4問まで。超えたら4問ずつ複数回に分け、全件聞き終えるまで続ける）。聞く順番はレポートの順（重大度スコア順。ui-reviewer が anti-patterns.md の「並び順」で並べたもの）のままにし、並べ替えない。確信度が低い指摘も外さない。
    - `header`: 指摘の短縮名（12文字以内）
-   - `question`: 「<見えている問題>。どう直しますか？」＋該当箇所を1文
+   - `question`: 「【重大度 <n>/9・確信度 <高|中|低>】<見えている問題>。どう直しますか？」＋該当箇所を1文
    - `options`: 案A（推奨、ラベル末尾に「（推奨）」）、案B、案C、最後に「そのままにする」。description に参考アプリと影響範囲を1行で。`preview` に案のプレビューを入れる。
    - 共通の部品・クラス・デザイントークンに波及する案は、description の先頭に「【他画面にも影響】」と付ける。
 3. 「その他」で自由記述された回答は、意図を自分の言葉で言い直して確認する。曖昧なら追加で1問だけ聞く。
@@ -149,8 +149,9 @@ OpenSpec の書式に `## Capabilities` などの節があれば、それも合�
    1. `node .claude/skills/ui-review/fixtures/metrics.mjs merge after .ui-review-tmp` で `after-metrics.json` を作る。
    2. change の `screenshots/before-metrics.json` があれば、`node .claude/skills/ui-review/fixtures/metrics.mjs diff <change>/screenshots/before-metrics.json .ui-review-tmp/after-metrics.json` を実行し、出力（Markdown の差分表）を手を加えずに控えておく。差分を自分で計算したり、値を書き換えたりしない。
    3. 差分表を出せない場合は、その理由を控えておく: `before-metrics.json` が無い（計測導入前に起票された change）／Node.js が無い／merge が失敗した（エラーに出たファイル名も）。
+   4. merge できていれば、`node .claude/skills/ui-review/fixtures/metrics.mjs judge .ui-review-tmp/after-metrics.json` を実行し、出力（閾値判定の表と「超えた閾値」の行）を手を加えずに控えておく。実行できない場合（Node.js が無い／merge が失敗した）は、その理由を控えておく。
 5. after 画像と `after-metrics.json` を `.ui-review-tmp/` から change の `screenshots/` へ移動し（同名があれば上書き。ビューポート別の一時ファイルは移さない）、`.ui-review-tmp/` を空にする。
-6. 結果を伝える。どの場合も、最初に「計測値の差分」として 4 で控えた差分表（出せなかった場合はその理由）を載せる:
+6. 結果を伝える。どの場合も、最初に「計測値の差分」として 4 で控えた差分表（出せなかった場合はその理由）を載せ、その下に「閾値判定（After）」として 4 で控えた judge の出力（出せなかった場合はその理由）を載せる:
    - すべてOKで新たな問題も副作用もなければ、tasks.md の検証タスクにチェックを付け、完了を伝える（アーカイブは通常のフローで行う）。
    - 要修正・新たなAIっぽさ・副作用・その他の気になる点があれば、全件を1件＝1問で AskUserQuestion にかけ（「このchangeで直す（推奨）」「問題ない」。1回4問まで、超えたら複数回に分ける）、「このchangeで直す」を選んだものを、具体的な変更と確認方法を書いたタスクとして tasks.md の検証タスクの直前に追記する。仕様に関わるもの（並び順など）は spec 差分と proposal にも反映し、OpenSpec なら `validate --strict` を通す。検証タスクはチェックしないまま残す。
 7. 自分で起動した dev サーバーがあれば止める。
