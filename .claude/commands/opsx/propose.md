@@ -31,6 +31,15 @@ When ready to implement, run /opsx:apply
 
    **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
 
+1b. **Grill the plan before creating anything**
+
+   Invoke the **Skill tool** with `"grilling"` (the body of this repo's `/grill-me` skill; `grill-me` itself cannot be called by the model) and follow it with the user's request as the plan to grill.
+   - Look up facts yourself (codebase, existing specs via `openspec list --specs`, linked tickets) instead of asking the user.
+   - Keep going round by round until the frontier is empty and the user confirms you have reached a shared understanding. Do NOT create the change or any artifact before that.
+   - Derive (or revise) the change name from the settled understanding.
+   - Skip this step only if the user explicitly says to skip grilling, or the plan was already grilled earlier in this conversation.
+   - Do not write a separate log of the Q&A. Reflect the settled decisions directly in proposal, specs, design and tasks.
+
 2. **Create the change directory**
    ```bash
    openspec new change "<name>"
@@ -104,6 +113,6 @@ After completing all artifacts, summarize:
 **Guardrails**
 - Create ALL artifacts needed for implementation (as defined by schema's `apply.requires`)
 - Always read dependency artifacts before creating a new one
-- If context is critically unclear, ask the user - but prefer making reasonable decisions to keep momentum
+- Decisions belong to the user: settle them in step 1b (grilling), not by guessing. After grilling, if context is still critically unclear, ask the user - otherwise prefer making reasonable decisions to keep momentum
 - If a change with that name already exists, ask if user wants to continue it or create a new one
 - Verify each artifact file exists after writing before proceeding to next

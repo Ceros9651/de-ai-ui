@@ -90,6 +90,13 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 
 実装は、起票された変更計画を使っていつものフローで行います（OpenSpec なら `/opsx:apply` など）。レビュー中にエージェントがアプリのコードを編集することはありません。
 
+### 計画を詰める: `/grill-me`
+
+修正方針を決める前や、変更計画を起票する前に `/grill-me` を実行すると、計画の分岐を1つずつ質問で詰めていきます。質問は番号付きのラウンドで出て、それぞれに推奨回答が付きます。コードを見れば分かる事実はエージェントが調べ、決めることだけを聞きます。
+
+- 本体の `grilling` スキルは、`/grill-me` を使わなくても "grill" 系の依頼で自動で起動することがあります（上流の設定のまま）。
+- ユーザー単位など別の場所に同名のスキル（`grill-me` / `grilling`）がある場合、どちらが動くか紛らわしくなります。片方を外すか、名前で区別してください。
+
 ## 構成
 
 ```
@@ -101,6 +108,8 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
     references.md                    厳選した参考アプリ（初回に候補から選んで登録）
     templates/project.md             プロジェクト設定のひな形（初回に project.md として埋める）
     templates/design-principles.md   デザイン方針ファイルのひな形
+  skills/grill-me/                   /grill-me の入口（grilling を呼ぶだけ。mattpocock/skills から無改変で取り込み）
+  skills/grilling/                   質問攻めで計画を詰める本体（同上。SOURCE.md に取り込み元のコミット）
 .mcp.json                            Playwright MCP の設定例
 ```
 
@@ -111,7 +120,10 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 - 参考にするのは実在するアプリだけです。テンプレート配布サイト、コンセプト作品、AI生成のショーケースは参考にしません。
 - 撮影用のブラウザは `--isolated` で起動し、利用者の端末のデータには触れません。空状態しか撮れない画面は、`project.md` の「データの準備」に撮影用のデータの入れ方を書けます。
 - `/ui-review` は明示的に呼んだときだけ動きます（`disable-model-invocation: true`）。
+- `/opsx:propose`（と `openspec-propose` スキル）は、change を作る前に `grilling`（`/grill-me` の本体）で計画を詰めるよう手順 1b を追記しています。これは OpenSpec が生成したファイルへの手作業の変更なので、`openspec update` で再生成したときは同じ手順を入れ直してください。
 
 ## ライセンス
 
 [MIT](LICENSE)
+
+`.claude/skills/grill-me/` と `.claude/skills/grilling/` は [mattpocock/skills](https://github.com/mattpocock/skills)（MIT, Copyright (c) 2026 Matt Pocock）のスキルを取り込んだものです。ライセンス全文と取り込み元は各ディレクトリの `LICENSE` と `SOURCE.md` にあります。
