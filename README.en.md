@@ -94,6 +94,7 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
 
 Before choosing fixes or filing a change plan, run `/grill-me` to work through every branch of the plan one question at a time. Questions come in numbered rounds, each with a recommended answer. The agent looks up facts it can find in the code itself and only asks you for decisions.
 
+- When grilling runs inside `/opsx:propose`, each round is asked as a popup (AskUserQuestion) you can answer with the mouse; type a free-form answer under "Other". Running `/grill-me` on its own keeps the upstream text rounds.
 - The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/grill-me` (as configured upstream).
 - If you have another skill with the same name (`grill-me` / `grilling`), for example at the user level, it can be unclear which one runs. Remove one or tell them apart by name.
 
@@ -122,7 +123,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
 - `/ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
-- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
+- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change, asking each round as an AskUserQuestion popup. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
 
 ## License
 

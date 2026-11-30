@@ -35,6 +35,7 @@ When ready to implement, run /opsx:apply
 
    Invoke the **Skill tool** with `"grilling"` (the body of this repo's `/grill-me` skill; `grill-me` itself cannot be called by the model) and follow it with the user's request as the plan to grill.
    - Look up facts yourself (codebase, existing specs via `openspec list --specs`, linked tickets) instead of asking the user.
+   - Ask each round with the **AskUserQuestion tool** (popup, selectable with the mouse) instead of writing the round as text. Map each numbered question to one AskUserQuestion question (max 4 per call; split larger rounds into several calls and wait for all answers before the next round). Give 2-4 concrete options per question, put the recommended answer first with "（推奨）" at the end of its label, explain trade-offs in each option's description, and use `preview` when comparing tables, layouts or code. The user can always pick "Other" for a free-form answer. Put the context needed to decide (facts you found, why the question matters) in the question text, since text written outside the popup may not be visible while it is open.
    - Keep going round by round until the frontier is empty and the user confirms you have reached a shared understanding. Do NOT create the change or any artifact before that.
    - Derive (or revise) the change name from the settled understanding.
    - Skip this step only if the user explicitly says to skip grilling, or the plan was already grilled earlier in this conversation.
