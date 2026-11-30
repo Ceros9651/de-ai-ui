@@ -90,6 +90,13 @@ On the first run, two setup steps happen first:
 
 Implement the filed plan with your usual workflow (for example `/opsx:apply` with OpenSpec). The agent never edits your app code during a review.
 
+### Sharpen a plan: `/grill-me`
+
+Before choosing fixes or filing a change plan, run `/grill-me` to work through every branch of the plan one question at a time. Questions come in numbered rounds, each with a recommended answer. The agent looks up facts it can find in the code itself and only asks you for decisions.
+
+- The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/grill-me` (as configured upstream).
+- If you have another skill with the same name (`grill-me` / `grilling`), for example at the user level, it can be unclear which one runs. Remove one or tell them apart by name.
+
 ## Layout
 
 ```
@@ -101,6 +108,8 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
     references.md                    Curated reference apps (picked on the first run)
     templates/project.md             Project settings template (filled in as project.md on the first run)
     templates/design-principles.md   Design principles template
+  skills/grill-me/                   /grill-me entry point (only calls grilling; vendored unmodified from mattpocock/skills)
+  skills/grilling/                   The plan-grilling skill itself (same source; pinned commit in SOURCE.md)
 .mcp.json                            Example Playwright MCP config
 ```
 
@@ -115,3 +124,5 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
 ## License
 
 [MIT](LICENSE)
+
+`.claude/skills/grill-me/` and `.claude/skills/grilling/` are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Copyright (c) 2026 Matt Pocock). The full license and source details are in each directory's `LICENSE` and `SOURCE.md`.
