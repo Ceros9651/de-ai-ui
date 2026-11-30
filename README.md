@@ -13,7 +13,7 @@
 3. 採用した案を変更計画として起票する（OpenSpec の change、または `docs/ui-reviews/` の proposal / tasks）
 4. 採用した方針を `docs/design-principles.md` に一行ルールとして溜め、次回のレビューと新しい画面づくりに引き継ぐ
 
-実装した後は、`/ui-review --verify <change名>` で Before/After のスクショを比べ、タスクごとに直っているかを判定します。修正で新たに生まれた「AIっぽさ」や副作用（はみ出し、コントラスト、タップ領域など）も確かめます。
+実装した後は、`/ui-review --verify <change名>` で Before/After のスクショを比べ、タスクごとに直っているかを判定します。計測は同梱の固定スクリプトで行い、結果を change の `screenshots/` に `before-metrics.json` / `after-metrics.json` として保存するので、角丸・影・余白の種類・コントラストなどの Before/After の差分も表で載ります。修正で新たに生まれた「AIっぽさ」や副作用（はみ出し、コントラスト、タップ領域など）も確かめます。
 
 判断の基準は「装飾を剥がすこと」ではなく、**情報の重みと操作の流れに合っているか**です。装飾を消しただけで使いにくくなる案は出しません。
 
@@ -32,7 +32,7 @@
 ## 必要なもの
 
 - [Claude Code](https://claude.com/claude-code)
-- Node.js（Playwright MCP を `npx` で起動するため）
+- Node.js（Playwright MCP を `npx` で起動するため。計測値の結合と差分の計算にも使う）
 - 起動できる dev サーバーを持つ Web フロントエンド（React / Vue / Svelte など。スタイリングは CSS・Tailwind・CSS Modules・UI ライブラリのどれでもよい）
 - 任意: [OpenSpec](https://github.com/Fission-AI/OpenSpec)。使っていれば change として起票し、使っていなければ `docs/ui-reviews/` に書き出します
 
@@ -107,6 +107,8 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
     anti-patterns.md                 検出基準（4カテゴリ＋方針違反）
     references.md                    厳選した参考アプリ（初回に候補から選んで登録）
     templates/project.md             プロジェクト設定のひな形（初回に project.md として埋める）
+    fixtures/measure.js              固定の計測スクリプト（表示中の要素だけを件数と面積で集計。コントラスト比も測る）
+    fixtures/metrics.mjs             計測値（metrics JSON）の結合と Before/After の差分表
     templates/design-principles.md   デザイン方針ファイルのひな形
   skills/grill-me/                   /grill-me の入口（grilling を呼ぶだけ。mattpocock/skills から無改変で取り込み）
   skills/grilling/                   質問攻めで計画を詰める本体（同上。SOURCE.md に取り込み元のコミット）

@@ -102,7 +102,7 @@ change 名は `project.md` の画面一覧の change 名（無ければ `ui-refi
 - 影響する他画面: <共通部品・トークンを変える場合に列挙。無ければ「なし（この画面だけ）」>
 - テスト: <見た目の変更で期待値が変わりそうなテストがあれば挙げる>
 - 検証: `/ui-review --verify <change名>` の Before/After スクショと実機で確認する。
-- 参考スクショ: `screenshots/before-*.png`
+- 参考スクショ: `screenshots/before-*.png`（計測値: `screenshots/before-metrics.json`）
 ```
 
 OpenSpec の書式に `## Capabilities` などの節があれば、それも合わせて書く。
@@ -126,7 +126,11 @@ OpenSpec の書式に `## Capabilities` などの節があれば、それも合�
 - [ ] N.2 （ユーザーが実行）`/ui-review --verify <change名>` で Before/After を確認する。実装担当はこのタスクにチェックを付けない
 ```
 
-**`screenshots/`**: `.ui-review-tmp/` の `before-*.png` をここへ移動する（`mkdir -p` してから `mv`）。
+**`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。
+
+- `before-metrics.json` は、ui-reviewer がビューポートごとに保存した計測値をまとめて作る: `node .claude/skills/ui-review/fixtures/metrics.mjs merge before .ui-review-tmp`。ビューポート別の一時ファイル（`before-metrics-<ビューポート名>.json`）は移さない。
+- merge が失敗した（読めないファイルがある）場合や Node.js が無い場合は、`before-metrics.json` を作らずに起票を続け、最後にその旨を伝える。計測値を手で書き写して作らない。
+- 採用0件で終わる場合は作らない（`.ui-review-tmp/` ごと消す）。
 
 - `design.md` は、共通部品やデザイントークンを変えて他画面に影響する場合だけ作り、影響する画面ごとの見た目の変化と、採らなかった案とその理由を書く。
 
@@ -141,11 +145,15 @@ OpenSpec の書式に `## Capabilities` などの節があれば、それも合�
 1. change のディレクトリ（`openspec/changes/<change名>/` または `docs/ui-reviews/<change名>/`）が存在し、`screenshots/before-*.png` があることを確認する。無ければ理由を伝えて止める。
 2. change 名と proposal.md から対象画面を特定し、`project.md` の画面一覧で URL を決める。準備の4・5・8を行う。
 3. `ui-reviewer` を `mode: verify`、`screen: <画面名> (<URL>)`、`change: <change のディレクトリ>` で呼ぶ。
-4. after 画像を `.ui-review-tmp/` から change の `screenshots/` へ移動し（同名があれば上書き）、`.ui-review-tmp/` を空にする。
-5. 結果を伝える:
+4. 計測値をまとめ、差分を出す:
+   1. `node .claude/skills/ui-review/fixtures/metrics.mjs merge after .ui-review-tmp` で `after-metrics.json` を作る。
+   2. change の `screenshots/before-metrics.json` があれば、`node .claude/skills/ui-review/fixtures/metrics.mjs diff <change>/screenshots/before-metrics.json .ui-review-tmp/after-metrics.json` を実行し、出力（Markdown の差分表）を手を加えずに控えておく。差分を自分で計算したり、値を書き換えたりしない。
+   3. 差分表を出せない場合は、その理由を控えておく: `before-metrics.json` が無い（計測導入前に起票された change）／Node.js が無い／merge が失敗した（エラーに出たファイル名も）。
+5. after 画像と `after-metrics.json` を `.ui-review-tmp/` から change の `screenshots/` へ移動し（同名があれば上書き。ビューポート別の一時ファイルは移さない）、`.ui-review-tmp/` を空にする。
+6. 結果を伝える。どの場合も、最初に「計測値の差分」として 4 で控えた差分表（出せなかった場合はその理由）を載せる:
    - すべてOKで新たな問題も副作用もなければ、tasks.md の検証タスクにチェックを付け、完了を伝える（アーカイブは通常のフローで行う）。
    - 要修正・新たなAIっぽさ・副作用・その他の気になる点があれば、全件を1件＝1問で AskUserQuestion にかけ（「このchangeで直す（推奨）」「問題ない」。1回4問まで、超えたら複数回に分ける）、「このchangeで直す」を選んだものを、具体的な変更と確認方法を書いたタスクとして tasks.md の検証タスクの直前に追記する。仕様に関わるもの（並び順など）は spec 差分と proposal にも反映し、OpenSpec なら `validate --strict` を通す。検証タスクはチェックしないまま残す。
-6. 自分で起動した dev サーバーがあれば止める。
+7. 自分で起動した dev サーバーがあれば止める。
 
 ## やらないこと
 

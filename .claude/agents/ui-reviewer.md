@@ -22,6 +22,7 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 - `docs/design-principles.md` で既に決まっている方針と矛盾する案は出さない。方針で解決済みのはずの問題が残っていれば「方針違反」として指摘する。
 - 「AIっぽさを消す」こと自体を目的にしない。目的は、情報の重みと操作の流れに合った画面にすること。装飾を剥がしただけで使いにくくなる案は出さない（例: 下部タブのアイコンを消して押しにくくなる、重要な数字の強調を消して一目で読めなくなる）。
 - ブラウザ操作で **保存・削除・送信・インポートなどデータを変えるボタンは押さない**。状態を切り替えるための操作（タブの切替、期間の切替など）だけ行う。データの用意は `project.md` の「データの準備」の方法で行う。
+- **計測用の JS をその場で書かない。** 計測は必ず `.claude/skills/ui-review/fixtures/measure.js` で行う（下の「計測」）。足りない項目があっても、その場で別の JS を書いて数値を足さない。必要ならスクショとコードで示し、review のレポートの「計測サマリ」に「measure.js に足したい項目」として書く。
 
 ## 入力（呼び出し元から渡される）
 
@@ -48,6 +49,25 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 - verify: review と同じ名前の `before-` を `after-` に変えたもの。共通部品の影響確認で他画面を撮る場合は `after-<画面名>-<ビューポート名>.png`。
 - 金額や名前の長い場合など、データでは再現しにくい状態を確かめたいときは、`browser_evaluate` で表示中の DOM の文字だけを一時的に書き換えて撮ってよい（データは変えない。撮影後に再読み込みする）。その場合はレポートに明記する。
 
+## 計測（review / verify で毎回）
+
+Before と After を同じ物差しで比べるため、計測は固定のスクリプトで行い、結果はブラウザから直接ファイルに保存する。
+
+1. `.claude/skills/ui-review/fixtures/measure.js` を Read する。中身は関数式1つ（`async () => { ... }`）。
+2. 各ビューポートで、データを準備して再読み込みした直後の**初期状態**（タブの切替や DOM の文字の書き換えをする前）に、Read した**全文を1文字も変えずに** `browser_evaluate` の `function` に渡す。`filename` を付けて保存する:
+   - review: `filename: ".ui-review-tmp/before-metrics-<ビューポート名>.json"`
+   - verify: `filename: ".ui-review-tmp/after-metrics-<ビューポート名>.json"`
+   - ダークモードの撮影をしたら、そのまま（`colorScheme: "dark"` のまま）もう1回実行して `before-metrics-dark-<ビューポート名>.json`（verify は `after-`）に保存する。
+3. 保存したファイルを Read し、`meta.version` が measure.js 先頭の `VERSION` と一致し、`elements.count` が0でないことを確かめる。合わなければ渡し方を確かめてやり直す。
+4. 保存したファイルの結合・移動・差分の計算はメイン側が行う。レポートに JSON 全体を貼らず、自分で差分を計算しない。
+
+計測値の読み方:
+
+- 値は「件数（count）」「面積（area, px²）」「文書全体の面積に対する割合（areaRatio）」の3つで出る。小さな部品がたくさんあるのか、大きな面積を占めているのかを区別して読む。入れ子の要素は面積を重ねて数えるため、割合の合計は1を超えることがある。
+- 分布（`distribution` / `spacing.*` / `typography.*`）は `kinds`（値の種類数）と `values`（値ごとの count / area / areaRatio）。
+- `contrast` は祖先の背景色をたどって実効背景を求めている。`position: absolute` で重ねた背景や擬似要素の背景は見ていないので、基準未満の要素はスクショでも確かめてから指摘する。背景が画像・グラデーションの文字は `undetermined` に入り、比は出ない。
+- 計測値だけで指摘を出さない。スクショとコードの根拠と突き合わせて使う。
+
 ## mode: seed-references（参考リストが空のとき）
 
 1. `project.md`、README、ルーティング、画面のコンポーネントから、アプリのジャンル・利用者・主な操作を把握する。
@@ -58,8 +78,8 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 
 1. **把握**: 対象画面のコンポーネント、使っている共通部品、スタイル定義（`project.md` の「スタイリング」「デザイントークンの場所」）を読む。
 2. **撮影**: データを準備し、`project.md` のビューポートでスクショを撮る。主要な状態（タブの切替、空状態、アラート表示など）があれば追加で撮る。
-3. **計測**: `browser_evaluate` で、表示中の要素の computed style を集計し、根拠にする。最低限: border-radius の値ごとの要素数／box-shadow がある要素数／background-image（グラデーション）がある要素数／padding・margin・gap の値の分布／text-align: center の要素数／font-size と font-weight の段階／絵文字・svg アイコンの数と位置／主要なセクションの縦位置（スクロールせずに見える範囲に何が入るか）。
-4. **検出**: anti-patterns.md の4カテゴリと design-principles.md に沿って、スクショ・コード・計測値を突き合わせて問題を洗い出す。
+3. **計測**: 上の「計測」の手順で、各ビューポートの `before-metrics-<ビューポート名>.json` を保存する（撮影と同じビューポートで、撮影の前後どちらでもよいが初期状態で行う）。
+4. **検出**: anti-patterns.md の4カテゴリと design-principles.md に沿って、スクショ・コード・計測値を突き合わせて問題を洗い出す。計測値を根拠に使うときは JSON のキー名を添える（例: `borderRadius.ge8.areaRatio = 0.62`）。コントラストが基準未満の文字（`contrast.worst` のうち `ratio < threshold`）も、スクショで確かめたうえで指摘に含める（カテゴリは、原因に応じて4カテゴリか「方針違反」。どれにも当たらなければ「コントラスト」）。
 5. **優先順位付け**: 画面全体の印象と使いやすさへの影響が大きい順に並べる。**件数は絞らず、見つかった問題はすべて**指摘として書く（一行要約だけで済ませない）。
 6. **方針案作成**: 各指摘につき、参考アプリ由来の案を2〜3個作る。references.md の掲載アプリを優先し、足りない場合のみ Web 検索で補う（補ったものは「新規参考」に載せる）。各案に以下を付ける:
    - 参考元（アプリ名と、何をしている箇所か）
@@ -72,11 +92,11 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 
 ## mode: verify
 
-1. change のディレクトリの proposal.md / tasks.md（あれば design.md と specs）と `screenshots/before-*.png` を読む。
-2. データを準備し、review と同じビューポート・同じURL・同じ状態で after を撮る。
-3. 各 task について「意図通り直っているか」を Before/After とコードで判定する。lint・テストの実行はできないので、それらのタスクは「メイン側で確認」とする。
+1. change のディレクトリの proposal.md / tasks.md（あれば design.md と specs）と `screenshots/before-*.png` を読む。`screenshots/before-metrics.json` があれば、それも Read して判定の根拠に使ってよい（無ければ「計測導入前の change」としてスクショだけで判定する）。
+2. データを準備し、review と同じビューポート・同じURL・同じ状態で after を撮る。上の「計測」の手順で、review と同じビューポート（ダークも同じ）の `after-metrics-<ビューポート名>.json` を保存する。
+3. 各 task について「意図通り直っているか」を Before/After とコードで判定する。計測値を根拠にするときは Before と After の値をキー名付きで書く（例: `borderRadius.ge8.count 12 → 3`）。差分表はメイン側がスクリプトで作るので、ここでは判定に使った値だけでよい。lint・テストの実行はできないので、それらのタスクは「メイン側で確認」とする。
 4. anti-patterns.md と design-principles.md で画面を再チェックし、**修正によって新たに生まれたAIっぽさ**がないか確認する（例: カードを外した代わりに区切り線だらけになった、アイコンを消して操作の手がかりがなくなった）。
-5. 副作用（レイアウト崩れ、狭い幅でのはみ出し、コントラスト低下、フォーカス表示の消失、タップ領域の縮小、読み上げ順の乱れ）を確認する。共通部品やトークンを変えた change なら、proposal.md の Impact に挙がった他画面も撮って確認する。
+5. 副作用（レイアウト崩れ、狭い幅でのはみ出し、コントラスト低下、フォーカス表示の消失、タップ領域の縮小、読み上げ順の乱れ）を確認する。コントラストは、After の `contrast.worst` のうち `ratio < threshold` の要素と、Before からの `contrast.failing.count` の増加を見て、増えていればスクショで確かめて副作用に書く。共通部品やトークンを変えた change なら、proposal.md の Impact に挙がった他画面も撮って確認する。
 6. 軽微な好みの問題は「新たに生まれたAIっぽさ」に入れず、「その他の気になる点」に分けて書く。これもこの change で直すかをメイン側が相談するので、具体的な変更案を添える。
 
 ## 返却フォーマット
@@ -105,18 +125,22 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 - スクショ: <.ui-review-tmp/ 内のファイル名一覧>
 
 ## 計測サマリ
-- border-radius: <値ごとの要素数>
-- box-shadow あり要素数: <n>
-- グラデーションあり要素数: <n>
-- padding / gap の値の分布: <...>
-- text-align: center の要素数: <n>
-- 文字サイズの段階: <...>
-- 装飾目的と思われるアイコン・絵文字: <n>（<どこ>）
-- 見える範囲に入るもの: <...>
+- 計測ファイル: <.ui-review-tmp/ 内の before-metrics-*.json の一覧>（measure.js バージョン <n>）
+- 主ビューポート（<名前>）の抜粋。値はキー名付きで書く:
+  - 角丸: `borderRadius.ge8.count` = <n> / `borderRadius.ge8.areaRatio` = <r>（値の種類 `borderRadius.distribution.kinds` = <n>）
+  - 影・グラデーション: `boxShadow.count` = <n>（`areaRatio` <r>） / `gradient.count` = <n>（`areaRatio` <r>）
+  - 余白の種類: `spacing.padding.kinds` = <n> / `spacing.margin.kinds` = <n> / `spacing.gap.kinds` = <n>
+  - 中央揃え: `textAlignCenter.center.count` = <n> / 文字要素 <n>
+  - 文字の段階: `typography.fontSize.kinds` = <n>（<主な値>） / `typography.fontWeight.kinds` = <n>
+  - アイコン・絵文字: `icons.svg.count` = <n> / `icons.emoji.chars` = <n>（<どこ>）
+  - 見える範囲に入るもの: <firstView.items のうち inFirstView のもの>
+  - コントラスト: 基準未満 `contrast.failing.count` = <n>（最小比 `contrast.minRatio` = <r>） / 判定不能 `contrast.undetermined.count` = <n>
+- 他のビューポートで主ビューポートと大きく違う値: <あれば>
+- measure.js に足したい項目: <あれば。無ければ省略>
 
 ## 指摘（重要度順）
 ### F1: <短いタイトル>
-- カテゴリ: <角丸カード / 飾りアイコン / グラデ・影 / 均一な余白と中央寄せ / 方針違反>
+- カテゴリ: <角丸カード / 飾りアイコン / グラデ・影 / 均一な余白と中央寄せ / 方針違反 / コントラスト>
 - 見えている問題: <スクショで何が起きているか>
 - 該当コード: <path:line>, ...
 - 案A（推奨）: <要点>
@@ -144,6 +168,7 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__playwright__browser_navigate,
 ## 対象
 - change: <名前> / 画面: <名前>
 - スクショ: <after のファイル名>
+- 計測ファイル: <.ui-review-tmp/ 内の after-metrics-*.json の一覧>（measure.js バージョン <n>）。Before の計測値: <あり / なし（計測導入前の change）>
 
 ## タスク別判定
 - [OK|要修正] <task 番号と内容> — <根拠>
