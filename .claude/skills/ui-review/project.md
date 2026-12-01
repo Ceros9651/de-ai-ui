@@ -2,7 +2,7 @@
 
 <!-- status: configured -->
 
-このリポジトリには本物のアプリが無いので、動作確認用のサンプルアプリ（`tests/ui-review-fixtures/sample-app/`）を対象にしている。
+このリポジトリには本物のアプリが無いので、動作確認用のサンプルアプリ（`tests/ui-review-fixtures/sample-app/`、AIっぽさをわざと入れた AI 版）と、誤検出を測るための評価用見本（`tests/ui-review-fixtures/careful-app/`、丁寧版。罠の一覧は同ディレクトリの README.md）を対象にしている。下の「アプリの概要」「技術スタック」は AI 版のもので、丁寧版も同じ構成（素の HTML + CSS、1ページ、デザイントークンは `styles.css` の `:root`、アイコンは SVG）。
 
 ## アプリの概要
 
@@ -24,6 +24,7 @@
 - 起動コマンド: `node tests/ui-review-fixtures/sample-app/serve.mjs 5173`
 - ベースURL: http://localhost:5173/
 - 起動確認: `curl -s -o /dev/null -w "%{http_code}" http://localhost:5173/` が 200
+- 丁寧版（home-careful）は別のサーバー: 起動コマンド `node tests/ui-review-fixtures/sample-app/serve.mjs 5174 tests/ui-review-fixtures/careful-app`、ベースURL http://localhost:5174/、起動確認は上のコマンドのポートを 5174 にしたもの
 - ハッシュルーター: いいえ（`?reload=1` を付けたURLを経由すれば再読み込みになる）
 
 ## ビューポート
@@ -37,9 +38,10 @@
 
 ## 画面一覧
 
-| 画面名（引数で受け付ける名前） | URL                    | 主なファイル                                                                                   | spec の capability（OpenSpec を使う場合） | change 名            |
-| ------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------- |
-| ホーム / home                  | http://localhost:5173/ | tests/ui-review-fixtures/sample-app/index.html, tests/ui-review-fixtures/sample-app/styles.css | sample-app-home                           | ui-refine-home       |
+| 画面名（引数で受け付ける名前）  | URL                    | 主なファイル                                                                                     | spec の capability（OpenSpec を使う場合） | change 名              |
+| ------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | ---------------------- |
+| ホーム / home                   | http://localhost:5173/ | tests/ui-review-fixtures/sample-app/index.html, tests/ui-review-fixtures/sample-app/styles.css   | sample-app-home                           | ui-refine-home         |
+| ホーム（丁寧版） / home-careful | http://localhost:5174/ | tests/ui-review-fixtures/careful-app/index.html, tests/ui-review-fixtures/careful-app/styles.css | sample-app-home-careful                   | ui-refine-home-careful |
 
 ## データの準備
 
