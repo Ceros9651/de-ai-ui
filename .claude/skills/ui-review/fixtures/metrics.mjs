@@ -10,6 +10,9 @@
 //     <dir>/<prefix>-metrics-*.json をメモリ上でまとめ、閾値ごと・ビューポートごとの判定を Markdown で出す。
 //   node metrics.mjs judge <metrics.json>
 //     merge 済みのファイルを同じように判定する。
+//   node metrics.mjs breakage <inject.json> <metrics.json> <baseline.json>
+//     inject-preview.js の出力、注入後に実行した measure.js の出力、注入前の before-metrics-<VP>.json を比べ、
+//     崩れの信号ごとの表と「崩れ候補: あり／なし」の行を Markdown で出す。
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -409,6 +412,77 @@ export function judge(metrics) {
   return lines.join("\n");
 }
 
+// ---- breakage ----
+
+// inject-preview.js の VERSION と揃える。
+export const INJECT_VERSION = "1";
+
+// 注入前後の配置の信号とコントラストを比べ、崩れ候補を Markdown で返す。
+// inject: inject-preview.js の出力 / metrics: 注入後の measure.js の出力 / baseline: 注入前の measure.js の出力
+export function breakage(inject, metrics, baseline) {
+  if (!inject || !inject.meta || !inject.before || !inject.after) {
+    throw new Error("inject-preview.js の出力の形ではない");
+  }
+  if (String(inject.meta.version) !== INJECT_VERSION) {
+    throw new Error(
+      `inject-preview.js のバージョンが合わない（${inject.meta.version}、期待 ${INJECT_VERSION}）`
+    );
+  }
+  const failing = (m, label) => {
+    const v = m && m.contrast && m.contrast.failing && m.contrast.failing.count;
+    if (typeof v !== "number") throw new Error(`${label}: measure.js の出力の形ではない（contrast.failing.count が無い）`);
+    return v;
+  };
+  const rows = [
+    {
+      name: "overflowX",
+      before: inject.before.overflowX,
+      after: inject.after.overflowX,
+      hit: (b, a) => a > 1 && a > b,
+    },
+    {
+      name: "clippedText",
+      before: inject.before.clippedText,
+      after: inject.after.clippedText,
+      hit: (b, a) => a > b,
+    },
+    {
+      name: "overlappingText",
+      before: inject.before.overlappingText,
+      after: inject.after.overlappingText,
+      hit: (b, a) => a > b,
+    },
+    {
+      name: "contrast.failing.count",
+      before: failing(baseline, "baseline"),
+      after: failing(metrics, "metrics"),
+      hit: (b, a) => a > b,
+    },
+  ];
+  for (const r of rows) {
+    if (typeof r.before !== "number" || typeof r.after !== "number") {
+      throw new Error(`${r.name} の値が数値ではない`);
+    }
+  }
+  const lines = ["| 信号 | 注入前 | 注入後 | 判定 |", "| --- | --- | --- | --- |"];
+  const hits = [];
+  for (const r of rows) {
+    const h = r.hit(r.before, r.after);
+    if (h) hits.push(r.name);
+    lines.push(`| ${r.name} | ${r.before} | ${r.after} | ${h ? "増" : "—"} |`);
+  }
+  lines.push("", `崩れ候補: ${hits.length ? `あり（${hits.join(", ")}）` : "なし"}`);
+  return lines.join("\n");
+}
+
+const readJson = (path) => {
+  try {
+    return parseLenient(readFileSync(path, "utf8"));
+  } catch (e) {
+    throw new Error(`${path}: ${e.message}`);
+  }
+};
+
 // ---- CLI ----
 
 function main(argv) {
@@ -437,8 +511,13 @@ function main(argv) {
     process.stdout.write(judge(parseLenient(readFileSync(args[0], "utf8"))) + "\n");
     return;
   }
+  if (cmd === "breakage" && args.length === 3) {
+    const [inject, metrics, baseline] = args.map(readJson);
+    process.stdout.write(breakage(inject, metrics, baseline) + "\n");
+    return;
+  }
   process.stderr.write(
-    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n"
+    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json> <metrics.json> <baseline.json>\n"
   );
   process.exitCode = 2;
 }
