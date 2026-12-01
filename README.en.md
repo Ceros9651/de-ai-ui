@@ -8,12 +8,12 @@ Rounded cards everywhere, icons and emoji on every label, purple-to-blue gradien
 
 Running `/ui-review <screen>` does the following:
 
-1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a shared token, a shared component, or a repeated snippet) rather than by symptom, most important first, with no cap on the count.
-2. For each issue, offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option, a preview, and the impact on other screens; "leave as is" is always an option). If the adopted fixes contradict each other (for example, "remove the card" and "make the card's corners smaller"), you are asked to resolve it before anything is filed.
+1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a shared token, a shared component, or a repeated snippet) rather than by symptom, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
+2. For each issue (highest severity first, labeled like `【重大度 7/9・確信度 高】`), offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option, a preview, and the impact on other screens; "leave as is" is always an option). If the adopted fixes contradict each other (for example, "remove the card" and "make the card's corners smaller"), you are asked to resolve it before anything is filed.
 3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`). tasks.md is ordered by dependency (tokens, then shared components, then screen-specific).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it.
 
-After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on). It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on).
+After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on) and the thresholds still exceeded after the fix. It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on).
 
 The goal is not to strip decoration. It is to make the screen match **the weight of its information and the flow of its tasks**. Fixes that only remove decoration and make the screen harder to use are not proposed.
 
@@ -27,7 +27,7 @@ The goal is not to strip decoration. It is to make the screen match **the weight
 | Uniform spacing and centering    | Same spacing everywhere; centered numbers; key totals below the fold          |
 | Principle violations             | Anything that breaks a rule recorded in `docs/design-principles.md`           |
 
-See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full criteria. The instruction files are written in Japanese; Claude reads them fine, and you can talk to it in English.
+See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full criteria (per-category thresholds, and how severity and confidence are assigned). The instruction files are written in Japanese; Claude reads them fine, and you can talk to it in English.
 
 ## Requirements
 
@@ -94,6 +94,7 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
 
 Before choosing fixes or filing a change plan, run `/grill-me` to work through every branch of the plan one question at a time. Questions come in numbered rounds, each with a recommended answer. The agent looks up facts it can find in the code itself and only asks you for decisions.
 
+- When grilling runs inside `/opsx:propose`, each round is asked as a popup (AskUserQuestion) you can answer with the mouse; type a free-form answer under "Other". Running `/grill-me` on its own keeps the upstream text rounds.
 - The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/grill-me` (as configured upstream).
 - If you have another skill with the same name (`grill-me` / `grilling`), for example at the user level, it can be unclear which one runs. Remove one or tell them apart by name.
 
@@ -104,11 +105,11 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
   agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
     SKILL.md                         The /ui-review workflow (setup, consultation, filing, verification)
-    anti-patterns.md                 Detection criteria (4 categories + principle violations)
+    anti-patterns.md                 Detection criteria (4 categories + principle violations; numeric thresholds, severity and confidence rules)
     references.md                    Curated reference apps (picked on the first run)
     templates/project.md             Project settings template (filled in as project.md on the first run)
     fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
-    fixtures/metrics.mjs             Merges the metrics JSON and prints the Before/After diff table
+    fixtures/metrics.mjs             Merges the metrics JSON, prints the Before/After diff table, and checks thresholds (judge)
     templates/design-principles.md   Design principles template
   skills/grill-me/                   /grill-me entry point (only calls grilling; vendored unmodified from mattpocock/skills)
   skills/grilling/                   The plan-grilling skill itself (same source; pinned commit in SOURCE.md)
@@ -123,7 +124,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
 - `/ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
-- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
+- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change, asking each round as an AskUserQuestion popup. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
 
 ## License
 

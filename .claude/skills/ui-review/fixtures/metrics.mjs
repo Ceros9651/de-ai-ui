@@ -6,6 +6,10 @@
 //     <dir>/<prefix>-metrics-<ビューポート名>.json を集めて <dir>/<prefix>-metrics.json に書く。
 //   node metrics.mjs diff <before.json> <after.json>
 //     指標ごと・ビューポートごとの Before / After / 増減 を Markdown で標準出力に出す。
+//   node metrics.mjs judge <before|after> <dir>
+//     <dir>/<prefix>-metrics-*.json をメモリ上でまとめ、閾値ごと・ビューポートごとの判定を Markdown で出す。
+//   node metrics.mjs judge <metrics.json>
+//     merge 済みのファイルを同じように判定する。
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -169,6 +173,242 @@ export function diff(before, after) {
   return lines.join("\n");
 }
 
+// ---- judge（閾値の判定） ----
+//
+// 閾値の正はここ。anti-patterns.md の各カテゴリの閾値表に、同じ ID・条件・手前の文字列を書く
+// （tests/ui-review-metrics/judge.test.mjs が一致を確かめる）。
+// 判定: "超え" / "手前"（確信度 低の根拠）/ "—"（超えていない）/ "対象外"（判定に必要な値が無い）
+
+const OVER = "超え";
+const NEAR = "手前";
+const NONE = "—";
+const NA = "対象外";
+
+const num = (obj, path) => {
+  const v = pick(obj, path);
+  return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+};
+const r3 = (v) => Math.round(v * 1000) / 1000;
+const sumOf = (dist, key) =>
+  dist && dist.values && typeof dist.values === "object"
+    ? Object.values(dist.values).reduce((s, x) => s + (typeof x[key] === "number" ? x[key] : 0), 0)
+    : undefined;
+
+// 部分条件: { result, value }。value は表に出す文字列。
+// atLeast: value >= t で超え、near が true なら value >= 0.8t で手前。
+const atLeast = (label, v, t, near = true) => {
+  if (v === undefined) return { result: NA, value: `${label} ?` };
+  const shown = `${label} ${r3(v)}`;
+  if (v >= t) return { result: OVER, value: shown };
+  if (near && v >= t * 0.8) return { result: NEAR, value: shown };
+  return { result: NONE, value: shown };
+};
+// atMost: value <= t で超え、value === t + 1 で手前。
+const atMost = (label, v, t) => {
+  if (v === undefined) return { result: NA, value: `${label} ?` };
+  const shown = `${label} ${v}`;
+  if (v <= t) return { result: OVER, value: shown };
+  if (v === t + 1) return { result: NEAR, value: shown };
+  return { result: NONE, value: shown };
+};
+const notApplicable = (value) => ({ result: NA, value });
+
+// かつ: 全部が超えなら超え、全部が超えか手前なら手前。どれかが対象外なら対象外。
+const all = (...parts) => {
+  const value = parts.map((p) => p.value).join(", ");
+  if (parts.some((p) => p.result === NA)) return { result: NA, value };
+  if (parts.every((p) => p.result === OVER)) return { result: OVER, value };
+  if (parts.every((p) => p.result === OVER || p.result === NEAR)) return { result: NEAR, value };
+  return { result: NONE, value };
+};
+// または: どれかが超えなら超え、どれかが手前なら手前。全部が対象外なら対象外。
+const any = (...parts) => {
+  const value = parts.map((p) => p.value).join(", ");
+  if (parts.some((p) => p.result === OVER)) return { result: OVER, value };
+  if (parts.some((p) => p.result === NEAR)) return { result: NEAR, value };
+  if (parts.every((p) => p.result === NA)) return { result: NA, value };
+  return { result: NONE, value };
+};
+// 0/1 の判定（手前なし）
+const present = (label, v) => atLeast(label, v, 1, false);
+
+export const THRESHOLDS = [
+  {
+    id: "R1",
+    category: "角丸カード",
+    condition: "`borderRadius.ge8.areaRatio >= 0.30`",
+    near: "0.24 以上",
+    evaluate: (vp) => atLeast("areaRatio", num(vp, "borderRadius.ge8.areaRatio"), 0.3),
+  },
+  {
+    id: "R2",
+    category: "角丸カード",
+    condition: "`borderRadius.distribution.kinds <= 2` かつ `borderRadius.any.count >= 4`",
+    near: "`kinds` が 3（`any.count >= 4` は満たす）",
+    evaluate: (vp) =>
+      all(
+        atMost("kinds", num(vp, "borderRadius.distribution.kinds"), 2),
+        atLeast("count", num(vp, "borderRadius.any.count"), 4, false)
+      ),
+  },
+  {
+    id: "I1",
+    category: "飾りアイコン",
+    condition: "`icons.emoji.chars >= 1`",
+    near: "なし",
+    evaluate: (vp) => present("chars", num(vp, "icons.emoji.chars")),
+  },
+  {
+    id: "I2",
+    category: "飾りアイコン",
+    condition:
+      "`icons.svg.count >= 10` かつ `icons.svg.count / textAlignCenter.textElements.count >= 0.20`",
+    near: "割合が 0.16 以上（`count >= 10` は満たす）",
+    evaluate: (vp) => {
+      const svg = num(vp, "icons.svg.count");
+      const text = num(vp, "textAlignCenter.textElements.count");
+      const ratio = svg === undefined || !text ? undefined : svg / text;
+      return all(atLeast("count", svg, 10, false), atLeast("割合", ratio, 0.2));
+    },
+  },
+  {
+    id: "G1",
+    category: "グラデ・影",
+    condition: "`gradient.count >= 1`",
+    near: "なし",
+    evaluate: (vp) => present("count", num(vp, "gradient.count")),
+  },
+  {
+    id: "G2",
+    category: "グラデ・影",
+    condition: "`boxShadow.count >= 5` または `boxShadow.areaRatio >= 0.30`",
+    near: "`count` が 4、または `areaRatio` が 0.24 以上",
+    evaluate: (vp) =>
+      any(
+        atLeast("count", num(vp, "boxShadow.count"), 5),
+        atLeast("areaRatio", num(vp, "boxShadow.areaRatio"), 0.3)
+      ),
+  },
+  {
+    id: "G3",
+    category: "グラデ・影",
+    condition: "`backdropFilter.count >= 1`",
+    near: "なし",
+    evaluate: (vp) => present("count", num(vp, "backdropFilter.count")),
+  },
+  {
+    id: "G4",
+    category: "グラデ・影",
+    condition: "`contrast.failing.count >= 1`",
+    near: "なし",
+    evaluate: (vp) => present("count", num(vp, "contrast.failing.count")),
+  },
+  {
+    id: "S1",
+    category: "余白・中央寄せ",
+    condition:
+      "`spacing.padding.kinds <= 2`（`spacing.padding.values` の count の合計が 3 以上のとき）、または `spacing.gap.kinds <= 1`（`spacing.gap.values` の count の合計が 3 以上のとき）",
+    near: "`kinds` が上限+1",
+    evaluate: (vp) => {
+      const part = (label, path, max) => {
+        const d = vp && vp.spacing && vp.spacing[path];
+        const used = sumOf(d, "count");
+        if (used === undefined) return notApplicable(`${label} ?`);
+        if (used < 3) return notApplicable(`${label} 使用 ${used}`);
+        return atMost(`${label}.kinds`, num(d, "kinds"), max);
+      };
+      return any(part("padding", "padding", 2), part("gap", "gap", 1));
+    },
+  },
+  {
+    id: "S2",
+    category: "余白・中央寄せ",
+    condition: "`spacing.padding.values` の最大の `areaRatio` ÷ `areaRatio` の合計 `>= 0.60`",
+    near: "0.48 以上",
+    evaluate: (vp) => {
+      const d = vp && vp.spacing && vp.spacing.padding;
+      const total = sumOf(d, "areaRatio");
+      if (!total) return notApplicable("集中 ?");
+      const max = Math.max(...Object.values(d.values).map((x) => x.areaRatio || 0));
+      return atLeast("集中", max / total, 0.6);
+    },
+  },
+  {
+    id: "S3",
+    category: "余白・中央寄せ",
+    condition:
+      "`textAlignCenter.center.areaRatio / textAlignCenter.textElements.areaRatio >= 0.50`",
+    near: "0.40 以上",
+    evaluate: (vp) => {
+      const c = num(vp, "textAlignCenter.center.areaRatio");
+      const t = num(vp, "textAlignCenter.textElements.areaRatio");
+      return atLeast("中央", c === undefined || !t ? undefined : c / t, 0.5);
+    },
+  },
+  {
+    id: "S4",
+    category: "余白・中央寄せ",
+    condition: "`typography.fontSize.kinds <= 3`（`textAlignCenter.textElements.count >= 1` のとき）",
+    near: "`kinds` が 4",
+    evaluate: (vp) => {
+      const text = num(vp, "textAlignCenter.textElements.count");
+      if (!text) return notApplicable("文字要素 0");
+      return atMost("kinds", num(vp, "typography.fontSize.kinds"), 3);
+    },
+  },
+  {
+    id: "S5",
+    category: "余白・中央寄せ",
+    condition: "`firstView.items` に h1 / h2 があり、そのどれも `inFirstView` でない",
+    near: "なし",
+    evaluate: (vp) => {
+      const items = vp && vp.firstView && Array.isArray(vp.firstView.items) ? vp.firstView.items : null;
+      if (!items) return notApplicable("firstView ?");
+      const hs = items.filter((i) => i.tag === "h1" || i.tag === "h2");
+      if (hs.length === 0) return notApplicable("h1/h2 なし");
+      const inView = hs.filter((i) => i.inFirstView).length;
+      return { result: inView === 0 ? OVER : NONE, value: `h1/h2 ${hs.length} 件中 見える範囲 ${inView}` };
+    },
+  },
+];
+
+const versionWarning = (viewports) => {
+  const versions = new Set(Object.values(viewports).map((x) => String(x.meta && x.meta.version)));
+  return versions.size > 1
+    ? `> 警告: measure.js のバージョンが揃っていない（${Array.from(versions).sort().join(", ")}）。数え方が違うため、判定は参考値として扱う。`
+    : null;
+};
+
+// merge 済みの { viewports } を判定し、Markdown を返す。
+export function judge(metrics) {
+  const vps = (metrics && metrics.viewports) || {};
+  const names = Object.keys(vps).sort();
+  if (names.length === 0) throw new Error("ビューポートの計測値が無い");
+
+  const lines = [];
+  const warn = versionWarning(vps);
+  if (warn) lines.push(warn, "");
+
+  lines.push(
+    `| 閾値 | カテゴリ | ${names.join(" | ")} |`,
+    `| --- | --- | ${names.map(() => "---").join(" | ")} |`
+  );
+  const over = [];
+  for (const t of THRESHOLDS) {
+    const cells = [];
+    const hit = [];
+    for (const name of names) {
+      const { result, value } = t.evaluate(vps[name]);
+      cells.push(result === NA ? `${NA}（${value}）` : `${result}（${value}）`);
+      if (result === OVER) hit.push(name);
+    }
+    lines.push(`| ${t.id} | ${t.category} | ${cells.join(" | ")} |`);
+    if (hit.length) over.push(`${t.id}（${hit.join(", ")}）`);
+  }
+  lines.push("", `超えた閾値: ${over.length ? over.join(", ") : "なし"}`);
+  return lines.join("\n");
+}
+
 // ---- CLI ----
 
 function main(argv) {
@@ -187,8 +427,18 @@ function main(argv) {
     process.stdout.write(diff(before, after) + "\n");
     return;
   }
+  if (cmd === "judge" && args.length === 2) {
+    // merge 前の一時ファイルをメモリ上でまとめて判定する（ファイルは書かない）
+    const [prefix, dir] = args;
+    process.stdout.write(judge(merge(dir, prefix)) + "\n");
+    return;
+  }
+  if (cmd === "judge" && args.length === 1) {
+    process.stdout.write(judge(parseLenient(readFileSync(args[0], "utf8"))) + "\n");
+    return;
+  }
   process.stderr.write(
-    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n"
+    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n"
   );
   process.exitCode = 2;
 }
