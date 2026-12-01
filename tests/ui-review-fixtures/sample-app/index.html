@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Budget（ui-review 動作確認用）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="home">
+    <section class="hero">
+      <div class="icon">✨</div>
+      <h1>今月もおつかれさま！</h1>
+      <p>支出をかしこく管理しよう</p>
+    </section>
+
+    <section class="card" data-test="stat-spent">
+      <div class="icon">💸</div>
+      <h2>今月の支出</h2>
+      <div class="stat">¥128,400</div>
+      <p>先月より 4% 少ないです</p>
+    </section>
+
+    <section class="card" data-test="stat-budget">
+      <div class="icon">🎯</div>
+      <h2>予算の残り</h2>
+      <div class="stat">¥21,600</div>
+      <p>月末まであと 9 日</p>
+    </section>
+
+    <section class="card" data-test="stat-saved">
+      <div class="icon">🏦</div>
+      <h2>貯金</h2>
+      <div class="stat">¥45,000</div>
+      <p>目標まであと 55,000 円</p>
+    </section>
+
+    <section class="list">
+      <div class="item"><div class="icon">🍜</div><div class="name">ラーメン一蘭 渋谷スクランブルスクエア店 ランチ</div><div class="amount">¥1,280</div><div class="meta">12/01 食費</div></div>
+      <div class="item"><div class="icon">🚃</div><div class="name">定期券</div><div class="amount">¥8,700</div><div class="meta">11/30 交通</div></div>
+      <div class="item"><div class="icon">🎬</div><div class="name">映画</div><div class="amount">¥1,900</div><div class="meta">11/28 娯楽</div></div>
+    </section>
+
+    <button class="cta" type="button" data-test="add">➕ 支出を追加</button>
+
+    <nav class="tabs" aria-label="メイン">
+      <span>🏠</span><span>📊</span><span>⚙️</span>
+    </nav>
+  </main>
+</body>
+</html>

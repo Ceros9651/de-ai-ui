@@ -48,7 +48,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - 各ビューポートで、見える範囲（`fullPage: false`）とフルページ（`fullPage: true`）を撮る。`position: fixed` のヘッダーや下部タブはフルページで画像の途中に写り込むことがあるが、撮影上の都合なので指摘しない。
 - review: `before-<ビューポート名>.png`（見える範囲）、`before-full-<ビューポート名>.png`（フルページ）。追加の状態は `before-<状態>-<ビューポート名>.png`。
 - ダークモードがあるアプリは、`browser_emulate_media` で `colorScheme: "dark"` にして主ビューポートの見える範囲を1枚撮る（`before-dark-<ビューポート名>.png`）。撮ったら `colorScheme: "light"` に戻す。指摘はライトモードを主にし、ダークで別の問題がある場合だけ触れる。
-- プレビュー（review のみ。主ビューポートの見える範囲だけ）: `preview-F<n>-before.png`（注入前）、`preview-F<n>-<案>.png`（案は A, B, C）。注入スクリプトの出力は `preview-F<n>-before.json` / `preview-F<n>-<案>.json`、注入後に実行した measure.js の出力は `preview-metrics-F<n>-<案>.json`、後始末の確認は `preview-restore.json`。
+- プレビュー（review のみ。主ビューポートの見える範囲だけ）: `preview-F<n>-before.png`（注入前）、`preview-F<n>-<案>.png`（案は A, B, C）。注入スクリプトの出力は `preview-F<n>-before.json` / `preview-F<n>-<案>.json`、後始末の確認は `preview-restore.json`。
 - verify: review と同じ名前の `before-` を `after-` に変えたもの。共通部品の影響確認で他画面を撮る場合は `after-<画面名>-<ビューポート名>.png`。
 - 金額や名前の長い場合など、データでは再現しにくい状態を確かめたいときは、`browser_evaluate` で表示中の DOM の文字だけを一時的に書き換えて撮ってよい（データは変えない。撮影後に再読み込みする）。その場合はレポートに明記する。
 
@@ -108,12 +108,16 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
    - 採用された場合に design-principles.md に追記すべき一行ルール（例: 「一覧の区切りはカードではなく1pxの罫線」）
    - OpenSpec を使うプロジェクトなら、spec に足す要件の素案（「〜しなければならない（SHALL）」の一文と、確認方法が分かるシナリオ1つ）
    - 実画面に当てるための **CSS**（マークアップを変えない範囲で書く。`display: contents`、背景・枠・影の打ち消し、余白の上書きなど）と、症状 S1 の要素を指す **セレクタ**。CSS で近似できない案は、その旨と理由を書く
-8. **プレビュー撮影と崩れ確認**: 全指摘の全案について、主ビューポートで次を行う。CSS で近似できない案は 2 を飛ばし、「画像なし: <理由>」にする。
-   1. 指摘ごとに、ページを再読み込みし（「データの準備」の再読み込みの方法）、データが表示されていることを確かめてから、`inject-preview.js` を CSS 空・セレクタありで実行する（`filename: ".ui-review-tmp/preview-F<n>-before.json"`）。`meta.targetFound` が `false` ならセレクタを直して再実行し、直せなければレポートに書いて先頭位置のまま撮る。そのまま `preview-F<n>-before.png` を撮る。
-   2. 案ごとに、ページを再読み込み → `inject-preview.js` を CSS・セレクタありで実行（`preview-F<n>-<案>.json`。注入を重ねない）→ `meta.injected` が `true` であることを確かめて `preview-F<n>-<案>.png` を撮る → 撮影の**後**に measure.js を全文のまま実行する（`preview-metrics-F<n>-<案>.json`。measure.js はスクロールを先頭に戻すため）→ `node .claude/skills/ui-review/fixtures/metrics.mjs breakage .ui-review-tmp/preview-F<n>-<案>.json .ui-review-tmp/preview-metrics-F<n>-<案>.json .ui-review-tmp/before-metrics-<主ビューポート名>.json` を実行する。
-   3. breakage が「崩れ候補: あり」の案、または「なし」でも撮ったスクショで明らかに崩れている案は、原因を分ける。
-      - **案そのものが原因**（固定幅の指定、余白を削りすぎて文字が重なる、など）→ その案を選択肢から外し、「落とした案」に理由と breakage の該当行を書く。画像は返さない。推奨案を外したら、残った案から推奨を選び直し、推奨理由を書き直す。全案が落ちたら、代替案を1回だけ作り直して同じ確認を行い、それでも残らなければ、その指摘は案なしで返す（メイン側が「そのままにする」だけで聞く）。
-      - **CSS の近似が原因**（マークアップ変更を CSS で近似したためで、実装すれば起きない）→ 案は外さず、「画像なし: 近似で崩れる（<信号>）」とし、撮った画像は返さない。
+8. **プレビュー撮影と崩れ確認**（手順 6 の並べ替えと F 番号の確定の**後**に行う。ファイル名の F 番号はレポートの F 番号と同じにする。仮番号を使わない）。全指摘の全案を、主ビューポートで撮る。**省略しない**: 案が多くても、CSS で近似できる案は全部撮る。
+   - **コンテキストの節約**（これで全案を回せる）: `inject-preview.js` は最初に1回だけ Read し、以後は同じ文面のプレースホルダだけを替えて渡す。`browser_evaluate` には必ず `filename` を付け、保存した JSON は Read しない（`meta` の確認は、保存を伴わない短い確認か、breakage の出力で足りる）。案ごとの判定は breakage の出力（表と最後の1行）だけを見る。measure.js は案ごとには実行しない（コントラストの増減は注入スクリプトが同じ画面で測る）。
+   - CSS で近似できない案は撮らず、「画像なし: <理由>」にする。**撮れなかった案は「画像なし」と区別し、「未撮影」として理由とともに数える**（レポートの「対象」に件数を書く）。推奨案を未撮影のまま返してはいけない。
+   1. 指摘ごとに、ページを再読み込みし（「データの準備」の再読み込みの方法）、データが表示されていることを確かめてから、`inject-preview.js` を CSS 空・セレクタありで実行する（`filename: ".ui-review-tmp/preview-F<n>-before.json"`）。`targetFound` が `false` ならセレクタを直して再実行し、直せなければレポートに書いて先頭位置のまま撮る。そのまま `preview-F<n>-before.png` を撮る。
+   2. 案ごとに、ページを再読み込み → `inject-preview.js` を CSS・セレクタありで実行（`preview-F<n>-<案>.json`。注入を重ねない）→ `preview-F<n>-<案>.png` を撮る → `node .claude/skills/ui-review/fixtures/metrics.mjs breakage .ui-review-tmp/preview-F<n>-<案>.json` を実行する。`injected` が `false` なら注入に失敗しているので、CSS を直して再実行する。
+   3. 崩れの判定。`breakage` の信号は、注入前の値からの**増加**だけを数える（元からある問題は差し引く）。`position: fixed` / `sticky` の要素は重なりの対象外なので、固定ヘッダー・下部タブが本文に被るかは、撮ったスクショ（と注入前の画像）を見て確かめる。
+      - **案そのものが原因の崩れ**（breakage が「あり」で、スクショでも崩れている。または固定要素が、注入前には無かった被り方をしている）→ その案を選択肢から外し、「落とした案」に理由と breakage の該当行を書く。画像は返さない。推奨案を外したら、残った案から推奨を選び直し、推奨理由を書き直す。全案が落ちたら、代替案を1回だけ作り直して同じ確認を行い、それでも残らなければ、その指摘は案なしで返す（メイン側が「そのままにする」だけで聞く）。
+      - **CSS の近似が原因の崩れ**（マークアップ変更を CSS で近似したためで、実装すれば起きない）→ 案は外さず、「画像なし: 近似で崩れる（<信号>）」とし、撮った画像は返さない。
+      - **誤検知**（breakage は「あり」だが、スクショでは崩れていない）→ 案を残し画像を返す。「崩れ判定」に、機械判定が「あり」だったこととスクショで問題が無いことを書く。
+      - **元からの問題**（注入前の画像にも同じ被り・はみ出しがある）→ 案のせいにしない。案は残し、「崩れ判定」にその旨を書く。
    4. 全部撮り終えたら、ページを再読み込みし、`inject-preview.js` を CSS 空・セレクタ空で実行して（`preview-restore.json`）`meta.leftover` が `false` であることを確かめる。`true` なら再読み込みをやり直す。結果をレポートの「対象」に書く。
    - `breakage` が失敗した（Node.js が無い、ファイルが読めない）場合は、エラーの内容をレポートに書き、スクショの目視だけで判定する。
 
@@ -150,7 +154,7 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 ## 対象
 - 画面: <名前> (<URL>)
 - スクショ: <.ui-review-tmp/ 内のファイル名一覧>
-- プレビュー: 撮影 <n> 枚 / 画像なし <n> 案 / 落とした案 <n> 件。撮影後の注入要素: <なし（`preview-restore.json` の `meta.leftover` = false で確認済み）／あり（理由）>
+- プレビュー: 撮影 <n> 枚 / 画像なし <n> 案 / 未撮影 <n> 案（理由）/ 落とした案 <n> 件。撮影後の注入要素: <なし（`preview-restore.json` の `meta.leftover` = false で確認済み）／あり（理由）>
 
 ## 計測サマリ
 - 計測ファイル: <.ui-review-tmp/ 内の before-metrics-*.json の一覧>（measure.js バージョン <n>）
