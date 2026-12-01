@@ -8,9 +8,9 @@ Rounded cards everywhere, icons and emoji on every label, purple-to-blue gradien
 
 Running `/ui-review <screen>` does the following:
 
-1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
-2. For each issue (highest severity first, labeled like `【重大度 7/9・確信度 高】`), offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option, a preview, and the impact on other screens; "leave as is" is always an option).
-3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`).
+1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a shared token, a shared component, or a repeated snippet) rather than by symptom, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
+2. For each issue (highest severity first, labeled like `【重大度 7/9・確信度 高】`), offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option, a preview, and the impact on other screens; "leave as is" is always an option). If the adopted fixes contradict each other (for example, "remove the card" and "make the card's corners smaller"), you are asked to resolve it before anything is filed.
+3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`). tasks.md is ordered by dependency (tokens, then shared components, then screen-specific).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it.
 
 After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on) and the thresholds still exceeded after the fix. It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on).
@@ -119,6 +119,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
 ## Design decisions
 
 - Subagents cannot ask the user questions, so analysis (`ui-reviewer`) and consultation (AskUserQuestion in the main conversation) are separated.
+- Issues are grouped by root cause, and the fixes for one cause are offered as a single either-or question. Contradictions between fixes for different causes are checked in the main conversation after all answers are collected and before filing (nothing is filed while a contradiction remains).
 - There is no cap on the number of issues. A single review consults you on all of them, and every adopted fix goes into one change (nothing is deferred to a later review).
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
