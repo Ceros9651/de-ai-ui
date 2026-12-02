@@ -13,10 +13,123 @@
 //   node metrics.mjs breakage <inject.json>
 //     inject-preview.js の出力、注入後に実行した measure.js の出力、注入前の before-metrics-<VP>.json を比べ、
 //     崩れの信号ごとの表と「崩れ候補: あり／なし」の行を Markdown で出す。
+//   node metrics.mjs same <a.png> <b.png>
+//     2つの PNG を画素単位で比べ、「差分なし」か「差分 <n> 画素（範囲 …）」を1行で出す（撮影の安定性の確認）。
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { inflateSync } from "node:zlib";
+
+// ---- PNG の画素比較（撮影の安定性の確認用） ----
+// 対応: ビット深度 8、カラータイプ 2（RGB）と 6（RGBA）、インターレースなし（Playwright のスクショの形式）。
+
+const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
+
+export function decodePng(buf) {
+  for (let i = 0; i < 8; i++) {
+    if (buf[i] !== PNG_SIG[i]) throw new Error("PNG ではありません");
+  }
+  let pos = 8;
+  let ihdr = null;
+  const idat = [];
+  while (pos + 8 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString("latin1", pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") {
+      ihdr = {
+        width: data.readUInt32BE(0),
+        height: data.readUInt32BE(4),
+        bitDepth: data[8],
+        colorType: data[9],
+        interlace: data[12],
+      };
+    } else if (type === "IDAT") {
+      idat.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    pos += 12 + len; // 長さ4 + 型4 + データ + CRC4
+  }
+  if (!ihdr) throw new Error("IHDR が無い");
+  if (ihdr.bitDepth !== 8 || (ihdr.colorType !== 2 && ihdr.colorType !== 6) || ihdr.interlace !== 0) {
+    throw new Error(
+      `未対応の PNG（bitDepth=${ihdr.bitDepth}, colorType=${ihdr.colorType}, interlace=${ihdr.interlace}）。対応は 8bit の RGB / RGBA、インターレースなし`
+    );
+  }
+  const { width, height, colorType } = ihdr;
+  const channels = colorType === 6 ? 4 : 3;
+  const stride = width * channels;
+  const raw = inflateSync(Buffer.concat(idat));
+  const out = Buffer.alloc(stride * height);
+  let prev = Buffer.alloc(stride);
+  let rp = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = raw[rp++];
+    const row = out.subarray(y * stride, (y + 1) * stride);
+    for (let x = 0; x < stride; x++) {
+      const v = raw[rp++];
+      const a = x >= channels ? row[x - channels] : 0; // 左
+      const b = prev[x]; // 上
+      const c = x >= channels ? prev[x - channels] : 0; // 左上
+      let r;
+      switch (filter) {
+        case 0: r = v; break;
+        case 1: r = v + a; break;
+        case 2: r = v + b; break;
+        case 3: r = v + Math.floor((a + b) / 2); break;
+        case 4: {
+          const p = a + b - c;
+          const pa = Math.abs(p - a);
+          const pb = Math.abs(p - b);
+          const pc = Math.abs(p - c);
+          const pred = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+          r = v + pred;
+          break;
+        }
+        default: throw new Error(`未知のフィルタ ${filter}`);
+      }
+      row[x] = r & 0xff;
+    }
+    prev = row;
+  }
+  return { width, height, channels, pixels: out };
+}
+
+// 2つの PNG の画素を比べる。戻り値は1行の文字列。
+export function samePng(aBuf, bBuf) {
+  const a = decodePng(aBuf);
+  const b = decodePng(bBuf);
+  if (a.width !== b.width || a.height !== b.height) {
+    return `サイズ違い: ${a.width}x${a.height} / ${b.width}x${b.height}`;
+  }
+  let count = 0;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -1;
+  let y1 = -1;
+  for (let y = 0; y < a.height; y++) {
+    for (let x = 0; x < a.width; x++) {
+      const ai = (y * a.width + x) * a.channels;
+      const bi = (y * b.width + x) * b.channels;
+      let diff = false;
+      for (let k = 0; k < 3; k++) {
+        if (a.pixels[ai + k] !== b.pixels[bi + k]) diff = true;
+      }
+      if (a.channels === 4 && b.channels === 4 && a.pixels[ai + 3] !== b.pixels[bi + 3]) diff = true;
+      if (diff) {
+        count++;
+        if (x < x0) x0 = x;
+        if (y < y0) y0 = y;
+        if (x > x1) x1 = x;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (count === 0) return "差分なし";
+  return `差分 ${count} 画素（範囲 x=${x0}, y=${y0}, w=${x1 - x0 + 1}, h=${y1 - y0 + 1}）`;
+}
 
 // ---- 読み込み（MCP の保存形式の揺れに寛容に） ----
 
@@ -488,8 +601,15 @@ function main(argv) {
     process.stdout.write(breakage(readJson(args[0])) + "\n");
     return;
   }
+  if (cmd === "same" && args.length === 2) {
+    // 差分の有無では終了コードを変えない（結果は標準出力の1行）
+    const a = readFileSync(args[0]);
+    const b = readFileSync(args[1]);
+    process.stdout.write(samePng(a, b) + "\n");
+    return;
+  }
   process.stderr.write(
-    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n"
+    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n  node metrics.mjs same <a.png> <b.png>\n"
   );
   process.exitCode = 2;
 }

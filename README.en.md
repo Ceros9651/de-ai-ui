@@ -53,11 +53,13 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
      "mcpServers": {
        "playwright": {
          "command": "npx",
-         "args": ["@playwright/mcp@latest", "--isolated", "--output-dir", ".ui-review-tmp"]
+         "args": ["@playwright/mcp@latest", "--isolated", "--output-dir", ".ui-review-tmp", "--init-script", ".claude/skills/ui-review/fixtures/freeze-clock.js"]
        }
      }
    }
    ```
+
+   `--init-script` freezes the screenshot browser's clock at the date in "撮影の固定日時" (fixed capture date) in `project.md` (default: 2026-01-15 noon). Without it, date-dependent values such as "this month" totals do not match between Before and After. Restart Claude Code after adding or changing it. Before each capture, the screenshot waits for fonts to load and stops animations (`fixtures/stabilize.js`).
 
 2. Add the temporary screenshot folder to `.gitignore`:
 
@@ -109,7 +111,9 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
     references.md                    Curated reference apps (picked on the first run)
     templates/project.md             Project settings template (filled in as project.md on the first run)
     fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
-    fixtures/metrics.mjs             Merges the metrics JSON, prints the Before/After diff table, and checks thresholds (judge)
+    fixtures/metrics.mjs             Merges the metrics JSON, prints the Before/After diff table, checks thresholds (judge), and compares two captures of the same screen pixel by pixel (same)
+    fixtures/freeze-clock.js         Freezes the capture browser's clock (loaded via Playwright MCP's --init-script)
+    fixtures/stabilize.js            Run before every capture: waits for fonts, stops animations, and checks that the clock is frozen
     templates/design-principles.md   Design principles template
   skills/grill-me/                   /grill-me entry point (only calls grilling; vendored unmodified from mattpocock/skills)
   skills/grilling/                   The plan-grilling skill itself (same source; pinned commit in SOURCE.md)
@@ -121,6 +125,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
 - Subagents cannot ask the user questions, so analysis (`ui-reviewer`) and consultation (AskUserQuestion in the main conversation) are separated.
 - Issues are grouped by root cause, and the fixes for one cause are offered as a single either-or question. Contradictions between fixes for different causes are checked in the main conversation after all answers are collected and before filing (nothing is filed while a contradiction remains).
 - `ui-reviewer` challenges its own issues before submitting them and keeps the ones that did not survive in the report as "dropped issues" (落とした指摘) with reasons (the questions and the drop rule are in the "反証" section of [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md)). The effect is checked against a sample with deliberate AI-looking UI (`tests/ui-review-fixtures/sample-app/`) and a carefully built evaluation sample (`tests/ui-review-fixtures/careful-app/`; its README lists the elements that look suspicious but are legitimate).
+- Each review captures the main viewport twice and checks pixel-for-pixel that the two captures match. If they do not match, changes within that area are not used as grounds for issues. The stabilization (fonts, animations, date) exists to prevent false Before/After differences.
 - There is no cap on the number of issues. A single review consults you on all of them, and every adopted fix goes into one change (nothing is deferred to a later review).
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases.
 - The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.

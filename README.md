@@ -53,11 +53,13 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
      "mcpServers": {
        "playwright": {
          "command": "npx",
-         "args": ["@playwright/mcp@latest", "--isolated", "--output-dir", ".ui-review-tmp"]
+         "args": ["@playwright/mcp@latest", "--isolated", "--output-dir", ".ui-review-tmp", "--init-script", ".claude/skills/ui-review/fixtures/freeze-clock.js"]
        }
      }
    }
    ```
+
+   `--init-script` は撮影中の時計を `project.md` の「撮影の固定日時」（既定は 2026-01-15 正午）で止めます。これが無いと、今日の日付に依存する表示（「今月」の集計など）が Before/After で揃いません。追加・変更のあとは Claude Code を再起動します。撮影の前には、フォントの読み込みを待ち、アニメーションを止めてから撮ります（`fixtures/stabilize.js`）。
 
 2. `.gitignore` に撮影の一時フォルダを追加します。
 
@@ -109,7 +111,9 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
     references.md                    厳選した参考アプリ（初回に候補から選んで登録）
     templates/project.md             プロジェクト設定のひな形（初回に project.md として埋める）
     fixtures/measure.js              固定の計測スクリプト（表示中の要素だけを件数と面積で集計。コントラスト比も測る）
-    fixtures/metrics.mjs             計測値（metrics JSON）の結合、Before/After の差分表、閾値の判定（judge）
+    fixtures/metrics.mjs             計測値（metrics JSON）の結合、Before/After の差分表、閾値の判定（judge）、同じ画面の2回撮りの画素比較（same）
+    fixtures/freeze-clock.js         撮影中の日付を固定する（Playwright MCP の --init-script で読ませる）
+    fixtures/stabilize.js            撮影前に毎回。フォントの読み込みを待ち、アニメーションを止め、日付の固定を確かめる
     templates/design-principles.md   デザイン方針ファイルのひな形
   skills/grill-me/                   /grill-me の入口（grilling を呼ぶだけ。mattpocock/skills から無改変で取り込み）
   skills/grilling/                   質問攻めで計画を詰める本体（同上。SOURCE.md に取り込み元のコミット）
@@ -121,6 +125,7 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 - サブエージェントはユーザーに直接質問できないため、分析（`ui-reviewer`）と相談（メインの会話の AskUserQuestion）を分けています。
 - 指摘は根本原因ごとにまとめ、1つの原因に対する案は1問の択一で出します。原因の違う案どうしの矛盾は、全回答を集めたあと起票の前にメインの会話で確認します（矛盾が残ったままでは起票しません）。
 - 指摘は提出前に `ui-reviewer` 自身が反証し、反証に耐えなかったものを「落とした指摘」としてレポートに理由付きで残します（問いと落とす基準は [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) の「反証」）。効果は、AIっぽさをわざと入れた見本（`tests/ui-review-fixtures/sample-app/`）と、丁寧に作った評価用見本（`tests/ui-review-fixtures/careful-app/`。紛らわしいが正当な要素の一覧は同ディレクトリの README）で確かめています。
+- 撮影は、同じ画面を続けて2回撮って画素が一致することを毎回確かめます。一致しなければ、その範囲の変化は指摘の根拠に使いません。撮影の安定化（フォント・アニメーション・日付）は、Before と After の偽の差分を防ぐためのものです。
 - 指摘の件数に上限はありません。1回のレビューで全件を相談し、採用したものはすべて1つの change でまとめて直します（次回に先送りしません）。
 - 参考にするのは実在するアプリだけです。テンプレート配布サイト、コンセプト作品、AI生成のショーケースは参考にしません。
 - 撮影用のブラウザは `--isolated` で起動し、利用者の端末のデータには触れません。空状態しか撮れない画面は、`project.md` の「データの準備」に撮影用のデータの入れ方を書けます。

@@ -24,7 +24,8 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - ブラウザ操作で **保存・削除・送信・インポートなどデータを変えるボタンは押さない**。状態を切り替えるための操作（タブの切替、期間の切替など）だけ行う。データの用意は `project.md` の「データの準備」の方法で行う。
 - **計測用の JS をその場で書かない。** 計測は必ず `.claude/skills/ui-review/fixtures/measure.js` で行う（下の「計測」）。足りない項目があっても、その場で別の JS を書いて数値を足さない。必要ならスクショとコードで示し、review のレポートの「計測サマリ」に「measure.js に足したい項目」として書く。
 - **プレビューの注入用の JS もその場で書かない。** 注入は `.claude/skills/ui-review/fixtures/inject-preview.js` の全文のうち、プレースホルダ2つ（`/*__PREVIEW_CSS__*/` と `/*__TARGET_SELECTOR__*/`）だけを置き換えて `browser_evaluate` に渡す。CSS にバッククォートと `${` を含めない。CSS で近似できない変更（マークアップの変更が必要なもの）を、その場の JS で DOM を書き換えて再現しない。その案は「画像なし」にする。
-- **Bash で実行してよいのは `node .claude/skills/ui-review/fixtures/metrics.mjs judge ...` と `node .claude/skills/ui-review/fixtures/metrics.mjs breakage ...` だけ。** ファイルの作成・移動・削除や、ほかのコマンド（lint、テスト、git、パッケージの導入など）は実行しない。閾値の判定は judge の出力に、崩れの判定は breakage の出力に従い、計測値や信号を自分で見比べて判定しない。
+- **撮影の前の安定化は `.claude/skills/ui-review/fixtures/stabilize.js` の全文を変えずに行う。** 下の「撮影の安定化」を見る。
+- **Bash で実行してよいのは `node .claude/skills/ui-review/fixtures/metrics.mjs judge ...`、`node .claude/skills/ui-review/fixtures/metrics.mjs breakage ...`、`node .claude/skills/ui-review/fixtures/metrics.mjs same ...` だけ。** ファイルの作成・移動・削除や、ほかのコマンド（lint、テスト、git、パッケージの導入など）は実行しない。閾値の判定は judge の出力に、崩れの判定は breakage の出力に従い、計測値や信号を自分で見比べて判定しない。
 
 ## 入力（呼び出し元から渡される）
 
@@ -40,6 +41,21 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - 再読み込み後は、データが画面に表示されていることを確かめ、`window.scrollTo(0, 0)` で先頭に戻してから撮る。
 - 方法が「なし」なら、そのまま撮る。空状態しか撮れなかった画面は、その旨をレポートに書く。
 
+## 撮影の安定化（review / verify / プレビューで毎回）
+
+同じ画面を別の日・別の読み込みで撮っても差が出ないよう、撮影の前に次を毎回行う。
+
+1. **reduced-motion**: 撮影を始める前（セッションの最初）に `browser_emulate_media` で `reducedMotion: "reduce"` をエミュレートする。ダークモードへ切り替えるときは `colorScheme` だけを渡し、reducedMotion は変えない。
+2. **フォントと動き**: ページを開いた・再読み込みした・ビューポートを変えた・タブなど状態を切り替えた・DOM の文字を書き換えた・ダークに切り替えたあと、**撮る前に** `.claude/skills/ui-review/fixtures/stabilize.js` の全文を変えずに `browser_evaluate` の `function` に渡す（`filename` は付けない）。これは Web フォントの読み込みを待ち、animation / transition / キャレットを止め、描画が落ち着くまで待つ。
+3. **日付の固定**: 日付は `.claude/skills/ui-review/fixtures/freeze-clock.js` を Playwright MCP の `--init-script` で読ませて固定する（`.mcp.json` の設定。ページのスクリプトより前に、時計が固定日時で止まる）。ui-reviewer は日付を変える操作をしない。stabilize.js の返り値の `clock` を確かめる。
+   - `clock.fixed` が `true` なら、レポートの「対象」に「日付の固定: <clock.iso>」と書く。
+   - `false` なら撮影は続け、「対象」に「日付の固定: なし（<clock.reason>）」と書く。
+4. **フォント**: `fonts.failed` が1以上なら、`fonts.failedFamilies` の名前を「対象」の「撮影の安定」に書く（撮影は続ける）。
+5. **2回撮りの確認**（review / verify で毎回、主ビューポートの見える範囲）: 見える範囲の撮影（`before-<主>.png` / verify は `after-<主>.png`）の後、ページを再読み込みし（「データの準備」の方法）、データが表示されていることを確かめ、`window.scrollTo(0, 0)` の後に手順2の stabilize.js を実行して、`filename: ".ui-review-tmp/recheck-before-<主>.png"`（verify は `recheck-after-<主>.png`）で撮る。続けて `node .claude/skills/ui-review/fixtures/metrics.mjs same .ui-review-tmp/before-<主>.png .ui-review-tmp/recheck-before-<主>.png`（verify は after 側）を実行し、出力の1行（「差分なし」または「差分 <n> 画素（範囲 …）」）をそのまま控える。
+   - 差分があれば、その範囲の変化は指摘や判定の根拠にしない。
+   - `same` が失敗したら（非対応の形式、ファイルが読めない）、エラーの内容を書き、2枚を目視で比べる。
+   - `recheck-*.png` は指摘の根拠にせず、起票のときに `screenshots/` へ移さない。
+
 ## スクショの保存
 
 `browser_take_screenshot` の `filename` は **リポジトリ直下からの相対パス**として扱われる（`--output-dir` はスナップショットやログの出力先で、スクショには効かない）。必ず `.ui-review-tmp/` を付けて、`filename: ".ui-review-tmp/before-mobile.png"` のように指定する。`type` は `png`。保存先への移動はメイン側が行う。
@@ -47,7 +63,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - ビューポートは `project.md` の表に従う（`browser_resize`）。名前をファイル名に使う。
 - 各ビューポートで、見える範囲（`fullPage: false`）とフルページ（`fullPage: true`）を撮る。`position: fixed` のヘッダーや下部タブはフルページで画像の途中に写り込むことがあるが、撮影上の都合なので指摘しない。
 - review: `before-<ビューポート名>.png`（見える範囲）、`before-full-<ビューポート名>.png`（フルページ）。追加の状態は `before-<状態>-<ビューポート名>.png`。
-- ダークモードがあるアプリは、`browser_emulate_media` で `colorScheme: "dark"` にして主ビューポートの見える範囲を1枚撮る（`before-dark-<ビューポート名>.png`）。撮ったら `colorScheme: "light"` に戻す。指摘はライトモードを主にし、ダークで別の問題がある場合だけ触れる。
+- ダークモードがあるアプリは、`browser_emulate_media` で `colorScheme: "dark"` にして（`colorScheme` だけを渡し、reducedMotion は変えない）、手順2の stabilize.js を実行してから主ビューポートの見える範囲を1枚撮る（`before-dark-<ビューポート名>.png`）。撮ったら `colorScheme: "light"` に戻す。指摘はライトモードを主にし、ダークで別の問題がある場合だけ触れる。
 - プレビュー（review のみ。主ビューポートの見える範囲だけ）: `preview-F<n>-before.png`（注入前）、`preview-F<n>-<案>.png`（案は A, B, C）。注入スクリプトの出力は `preview-F<n>-before.json` / `preview-F<n>-<案>.json`、後始末の確認は `preview-restore.json`。
 - verify: review と同じ名前の `before-` を `after-` に変えたもの。共通部品の影響確認で他画面を撮る場合は `after-<画面名>-<ビューポート名>.png`。
 - 金額や名前の長い場合など、データでは再現しにくい状態を確かめたいときは、`browser_evaluate` で表示中の DOM の文字だけを一時的に書き換えて撮ってよい（データは変えない。撮影後に再読み込みする）。その場合はレポートに明記する。
@@ -57,7 +73,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 Before と After を同じ物差しで比べるため、計測は固定のスクリプトで行い、結果はブラウザから直接ファイルに保存する。
 
 1. `.claude/skills/ui-review/fixtures/measure.js` を Read する。中身は関数式1つ（`async () => { ... }`）。
-2. 各ビューポートで、データを準備して再読み込みした直後の**初期状態**（タブの切替や DOM の文字の書き換えをする前）に、Read した**全文を1文字も変えずに** `browser_evaluate` の `function` に渡す。`filename` を付けて保存する:
+2. 各ビューポートで、データを準備して再読み込みした直後の**初期状態**（タブの切替や DOM の文字の書き換えをする前）に、まず「撮影の安定化」の2（stabilize.js）を実行し、そのあと Read した**全文を1文字も変えずに** `browser_evaluate` の `function` に渡す。`filename` を付けて保存する:
    - review: `filename: ".ui-review-tmp/before-metrics-<ビューポート名>.json"`
    - verify: `filename: ".ui-review-tmp/after-metrics-<ビューポート名>.json"`
    - ダークモードの撮影をしたら、そのまま（`colorScheme: "dark"` のまま）もう1回実行して `before-metrics-dark-<ビューポート名>.json`（verify は `after-`）に保存する。
@@ -89,7 +105,7 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 ## mode: review
 
 1. **把握**: 対象画面のコンポーネント、使っている共通部品、スタイル定義（`project.md` の「スタイリング」「デザイントークンの場所」）を読む。
-2. **撮影**: データを準備し、`project.md` のビューポートでスクショを撮る。主要な状態（タブの切替、空状態、アラート表示など）があれば追加で撮る。
+2. **撮影**: データを準備し、`project.md` のビューポートでスクショを撮る（撮る前に「撮影の安定化」の1〜4）。主要な状態（タブの切替、空状態、アラート表示など）があれば追加で撮る。主ビューポートの見える範囲は、撮った後に「撮影の安定化」の5の2回撮りを行う。
 3. **計測**: 上の「計測」の手順で、各ビューポートの `before-metrics-<ビューポート名>.json` を保存する（撮影と同じビューポートで、撮影の前後どちらでもよいが初期状態で行う）。
 4. **閾値の判定**: 上の「閾値の判定」の手順で judge を実行する。
 5. **検出**: judge で「超え」になった閾値は**すべて**調べ、指摘にするか、指摘にしない理由を付けて「見送り」にする（anti-patterns.md の「見送りの目安」を参照）。そのうえで、anti-patterns.md の4カテゴリと design-principles.md に沿って、スクショ・コード・計測値を突き合わせて問題を洗い出す。閾値を超えていない兆候も、スクショとコードの両方で示せれば指摘してよい。計測値を根拠に使うときは JSON のキー名を添える（例: `borderRadius.ge8.areaRatio = 0.62`）。コントラストが基準未満の文字（`contrast.worst` のうち `ratio < threshold`）も、スクショで確かめたうえで指摘に含める（カテゴリは、原因に応じて4カテゴリか「方針違反」。どれにも当たらなければ「コントラスト」）。
@@ -119,8 +135,8 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 9. **プレビュー撮影と崩れ確認**（手順 7 の並べ替えと F 番号の確定の**後**に行う。ファイル名の F 番号はレポートの F 番号と同じにする。仮番号を使わない）。全指摘の全案を、主ビューポートで撮る。**省略しない**: 案が多くても、CSS で近似できる案は全部撮る。
    - **コンテキストの節約**（これで全案を回せる）: `inject-preview.js` は最初に1回だけ Read し、以後は同じ文面のプレースホルダだけを替えて渡す。`browser_evaluate` には必ず `filename` を付け、保存した JSON は Read しない（`meta` の確認は、保存を伴わない短い確認か、breakage の出力で足りる）。案ごとの判定は breakage の出力（表と最後の1行）だけを見る。measure.js は案ごとには実行しない（コントラストの増減は注入スクリプトが同じ画面で測る）。
    - CSS で近似できない案は撮らず、「画像なし: <理由>」にする。**撮れなかった案は「画像なし」と区別し、「未撮影」として理由とともに数える**（レポートの「対象」に件数を書く）。推奨案を未撮影のまま返してはいけない。
-   1. 指摘ごとに、ページを再読み込みし（「データの準備」の再読み込みの方法）、データが表示されていることを確かめてから、`inject-preview.js` を CSS 空・セレクタありで実行する（`filename: ".ui-review-tmp/preview-F<n>-before.json"`）。`targetFound` が `false` ならセレクタを直して再実行し、直せなければレポートに書いて先頭位置のまま撮る。そのまま `preview-F<n>-before.png` を撮る。
-   2. 案ごとに、ページを再読み込み → `inject-preview.js` を CSS・セレクタありで実行（`preview-F<n>-<案>.json`。注入を重ねない）→ `preview-F<n>-<案>.png` を撮る → `node .claude/skills/ui-review/fixtures/metrics.mjs breakage .ui-review-tmp/preview-F<n>-<案>.json` を実行する。`injected` が `false` なら注入に失敗しているので、CSS を直して再実行する。
+   1. 指摘ごとに、ページを再読み込みし（「データの準備」の再読み込みの方法）、データが表示されていることを確かめてから、stabilize.js（「撮影の安定化」の2）を実行し、続けて `inject-preview.js` を CSS 空・セレクタありで実行する（`filename: ".ui-review-tmp/preview-F<n>-before.json"`）。`targetFound` が `false` ならセレクタを直して再実行し、直せなければレポートに書いて先頭位置のまま撮る。そのまま `preview-F<n>-before.png` を撮る。
+   2. 案ごとに、ページを再読み込み → stabilize.js → `inject-preview.js` を CSS・セレクタありで実行（`preview-F<n>-<案>.json`。注入を重ねない）→ `preview-F<n>-<案>.png` を撮る → `node .claude/skills/ui-review/fixtures/metrics.mjs breakage .ui-review-tmp/preview-F<n>-<案>.json` を実行する。`injected` が `false` なら注入に失敗しているので、CSS を直して再実行する。
    3. 崩れの判定。`breakage` の信号は、注入前の値からの**増加**だけを数える（元からある問題は差し引く）。`position: fixed` / `sticky` の要素は重なりの対象外なので、固定ヘッダー・下部タブが本文に被るかは、撮ったスクショ（と注入前の画像）を見て確かめる。
       - **案そのものが原因の崩れ**（breakage が「あり」で、スクショでも崩れている。または固定要素が、注入前には無かった被り方をしている）→ その案を選択肢から外し、「落とした案」に理由と breakage の該当行を書く。画像は返さない。推奨案を外したら、残った案から推奨を選び直し、推奨理由を書き直す。全案が落ちたら、代替案を1回だけ作り直して同じ確認を行い、それでも残らなければ、その指摘は案なしで返す（メイン側が「そのままにする」だけで聞く）。
       - **CSS の近似が原因の崩れ**（マークアップ変更を CSS で近似したためで、実装すれば起きない）→ 案は外さず、「画像なし: 近似で崩れる（<信号>）」とし、撮った画像は返さない。
@@ -132,7 +148,9 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 ## mode: verify
 
 1. change のディレクトリの proposal.md / tasks.md（あれば design.md と specs）と `screenshots/before-*.png` を読む。`screenshots/preview-*.png` があれば、採用案の「目標の見た目」の参考として読む（CSS 注入による近似なので、一致は求めない。無ければ従来どおり）。`screenshots/before-metrics.json` があれば、それも Read して判定の根拠に使ってよい（無ければ「計測導入前の change」としてスクショだけで判定する）。
-2. データを準備し、review と同じビューポート・同じURL・同じ状態で after を撮る。上の「計測」の手順で、review と同じビューポート（ダークも同じ）の `after-metrics-<ビューポート名>.json` を保存し、上の「閾値の判定」の手順で judge を実行する。
+2. データを準備し、review と同じビューポート・同じURL・同じ状態で after を撮る（撮る前に「撮影の安定化」の1〜4）。主ビューポートは「撮影の安定化」の5の2回撮りも行う（ファイル名は `recheck-after-<主>.png`）。
+   - 固定日時の照合: change の proposal.md の Impact にある `撮影の固定日時: <iso>` の行と、stabilize.js の `clock.iso` を比べる。違えば「対象」に書き、日付に依存する表示（「今月」の見出しや集計など）の差は判定の根拠にしない。行が無ければ（この変更より前に起票された change）「Before は安定化導入前」と書く。
+   - 上の「計測」の手順で、review と同じビューポート（ダークも同じ）の `after-metrics-<ビューポート名>.json` を保存し、上の「閾値の判定」の手順で judge を実行する。
 3. 各 task について「意図通り直っているか」を Before/After とコードで判定する。After が採用案のプレビュー画像と大きく違う（例: 画像では区切りが罫線なのに After ではカードの影が残っている）場合は、そのタスクの判定で触れる。計測値を根拠にするときは Before と After の値をキー名付きで書く（例: `borderRadius.ge8.count 12 → 3`）。差分表はメイン側がスクリプトで作るので、ここでは判定に使った値だけでよい。change が直したカテゴリの閾値が After でも「超え」のままなら、そのタスクの判定で必ず触れる。超えたままでも「OK」とするなら、その理由（例: 残っている角丸は独立して操作するカードだけ）を書く。lint・テストの実行はしないので、それらのタスクは「メイン側で確認」とする。
 4. anti-patterns.md と design-principles.md で画面を再チェックし、**修正によって新たに生まれたAIっぽさ**がないか確認する（例: カードを外した代わりに区切り線だらけになった、アイコンを消して操作の手がかりがなくなった）。
 5. 副作用（レイアウト崩れ、狭い幅でのはみ出し、コントラスト低下、フォーカス表示の消失、タップ領域の縮小、読み上げ順の乱れ）を確認する。コントラストは、After の `contrast.worst` のうち `ratio < threshold` の要素と、Before からの `contrast.failing.count` の増加を見て、増えていればスクショで確かめて副作用に書く。共通部品やトークンを変えた change なら、proposal.md の Impact に挙がった他画面も撮って確認する。
@@ -162,6 +180,9 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 ## 対象
 - 画面: <名前> (<URL>)
 - スクショ: <.ui-review-tmp/ 内のファイル名一覧>
+- 撮影の安定: <主ビューポートの2回撮りの `same` の出力（「差分なし」／「差分 <n> 画素（範囲 …）」）。判定不能なら理由>
+- 日付の固定: <clock.iso（固定できている場合）／ なし（<clock.reason>）>
+- フォント: <読み込み失敗があれば fonts.failedFamilies ／ なし>
 - プレビュー: 撮影 <n> 枚 / 画像なし <n> 案 / 未撮影 <n> 案（理由）/ 落とした案 <n> 件。撮影後の注入要素: <なし（`preview-restore.json` の `meta.leftover` = false で確認済み）／あり（理由）>
 
 ## 計測サマリ
@@ -247,6 +268,9 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 ## 対象
 - change: <名前> / 画面: <名前>
 - スクショ: <after のファイル名>
+- 撮影の安定: <主ビューポートの2回撮りの `same` の出力。差分があればその範囲と、判定に使わなかったこと>
+- 日付の固定: <clock.iso ／ なし（理由）>。change の固定日時（`撮影の固定日時`）との照合: <一致 ／ 食い違い（値）／ 安定化導入前の change>
+- フォント: <読み込み失敗があれば fonts.failedFamilies ／ なし>
 - 計測ファイル: <.ui-review-tmp/ 内の after-metrics-*.json の一覧>（measure.js バージョン <n>）。Before の計測値: <あり / なし（計測導入前の change）>
 
 ## 閾値判定（After）

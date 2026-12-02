@@ -31,7 +31,7 @@ disable-model-invocation: true
 4. dev サーバーが起動しているか、`project.md` の「起動確認」で確かめる。
    - 起動していなければ、起動コマンドを Bash の `run_in_background` で起動し、出力に URL が出るまで待つ。ポートが変わった場合は出力の URL を使う。
    - 自分で起動したサーバーは、フローの最後に止める。
-5. Playwright MCP（`mcp__playwright__*`）が使えるか確認する。使えなければ、`.mcp.json` に `playwright` サーバーを追加して Claude Code を再起動するよう伝えて止める（README の導入手順を案内する）。
+5. Playwright MCP（`mcp__playwright__*`）が使えるか確認する。使えなければ、`.mcp.json` に `playwright` サーバーを追加して Claude Code を再起動するよう伝えて止める（README の導入手順を案内する）。使えても、`.mcp.json` の `playwright` の args に `--init-script` と `.claude/skills/ui-review/fixtures/freeze-clock.js` が無ければ、「撮影中は日付が固定されない」ことを伝えてから、足して Claude Code を再起動するか（推奨）、このまま続けるかを AskUserQuestion で聞く。
 6. `references.md` に参考アプリが1件も無ければ「参考リスト初期化」を先に行う。
 7. `docs/design-principles.md` が無ければ、`templates/design-principles.md` をコピーして作る。
 8. `.ui-review-tmp/` に前回の残りがあれば削除しておく。
@@ -57,6 +57,7 @@ disable-model-invocation: true
 
 1. `git status --porcelain` を実行して出力を控え、`ui-reviewer` を `mode: review`、`screen: <画面名> (<URL>)` で呼ぶ。呼び出しが終わったら、もう一度 `git status --porcelain` を実行して控えと比べる（`.ui-review-tmp/` は ignore 済みなので出ない）。**差があれば**、差のあるファイルを利用者に伝えて止まり、相談には進まない。ui-reviewer はコードを編集しないので、差は想定外の変更である。
 2. 返ってきた指摘（原因ごとにまとまっている）を件数の上限なく全件、1指摘＝1問として AskUserQuestion で提示する（1回4問まで。超えたら4問ずつ複数回に分け、全件聞き終えるまで続ける）。聞く順番はレポートの順（重大度スコア順。ui-reviewer が anti-patterns.md の「並び順」で並べたもの）のままにし、並べ替えない。確信度が低い指摘も外さない。
+   - 最初の質問の前の本文で、レポートの「対象」の撮影の状態を伝える。「日付の固定: なし」なら、撮影中は日付が固定されていないので、今日の日付に依存する表示（「今月」の集計など）は Before/After の差分として出ることがあると伝え、`.mcp.json` の `--init-script`（freeze-clock.js）の足し方と Claude Code の再起動を案内する。「撮影の安定: 差分あり」なら、その範囲の変化は指摘の根拠にしていないことを伝える。「フォント: 読み込み失敗」があれば、その名前を伝える。
    - `header`: 指摘の短縮名（12文字以内）
    - `question`: 「【重大度 <n>/9・確信度 <高|中|低>】<原因の要約>が原因で、<症状>。どう直しますか？」＋原因箇所を1文。症状が多いときは代表的なものを2〜3個挙げ、「ほか n 件」と書く。各案で症状がどう変わるかは、description と `preview` に書く。
    - `options`: 案A（推奨、ラベル末尾に「（推奨）」）、案B、案C、最後に「そのままにする」。description に参考アプリと影響範囲を1行で。`preview` に案のプレビューを入れる。
@@ -112,6 +113,7 @@ change 名は `project.md` の画面一覧の change 名（無ければ `ui-refi
 - テスト: <見た目の変更で期待値が変わりそうなテストがあれば挙げる>
 - 検証: `/ui-review --verify <change名>` の Before/After スクショと実機で確認する。
 - 参考スクショ: `screenshots/before-*.png`（計測値: `screenshots/before-metrics.json`）
+- 撮影の固定日時: <レポートの「日付の固定」の clock.iso（固定できていなければ「なし」）>。verify で照合するため、必ず1行書く
 - 目標の見た目: `screenshots/preview-*.png`（採用案の CSS を実画面に一時注入した近似。注入前は `preview-F<n>-before.png`）
 ```
 
@@ -147,7 +149,7 @@ tasks.md の並べ方:
 - proposal.md の What Changes も、同じ順に並べる。
 - 検証フローで追記するタスクはこの並べ替えの対象にしない（検証タスクの直前に追記する）。
 
-**`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。
+**`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。`recheck-*.png`（2回撮りの確認用）は移さない（`.ui-review-tmp/` ごと消える）。
 
 - `before-metrics.json` は、ui-reviewer がビューポートごとに保存した計測値をまとめて作る: `node .claude/skills/ui-review/fixtures/metrics.mjs merge before .ui-review-tmp`。ビューポート別の一時ファイル（`before-metrics-<ビューポート名>.json`）は移さない。
 - merge が失敗した（読めないファイルがある）場合や Node.js が無い場合は、`before-metrics.json` を作らずに起票を続け、最後にその旨を伝える。計測値を手で書き写して作らない。

@@ -12,12 +12,13 @@
       <div class="icon">✨</div>
       <h1>今月もおつかれさま！</h1>
       <p>支出をかしこく管理しよう</p>
+      <p class="month" id="month-label"></p>
     </section>
 
     <section class="card" data-test="stat-spent">
       <div class="icon">💸</div>
       <h2>今月の支出</h2>
-      <div class="stat">¥128,400</div>
+      <div class="stat" id="month-sum">¥128,400</div>
       <p>先月より 4% 少ないです</p>
     </section>
 
@@ -25,7 +26,7 @@
       <div class="icon">🎯</div>
       <h2>予算の残り</h2>
       <div class="stat">¥21,600</div>
-      <p>月末まであと 9 日</p>
+      <p id="days-left">月末まであと 9 日</p>
     </section>
 
     <section class="card" data-test="stat-saved">
@@ -47,5 +48,28 @@
       <span>🏠</span><span>📊</span><span>⚙️</span>
     </nav>
   </main>
+  <script>
+    // 日付に依存する表示（撮影時の日付で「今月」が変わる）。取引データは 2025-12 と 2026-01 にまたがる
+    (function () {
+      var txs = [
+        { date: "2025-11-28", amount: 1900 },
+        { date: "2025-11-30", amount: 8700 },
+        { date: "2025-12-01", amount: 1280 },
+        { date: "2026-01-03", amount: 42600 },
+        { date: "2026-01-12", amount: 9800 },
+        { date: "2026-01-14", amount: 3200 }
+      ];
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = now.getMonth();
+      var prefix = y + "-" + String(m + 1).padStart(2, "0") + "-";
+      var sum = 0;
+      txs.forEach(function (t) { if (t.date.indexOf(prefix) === 0) sum += t.amount; });
+      var lastDay = new Date(y, m + 1, 0).getDate();
+      document.getElementById("month-label").textContent = "今月（" + (m + 1) + "月）";
+      document.getElementById("month-sum").textContent = "¥" + sum.toLocaleString("en-US");
+      document.getElementById("days-left").textContent = "月末まであと " + (lastDay - now.getDate()) + " 日";
+    })();
+  </script>
 </body>
 </html>

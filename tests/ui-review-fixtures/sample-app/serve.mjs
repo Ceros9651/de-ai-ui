@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = process.argv[3] ? resolve(process.argv[3]) : here;
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+// /fonts/ は応答を遅らせる（読み込み前に撮ると代替フォントで描かれる状態を再現するため）
+const FONT_DELAY_MS = 1500;
 const port = Number(process.argv[2]) || 5173;
 
 if (!existsSync(root) || !statSync(root).isDirectory()) {
@@ -22,6 +24,10 @@ createServer((req, res) => {
     res.statusCode = 404;
     return res.end("not found");
   }
-  res.setHeader("content-type", types[extname(file)] || "application/octet-stream");
-  res.end(readFileSync(file));
+  const send = () => {
+    res.setHeader("content-type", types[extname(file)] || "application/octet-stream");
+    res.end(readFileSync(file));
+  };
+  if (path.startsWith("/fonts/")) setTimeout(send, FONT_DELAY_MS);
+  else send();
 }).listen(port, () => console.log(`http://localhost:${port}/`));
