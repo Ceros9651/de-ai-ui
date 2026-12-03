@@ -87,10 +87,29 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 
 On the first run, two setup steps happen first:
 
-- **Project setup**: it inspects your repo and writes the screen list, URLs, styling approach, viewports, how to prepare data, and where to file changes to `.claude/skills/ui-review/project.md`, then asks you to confirm.
+- **Project setup**: it inspects your repo and writes the screen list, URLs, styling approach, how to get source locations, viewports, how to prepare data, and where to file changes to `.claude/skills/ui-review/project.md`, then asks you to confirm.
 - **Reference apps**: it proposes real apps in the same genre; the ones you pick are saved to `references.md`.
 
 Implement the filed plan with your usual workflow (for example `/opsx:apply` with OpenSpec). The agent never edits your app code during a review.
+
+### Source locations (optional)
+
+With Tailwind or shadcn, the same classes appear in shared components and in screens, so grepping for a finding's "matching code" points to the wrong place; classes built with `clsx` or `cn()` can't be grepped at all. If a dev-server plugin embeds source locations in the DOM, the reviewer can follow an element on screen straight to the file and line that wrote it.
+
+1. Install a source-location plugin in your app (/ui-review does not install it). Example: [code-inspector-plugin](https://github.com/zh-lx/code-inspector) (React / Vue / Svelte, etc.).
+   ```bash
+   npm i -D code-inspector-plugin
+   ```
+   ```ts
+   // vite.config.ts
+   import { codeInspectorPlugin } from "code-inspector-plugin";
+   export default defineConfig({ plugins: [codeInspectorPlugin({ bundler: "vite" })] });
+   ```
+   Only the dev server adds an attribute such as `data-insp-path="src/pages/Home.tsx:42:7:div"` to each element (production builds do not).
+2. Fill in the 「ソース位置の取得方法」 (how to get source locations) section of `project.md`. First-time setup detects known plugins from your dependencies and fills it in: method `data属性` (data attribute), attribute `data-insp-path`, format `{file}:{line}:{col}:{tag}`, and the path base for monorepos.
+3. Each symptom's matching code becomes that attribute's `file:line` (marked `data属性` or `data属性・祖先`, i.e. from an ancestor). Only symptoms without a usable attribute fall back to grep (marked `grep`). The root-cause location is found by reading from that spot.
+
+Without the plugin, method `grep` works as before. If the method is `data属性` but the page has no attributes, the report says so ("attributes not found, located by grep"); check that the plugin is enabled on the dev server.
 
 ### Sharpen a plan: `/grill-me`
 
@@ -114,6 +133,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
     fixtures/metrics.mjs             Merges the metrics JSON, prints the Before/After diff table, checks thresholds (judge), and compares two captures of the same screen pixel by pixel (same)
     fixtures/freeze-clock.js         Freezes the capture browser's clock (loaded via Playwright MCP's --init-script)
     fixtures/stabilize.js            Run before every capture: waits for fonts, stops animations, and checks that the clock is frozen
+    fixtures/locate-source.js        Reads the source-location attribute (data-insp-path etc.) of symptom elements (only when the method is data属性; values are interpreted by metrics.mjs source)
     templates/design-principles.md   Design principles template
   skills/grill-me/                   /grill-me entry point (only calls grilling; vendored unmodified from mattpocock/skills)
   skills/grilling/                   The plan-grilling skill itself (same source; pinned commit in SOURCE.md)
