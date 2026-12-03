@@ -87,10 +87,29 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
 
 初回だけ、次の2つが先に走ります。
 
-- **プロジェクト設定**: リポジトリを調べて、画面一覧・URL・スタイリング・ビューポート・データの準備方法・起票先を `.claude/skills/ui-review/project.md` にまとめます。内容を確認して進めます。
+- **プロジェクト設定**: リポジトリを調べて、画面一覧・URL・スタイリング・ソース位置の取得方法・ビューポート・データの準備方法・起票先を `.claude/skills/ui-review/project.md` にまとめます。内容を確認して進めます。
 - **参考アプリの登録**: 同じジャンルの実在アプリの候補が出るので、気に入ったものを選ぶと `references.md` に登録されます。
 
 実装は、起票された変更計画を使っていつものフローで行います（OpenSpec なら `/opsx:apply` など）。レビュー中にエージェントがアプリのコードを編集することはありません。
+
+### ソース位置の取得（任意）
+
+Tailwind や shadcn では、同じクラスが共通コンポーネントにも画面にもあり、grep では指摘の「該当コード」がずれます。`clsx` や `cn()` で組み立てたクラスは grep では見つかりません。DOM にソースの位置を埋め込むプラグインが dev サーバーに入っていれば、画面に見えている要素から書かれたファイルと行を直接たどれます。
+
+1. アプリ側で、ソース位置プラグインを入れます（/ui-review は導入しません）。例は [code-inspector-plugin](https://github.com/zh-lx/code-inspector)（React / Vue / Svelte など）。
+   ```bash
+   npm i -D code-inspector-plugin
+   ```
+   ```ts
+   // vite.config.ts
+   import { codeInspectorPlugin } from "code-inspector-plugin";
+   export default defineConfig({ plugins: [codeInspectorPlugin({ bundler: "vite" })] });
+   ```
+   dev サーバーでだけ、各要素に `data-insp-path="src/pages/Home.tsx:42:7:div"` のような属性が付きます（本番ビルドには付きません）。
+2. `project.md` の「ソース位置の取得方法」を埋めます（初回設定が、依存関係から既知のプラグインを見つけて埋めます）: 方式 `data属性`、属性名 `data-insp-path`、書式 `{file}:{line}:{col}:{tag}`、モノレポなら「パスの基準」。
+3. 症状の該当コードが、その属性の `file:line`（`data属性` / `data属性・祖先` を付記）になります。属性が無い・使えない症状だけ従来通り grep で探します（`grep` を付記）。原因箇所は、その位置から読んで遡ります。
+
+未導入のままでも、方式 `grep` で従来通り動きます。方式が `data属性` なのにページに属性が無いときは、レポートに「属性が見つからず grep で特定」と出るので、dev サーバーでプラグインが有効か確かめてください。
 
 ### 計画を詰める: `/grill-me`
 
@@ -114,6 +133,7 @@ cp -r /tmp/de-ai-ui/.claude/. ./.claude/
     fixtures/metrics.mjs             計測値（metrics JSON）の結合、Before/After の差分表、閾値の判定（judge）、同じ画面の2回撮りの画素比較（same）
     fixtures/freeze-clock.js         撮影中の日付を固定する（Playwright MCP の --init-script で読ませる）
     fixtures/stabilize.js            撮影前に毎回。フォントの読み込みを待ち、アニメーションを止め、日付の固定を確かめる
+    fixtures/locate-source.js        症状の要素のソース位置の属性（data-insp-path など）を読む（方式が data属性 のときだけ。値の解釈は metrics.mjs source）
     templates/design-principles.md   デザイン方針ファイルのひな形
   skills/grill-me/                   /grill-me の入口（grilling を呼ぶだけ。mattpocock/skills から無改変で取り込み）
   skills/grilling/                   質問攻めで計画を詰める本体（同上。SOURCE.md に取り込み元のコミット）

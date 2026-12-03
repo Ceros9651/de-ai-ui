@@ -15,9 +15,11 @@
 //     崩れの信号ごとの表と「崩れ候補: あり／なし」の行を Markdown で出す。
 //   node metrics.mjs same <a.png> <b.png>
 //     2つの PNG を画素単位で比べ、「差分なし」か「差分 <n> 画素（範囲 …）」を1行で出す（撮影の安定性の確認）。
+//   node metrics.mjs source <source-locations.json> --format "<書式>" [--base "<パスの基準>"]
+//     locate-source.js の出力を project.md の書式とパスの基準で解釈し、症状ごとの file:line と由来を Markdown で出す。
 
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { join, resolve, relative, isAbsolute, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { inflateSync } from "node:zlib";
 
@@ -129,6 +131,91 @@ export function samePng(aBuf, bBuf) {
   }
   if (count === 0) return "差分なし";
   return `差分 ${count} 画素（範囲 x=${x0}, y=${y0}, w=${x1 - x0 + 1}, h=${y1 - y0 + 1}）`;
+}
+
+// ---- ソース位置（locate-source.js の出力の解釈） ----
+
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// 書式（例 "{file}:{line}:{col}:{tag}"）を正規表現に直す。{file} は貪欲、{line} {col} は数字、{tag} はコロン以外。
+export function formatToRegex(format) {
+  const parts = String(format || "").split(/(\{file\}|\{line\}|\{col\}|\{tag\})/);
+  let src = "";
+  const fields = [];
+  for (const part of parts) {
+    if (part === "{file}") { src += "(.+)"; fields.push("file"); }
+    else if (part === "{line}") { src += "(\\d+)"; fields.push("line"); }
+    else if (part === "{col}") { src += "(\\d+)"; fields.push("col"); }
+    else if (part === "{tag}") { src += "([^:]*)"; fields.push("tag"); }
+    else src += escapeRe(part);
+  }
+  if (!fields.includes("file") || !fields.includes("line")) throw new Error("書式には {file} と {line} が要る");
+  return { re: new RegExp(`^${src}$`), fields };
+}
+
+// 属性値のファイルを、cwd からの相対パス（区切りは /）に直す。cwd の外ならエラー。
+// 絶対パス（Windows のドライブ付き、または cwd 配下の / 始まり）はそのまま、それ以外の / 始まりは root 相対としてパスの基準を前置する。
+export function resolveSourcePath(file, { base = "", cwd = process.cwd() } = {}) {
+  const f = file.trim().replace(/\\/g, "/");
+  const baseDir = base.replace(/\\/g, "/").replace(/\/+$/, "");
+  const cwdFwd = resolve(cwd).split(sep).join("/");
+  const inCwd = f.toLowerCase().startsWith(cwdFwd.toLowerCase() + "/");
+  let abs;
+  if (/^[A-Za-z]:\//.test(f) || inCwd) abs = resolve(f);
+  else abs = resolve(cwd, baseDir, f.replace(/^\/+/, ""));
+  const rel = relative(resolve(cwd), abs);
+  if (rel.startsWith("..") || isAbsolute(rel)) throw new Error("リポジトリの外のファイル");
+  return rel.split(sep).join("/");
+}
+
+// 1件の属性値を { file, line } に解釈する。解釈できなければ理由を message に持つ Error。
+export function parseSourceValue(value, format, { base = "", cwd = process.cwd() } = {}) {
+  const { re, fields } = formatToRegex(format);
+  const m = re.exec(String(value).trim());
+  if (!m) throw new Error("書式に合わない");
+  const get = (name) => m[fields.indexOf(name) + 1];
+  const line = Number(get("line"));
+  const file = resolveSourcePath(get("file"), { base, cwd });
+  const abs = resolve(cwd, file);
+  if (!existsSync(abs) || !statSync(abs).isFile()) throw new Error("ファイルが無い");
+  const lineCount = readFileSync(abs, "utf8").split(/\r?\n/).length;
+  if (line < 1 || line > lineCount) throw new Error("行が範囲外");
+  return { file, line };
+}
+
+// locate-source.js の出力を症状ごとに解釈し、Markdown の表と集計の1行を返す。
+export function locateSources(data, { format, base = "", cwd = process.cwd() }) {
+  const results = (data && data.results) || {};
+  const pageCount = Number(data && data.pageCount) || 0;
+  const rows = [];
+  let direct = 0;
+  let ancestor = 0;
+  let grep = 0;
+  for (const [key, r] of Object.entries(results)) {
+    let loc = "—";
+    let origin = "grep が必要";
+    let reason = "";
+    if (!r || r.found === false) reason = (r && r.reason) || "要素なし";
+    else if (r.value === null || r.value === undefined || r.value === "") reason = "属性なし";
+    else {
+      try {
+        const p = parseSourceValue(r.value, format, { base, cwd });
+        loc = `${p.file}:${p.line}`;
+        origin = r.depth > 0 ? `data属性・祖先（${r.depth}段上）` : "data属性";
+      } catch (e) {
+        reason = e.message;
+      }
+    }
+    if (origin === "data属性") direct++;
+    else if (origin === "grep が必要") grep++;
+    else ancestor++;
+    rows.push(`| ${key} | ${loc} | ${origin} | ${reason || "—"} |`);
+  }
+  const lines = [];
+  if (pageCount === 0) lines.push("ページに属性が1件も無い（本番ビルドか、プラグインが dev サーバーで無効かもしれない）", "");
+  lines.push("| 症状 | 位置 | 由来 | 理由 |", "| --- | --- | --- | --- |", ...rows);
+  lines.push("", `ソース位置: data属性 ${direct} / data属性・祖先 ${ancestor} / grep ${grep}（ページの属性 ${pageCount} 件）`);
+  return lines.join("\n");
 }
 
 // ---- 読み込み（MCP の保存形式の揺れに寛容に） ----
@@ -608,8 +695,18 @@ function main(argv) {
     process.stdout.write(samePng(a, b) + "\n");
     return;
   }
+  if (cmd === "source" && args.length >= 3) {
+    const opt = (name) => {
+      const i = args.indexOf(name);
+      return i === -1 ? undefined : args[i + 1];
+    };
+    const format = opt("--format");
+    if (!format) throw new Error("--format が要る");
+    process.stdout.write(locateSources(readJson(args[0]), { format, base: opt("--base") || "" }) + "\n");
+    return;
+  }
   process.stderr.write(
-    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n  node metrics.mjs same <a.png> <b.png>\n"
+    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n  node metrics.mjs same <a.png> <b.png>\n  node metrics.mjs source <source-locations.json> --format \"<書式>\" [--base \"<基準>\"]\n"
   );
   process.exitCode = 2;
 }

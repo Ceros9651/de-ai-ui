@@ -21,11 +21,19 @@
 
 ## dev サーバー
 
-- 起動コマンド: `node tests/ui-review-fixtures/sample-app/serve.mjs 5173`
+- 起動コマンド: `node tests/ui-review-fixtures/sample-app/serve.mjs 5173 --source-attr`
 - ベースURL: http://localhost:5173/
 - 起動確認: `curl -s -o /dev/null -w "%{http_code}" http://localhost:5173/` が 200
 - 丁寧版（home-careful）は別のサーバー: 起動コマンド `node tests/ui-review-fixtures/sample-app/serve.mjs 5174 tests/ui-review-fixtures/careful-app`、ベースURL http://localhost:5174/、起動確認は上のコマンドのポートを 5174 にしたもの
 - ハッシュルーター: いいえ（`?reload=1` を付けたURLを経由すれば再読み込みになる）
+
+## ソース位置の取得方法
+
+- 方式: data属性
+- 属性名: data-insp-path
+- 書式: {file}:{line}:{col}:{tag}
+- パスの基準: （リポジトリ直下）
+- 導入しているプラグイン: なし。AI 版（5173）だけ、`serve.mjs --source-attr` がプラグインの代わりに属性を付けて配信する。丁寧版（5174）は属性が付かないので、属性が無いときの grep 戻りを確かめる場になる。
 
 ## ビューポート
 
