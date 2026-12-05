@@ -285,6 +285,14 @@ const firstViewCount = (vp) =>
 // [表示名, 取り出し方]。キー名は measure.js の出力に合わせる。
 export const INDICATORS = [
   ["elements.count", "elements.count"],
+  ["typography.fontFamily.kinds", "typography.fontFamily.kinds"],
+  ["typography.heavy.areaRatio", "typography.heavy.areaRatio"],
+  ["typography.headingLetterSpacing.kinds", "typography.headingLetterSpacing.kinds"],
+  ["motion.animation.kinds", "motion.animation.kinds"],
+  ["motion.transition.count", "motion.transition.count"],
+  ["motion.transitionAll.count", "motion.transitionAll.count"],
+  ["motion.hoverTransform.count", "motion.hoverTransform.count"],
+  ["motion.cssUnreadable", "motion.cssUnreadable"],
   ["borderRadius.any.count", "borderRadius.any.count"],
   ["borderRadius.ge8.count", "borderRadius.ge8.count"],
   ["borderRadius.ge8.areaRatio", "borderRadius.ge8.areaRatio"],
@@ -434,6 +442,20 @@ const any = (...parts) => {
 };
 // 0/1 の判定（手前なし）
 const present = (label, v) => atLeast(label, v, 1, false);
+// 整数の件数で「超え（t 以上）」と「手前（t-1）」を置く判定（atLeast の 8 割では整数の手前が作れないため）
+const countAtLeast = (label, v, t) => {
+  if (v === undefined) return { result: NA, value: `${label} ?` };
+  if (v >= t) return { result: OVER, value: `${label} ${v}` };
+  if (v === t - 1) return { result: NEAR, value: `${label} ${v}` };
+  return { result: NONE, value: `${label} ${v}` };
+};
+const maxCount = (dist) =>
+  dist && dist.values && typeof dist.values === "object"
+    ? Math.max(0, ...Object.values(dist.values).map((x) => (typeof x.count === "number" ? x.count : 0)))
+    : undefined;
+
+// タイポグラフィの既定フォント（先頭ファミリ名・小文字）。anti-patterns.md の Y1 の説明と揃える。
+const DEFAULT_FONTS = ["inter", "roboto", "geist", "poppins"];
 
 export const THRESHOLDS = [
   {
@@ -571,6 +593,83 @@ export const THRESHOLDS = [
       if (hs.length === 0) return notApplicable("h1/h2 なし");
       const inView = hs.filter((i) => i.inFirstView).length;
       return { result: inView === 0 ? OVER : NONE, value: `h1/h2 ${hs.length} 件中 見える範囲 ${inView}` };
+    },
+  },
+  {
+    id: "Y1",
+    category: "タイポグラフィ",
+    condition:
+      "`typography.fontFamily` で面積割合が最大のファミリが `Inter` / `Roboto` / `Geist` / `Poppins` のいずれかで、その `areaRatio / textAlignCenter.textElements.areaRatio >= 0.80`",
+    near: "0.64 以上",
+    evaluate: (vp) => {
+      const d = vp && vp.typography && vp.typography.fontFamily;
+      if (!d || !d.values) return notApplicable("フォント ?");
+      const entries = Object.entries(d.values);
+      if (entries.length === 0) return notApplicable("フォント 0");
+      const [name, top] = entries.reduce((a, b) => (b[1].areaRatio > a[1].areaRatio ? b : a));
+      if (!DEFAULT_FONTS.includes(name)) return { result: NONE, value: `最大のファミリ ${name}（既定リストに無い）` };
+      const text = num(vp, "textAlignCenter.textElements.areaRatio");
+      return atLeast(`${name} の割合`, text ? top.areaRatio / text : undefined, 0.8);
+    },
+  },
+  {
+    id: "Y2",
+    category: "タイポグラフィ",
+    condition: "`typography.heavy.areaRatio / textAlignCenter.textElements.areaRatio >= 0.50`",
+    near: "0.40 以上",
+    evaluate: (vp) => {
+      const h = num(vp, "typography.heavy.areaRatio");
+      const t = num(vp, "textAlignCenter.textElements.areaRatio");
+      return atLeast("太字の割合", h === undefined || !t ? undefined : h / t, 0.5);
+    },
+  },
+  {
+    id: "Y3",
+    category: "タイポグラフィ",
+    condition:
+      "`typography.headingLetterSpacing` の `count` 合計が 2 以上、かつ `kinds == 1`、かつその値が負",
+    near: "なし",
+    evaluate: (vp) => {
+      const d = vp && vp.typography && vp.typography.headingLetterSpacing;
+      if (!d || !d.values) return notApplicable("見出し ?");
+      const used = sumOf(d, "count");
+      if (used < 2) return notApplicable(`見出し ${used}`);
+      const keys = Object.keys(d.values);
+      if (keys.length !== 1) return { result: NONE, value: `見出しの字間 ${keys.length} 種類` };
+      return { result: parseFloat(keys[0]) < 0 ? OVER : NONE, value: `見出しの字間 ${keys[0]}` };
+    },
+  },
+  {
+    id: "A1",
+    category: "アニメーション",
+    condition: "`motion.animation.values` の最大の `count >= 3`",
+    near: "`count` が 2",
+    evaluate: (vp) => {
+      const d = vp && vp.motion && vp.motion.animation;
+      if (!d || !d.values) return notApplicable("アニメーション ?");
+      return countAtLeast("同じ名前の最大", maxCount(d), 3);
+    },
+  },
+  {
+    id: "A2",
+    category: "アニメーション",
+    condition: "`motion.hoverTransform.count >= 3`",
+    near: "`count` が 2",
+    evaluate: (vp) => countAtLeast("hover で動く", num(vp, "motion.hoverTransform.count"), 3),
+  },
+  {
+    id: "A3",
+    category: "アニメーション",
+    condition:
+      "`motion.transition.count >= 5` かつ `motion.transitionAll.count / motion.transition.count >= 0.50`",
+    near: "割合が 0.40 以上（`count >= 5` は満たす）",
+    evaluate: (vp) => {
+      const n = num(vp, "motion.transition.count");
+      const a = num(vp, "motion.transitionAll.count");
+      return all(
+        atLeast("count", n, 5, false),
+        atLeast("割合", a === undefined || !n ? undefined : a / n, 0.5)
+      );
     },
   },
 ];

@@ -2,7 +2,7 @@ async () => {
   // /ui-review の固定計測スクリプト。
   // ui-reviewer はこのファイルの全文を加工せずに browser_evaluate の function に渡す。
   // 計測ロジックを変えたら VERSION を上げる（metrics.mjs diff がバージョン違いを警告する）。
-  const VERSION = "1";
+  const VERSION = "2";
 
   // ---- レイアウトを落ち着かせる ----
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -150,6 +150,7 @@ async () => {
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "HEAD", "META", "LINK", "TITLE"]);
   const BOXY_TAGS = new Set(["IMG", "VIDEO", "CANVAS", "INPUT", "BUTTON", "SELECT", "TEXTAREA", "IFRAME"]);
   const HEADINGS = new Set(["H1", "H2", "H3", "H4", "H5", "H6"]);
+  const H1_H3 = new Set(["H1", "H2", "H3"]);
   const LANDMARKS = new Set(["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER"]);
   const EMOJI = /\p{Extended_Pictographic}/gu;
 
@@ -168,6 +169,9 @@ async () => {
     center: agg(),
     fontSize: dist(),
     fontWeight: dist(),
+    fontFamily: dist(),
+    heavy: agg(),
+    headingLetterSpacing: dist(),
     svg: agg(),
     svgList: [],
     emojiElements: agg(),
@@ -279,6 +283,16 @@ async () => {
       const fw = String(s.fontWeight);
       addDist(m.fontSize, String(fs), area);
       addDist(m.fontWeight, fw, area);
+      // 先頭ファミリ名（引用符を外して小文字）
+      const family = String(s.fontFamily).split(",")[0].trim().replace(/^["']|["']$/g, "").trim().toLowerCase();
+      addDist(m.fontFamily, family, area);
+      if (parseInt(fw, 10) >= 600) add(m.heavy, area);
+      // 見出し（h1〜h3）の字間。em（字間 ÷ 文字サイズ）を小数3桁で数える。normal は 0
+      if (H1_H3.has(el.tagName)) {
+        const lsPx = s.letterSpacing === "normal" ? 0 : px(s.letterSpacing);
+        const em = fs ? round3(lsPx / parseFloat(s.fontSize)) : 0;
+        addDist(m.headingLetterSpacing, String(em === 0 ? 0 : em), area);
+      }
 
       const emojis = text.match(EMOJI);
       if (emojis) {
@@ -326,6 +340,8 @@ async () => {
     }
   };
 
+  // 第1段階で見えると判定した要素と面積（動きの第2段階と hover の集計で使う）
+  const visibleMap = new Map();
   const walk = (el, parentOpacity) => {
     if (SKIP.has(el.tagName)) return;
     if (el.getAttribute("aria-hidden") === "true") return;
@@ -348,6 +364,7 @@ async () => {
 
     const isSvg = el.tagName.toLowerCase() === "svg";
     if (visible) {
+      visibleMap.set(el, area);
       const top = Math.round(rect.top + window.scrollY);
       if (isSvg) {
         add(m.elements, area);
@@ -362,6 +379,92 @@ async () => {
   };
 
   walk(document.body, 1);
+
+  // ---- 動き（第2段階）: 安定化で 0s にした animation / transition の元の長さを読む ----
+  // 第1段階で見えた要素だけを読む。停止 CSS は読んでいる間だけ外し、すぐ戻す。
+  const motionAnim = dist();
+  const motionTransition = agg();
+  const motionTransitionAll = agg();
+  const stabStyle = document.getElementById("ui-review-stabilize");
+  const stabSheet = stabStyle && stabStyle.sheet ? stabStyle.sheet : null;
+  const stabilizeStyle = !!stabSheet;
+  if (stabSheet) stabSheet.disabled = true;
+  for (const [el, area] of visibleMap) {
+    const cs = getComputedStyle(el);
+    const names = cs.animationName.split(",").map((x) => x.trim());
+    const aDurs = cs.animationDuration.split(",").map((x) => parseFloat(x));
+    const seen = new Set();
+    names.forEach((name, i) => {
+      const dur = aDurs[i % aDurs.length];
+      if (name !== "none" && dur > 0 && !seen.has(name)) {
+        seen.add(name);
+        addDist(motionAnim, name, area);
+      }
+    });
+    const props = cs.transitionProperty.split(",").map((x) => x.trim());
+    const tDurs = cs.transitionDuration.split(",").map((x) => parseFloat(x));
+    if (tDurs.some((d) => d > 0)) add(motionTransition, area);
+    if (props.some((p, i) => p === "all" && tDurs[i % tDurs.length] > 0)) add(motionTransitionAll, area);
+  }
+  if (stabSheet) stabSheet.disabled = false;
+  // stabilize.js と同じ後始末で、動きを終わらせてから2フレーム待つ
+  for (const a of document.getAnimations()) {
+    try {
+      a.finish();
+    } catch {
+      try {
+        a.pause();
+        a.currentTime = 0;
+      } catch {
+        /* 止められないものは諦める */
+      }
+    }
+  }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const runningAfter = document.getAnimations().filter((a) => a.playState === "running").length;
+  const motionRestored = stabilizeStyle && !stabSheet.disabled && runningAfter === 0;
+
+  // ---- hover の transform（CSSOM の :hover ルールから、第1段階で見えた要素を数える） ----
+  // 読めないスタイルシート（別オリジン）は数えずに cssUnreadable へ入れる。
+  let cssUnreadable = 0;
+  const hoverSelectors = [];
+  const MOVE_PROPS = ["transform", "translate", "scale"];
+  const collectRules = (rules) => {
+    for (const rule of rules) {
+      if (rule.selectorText !== undefined && rule.style) {
+        const sel = rule.selectorText;
+        if (!sel.includes(":hover") || sel.includes("::")) continue;
+        if (MOVE_PROPS.some((p) => rule.style[p] && rule.style[p] !== "none")) hoverSelectors.push(sel);
+      } else if (rule.cssRules) {
+        collectRules(rule.cssRules); // @media / @supports / @layer の入れ子
+      }
+    }
+  };
+  for (const sheet of Array.from(document.styleSheets)) {
+    let rules = null;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      cssUnreadable++;
+      continue;
+    }
+    collectRules(rules);
+  }
+  const hoverMoved = new Map();
+  for (const sel of hoverSelectors) {
+    let nodes;
+    try {
+      nodes = document.querySelectorAll(sel.replace(/:hover/g, ""));
+    } catch {
+      continue; // 不正なセレクタは数えない
+    }
+    for (const el of nodes) {
+      const area = visibleMap.get(el);
+      if (area !== undefined) hoverMoved.set(el, area);
+    }
+  }
+  const hoverAgg = agg();
+  for (const area of hoverMoved.values()) add(hoverAgg, area);
 
   m.cList.sort((a, b) => a.ratio - b.ratio || (a.selector < b.selector ? -1 : a.selector > b.selector ? 1 : 0));
 
@@ -395,12 +498,24 @@ async () => {
     typography: {
       fontSize: finDist(m.fontSize),
       fontWeight: finDist(m.fontWeight),
+      fontFamily: finDist(m.fontFamily),
+      heavy: finAgg(m.heavy),
+      headingLetterSpacing: finDist(m.headingLetterSpacing),
     },
     icons: {
       svg: finAgg(m.svg),
       svgList: m.svgList,
       emoji: { ...finAgg(m.emojiElements), chars: m.emojiChars },
       emojiList: m.emojiList,
+    },
+    motion: {
+      stabilizeStyle,
+      restored: motionRestored,
+      animation: finDist(motionAnim),
+      transition: finAgg(motionTransition),
+      transitionAll: finAgg(motionTransitionAll),
+      hoverTransform: finAgg(hoverAgg),
+      cssUnreadable,
     },
     firstView: { viewportHeight: viewH, items: m.firstView },
     contrast: {

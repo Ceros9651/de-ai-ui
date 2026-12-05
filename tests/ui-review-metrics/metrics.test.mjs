@@ -101,3 +101,21 @@ test("diff: measure.js のバージョンが違えば警告する", () => {
   const md = diff({ viewports: { mobile: vp("1", 3, 0.5) } }, { viewports: { mobile: vp("2", 3, 0.5) } });
   assert.match(md, /^> 警告: measure\.js のバージョンが揃っていない（1, 2）/);
 });
+
+test("diff: VERSION 1 の Before には新しい動きの指標が無く、— で出る", () => {
+  const after = vp("2", 3, 0.5);
+  after.motion = {
+    stabilizeStyle: true,
+    restored: true,
+    animation: { kinds: 1, values: { rise: { count: 6, area: 0, areaRatio: 0 } } },
+    transition: { count: 0, area: 0, areaRatio: 0 },
+    transitionAll: { count: 0, area: 0, areaRatio: 0 },
+    hoverTransform: { count: 3, area: 0, areaRatio: 0 },
+    cssUnreadable: 1,
+  };
+  const md = diff({ viewports: { mobile: vp("1", 3, 0.5) } }, { viewports: { mobile: after } });
+  assert.match(md, /\| motion\.hoverTransform\.count \| — \| 3 \| — \|/);
+  assert.match(md, /\| motion\.cssUnreadable \| — \| 1 \| — \|/);
+  assert.match(md, /\| typography\.heavy\.areaRatio \| — \| — \| — \|/);
+  assert.match(md, /^> 警告: measure\.js のバージョンが揃っていない（1, 2）/m);
+});

@@ -8,7 +8,7 @@ Rounded cards everywhere, icons and emoji on every label, purple-to-blue gradien
 
 Running `/ui-review <screen>` does the following:
 
-1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a shared token, a shared component, or a repeated snippet) rather than by symptom, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Before an issue is submitted, it is challenged with "Do good real apps routinely do this too?", "Would removing it make the screen harder to use?", and "Does it match a 'when to skip' rule?"; issues that do not survive are dropped as false positives (dropped issues are kept in the report with reasons and listed before the consultation starts). Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
+1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a UI library theme setting, a shared token, a shared component, or a repeated snippet) rather than by symptom, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Before an issue is submitted, it is challenged with "Do good real apps routinely do this too?", "Would removing it make the screen harder to use?", and "Does it match a 'when to skip' rule?"; issues that do not survive are dropped as false positives (dropped issues are kept in the report with reasons and listed before the consultation starts). Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
 2. For each issue (highest severity first, labeled like `【重大度 7/9・確信度 高】`), offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option and the impact on other screens; "leave as is" is always an option). Each fix can be compared as a preview image (`.ui-review-tmp/preview-*.png`, an approximation) made by temporarily injecting its CSS into the real screen. Fixes that break the layout when injected are dropped before they are offered, the app's code is never modified, and the screen is restored after shooting. Images of the adopted fixes are kept in the change's `screenshots/` and serve as a visual target for `--verify`. If the adopted fixes contradict each other (for example, "remove the card" and "make the card's corners smaller"), you are asked to resolve it before anything is filed.
 3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`). tasks.md is ordered by dependency (tokens, then shared components, then screen-specific).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it.
@@ -25,6 +25,10 @@ The goal is not to strip decoration. It is to make the screen match **the weight
 | Decorative icons and emoji       | Icons that repeat their label; emoji in navigation                             |
 | Gradients, shadows, meaningless color | Purple-blue gradients; shadows on everything; semantic colors used as decoration |
 | Uniform spacing and centering    | Same spacing everywhere; centered numbers; key totals below the fold          |
+| Typography                       | Default font left as is; semibold everywhere; headings tracked tighter in one uniform way |
+| Copy                             | Generic phrases such as "seamlessly" or "effortlessly"; stock empty-state lines |
+| Animation                        | The same entrance animation on every item; everything lifts on hover          |
+| Library defaults                 | shadcn / MUI default theme left as is (fix it in the theme layer)            |
 | Principle violations             | Anything that breaks a rule recorded in `docs/design-principles.md`           |
 
 See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full criteria (per-category thresholds, and how severity and confidence are assigned). The instruction files are written in Japanese; Claude reads them fine, and you can talk to it in English.
@@ -126,7 +130,7 @@ Before choosing fixes or filing a change plan, run `/grill-me` to work through e
   agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
     SKILL.md                         The /ui-review workflow (setup, consultation, filing, verification)
-    anti-patterns.md                 Detection criteria (4 categories + principle violations; numeric thresholds, severity and confidence rules)
+    anti-patterns.md                 Detection criteria (8 categories + principle violations; numeric thresholds, severity and confidence rules)
     references.md                    Curated reference apps (picked on the first run)
     templates/project.md             Project settings template (filled in as project.md on the first run)
     fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
