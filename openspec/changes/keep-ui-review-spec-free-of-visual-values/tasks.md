@@ -18,4 +18,4 @@
 ## 4. 確認
 
 - [x] 4.1 `openspec validate keep-ui-review-spec-free-of-visual-values --strict` と `node --test "tests/ui-review-metrics/*.test.mjs"` が通ることを確認する
-- [ ] 4.2 （ユーザーが実行）サンプルアプリで `/ui-review home` から起票し、見た目の案を含めて採用する。起票された spec 差分の要件名・本文・Scenario に値・色・見た目の手段が無いこと（目的が無ければ `skip_specs: true`）、方針ルールと tasks.md には値が書かれていること、`openspec validate <change名> --strict` が通ることを確かめ、結果をこのタスクの下に記録する。確認に使った change、サンプルアプリの変更、`docs/design-principles.md` の仮ルール、`references.md` の追記は確認後に取り除く。実装担当はこのタスクにチェックを付けない
+- [x] 4.2 （ユーザーが実行）サンプルアプリで `/ui-review home` から起票し、見た目の案を含めて採用する。起票された spec 差分の要件名・本文・Scenario に値・色・見た目の手段が無いこと（目的が無ければ `skip_specs: true`）、方針ルールと tasks.md には値が書かれていること、`openspec validate <change名> --strict` が通ることを確かめ、結果をこのタスクの下に記録する。確認に使った change、サンプルアプリの変更、`docs/design-principles.md` の仮ルール、`references.md` の追記は確認後に取り除く。実装担当はこのタスクにチェックを付けない
