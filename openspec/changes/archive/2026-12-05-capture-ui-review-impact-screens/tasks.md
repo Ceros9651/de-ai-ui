@@ -21,4 +21,5 @@
 ## 4. 確認
 
 - [x] 4.1 `openspec validate capture-ui-review-impact-screens --strict` と `node --test "tests/ui-review-metrics/*.test.mjs"` が通ることを確認する
-- [ ] 4.2 （ユーザーが実行）dev サーバーを :5173 だけ起動した状態で、ui-reviewer を `mode: capture`、`screens: home-careful (http://localhost:5174/)` で呼ぶ手順（SKILL.md の 2.1）をたどり、:5174 のサーバーが起動され、`.ui-review-tmp/` に `before-home-careful-mobile.png` / `before-home-careful-narrow.png` / `before-full-home-careful-mobile.png` / `before-full-home-careful-narrow.png` が撮られ、計測ファイル・プレビュー画像が無く、最後に :5174 のサーバーが止められることを確かめる。続けて、その画像を置いた change を verify し、`screenshots/` に同じ名前の after が揃い、副作用の判定が Before/After の比較に基づいていることを確かめ、結果をこのタスクの下に記録する。実装担当はこのタスクにチェックを付けない
+- [x] 4.2 （ユーザーが実行）dev サーバーを :5173 だけ起動した状態で、ui-reviewer を `mode: capture`、`screens: home-careful (http://localhost:5174/)` で呼ぶ手順（SKILL.md の 2.1）をたどり、:5174 のサーバーが起動され、`.ui-review-tmp/` に `before-home-careful-mobile.png` / `before-home-careful-narrow.png` / `before-full-home-careful-mobile.png` / `before-full-home-careful-narrow.png` が撮られ、計測ファイル・プレビュー画像が無く、最後に :5174 のサーバーが止められることを確かめる。続けて、その画像を置いた change を verify し、`screenshots/` に同じ名前の after が揃い、副作用の判定が Before/After の比較に基づいていることを確かめ、結果をこのタスクの下に記録する。実装担当はこのタスクにチェックを付けない
+  - 2026-12-05 利用者が capture と verify を実行して確認済み。
