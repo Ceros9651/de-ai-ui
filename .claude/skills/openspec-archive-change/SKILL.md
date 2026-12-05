@@ -1,6 +1,6 @@
 ---
 name: openspec-archive-change
-description: Archive a completed change in the experimental workflow. Use when the user wants to finalize and archive a change after implementation is complete.
+description: Archive a completed change in the experimental workflow and open a pull request to main. Use when the user wants to finalize and archive a change after implementation is complete.
 license: MIT
 compatibility: Requires openspec CLI.
 metadata:
@@ -85,13 +85,49 @@ Archive a completed change in the experimental workflow.
    mv "<changeRoot>" "<planningHome.changesDir>/archive/YYYY-MM-DD-<name>"
    ```
 
-6. **Display summary**
+6. **Create a pull request to main**
+
+   Run this automatically after a successful archive. Invoking archive is the authorization to commit, push, and open the PR, so do not ask "create a PR?". Skip this step if the archive failed or was cancelled. If spec sync was requested, wait until it has finished.
+
+   Run all `git` and `gh` commands in the repository that contains `planningHome.changesDir` (with `--store`, this is the store's repository).
+
+   a. **Choose the branch**
+
+      Run `git fetch origin main`, `git status --porcelain`, `git branch --show-current`, and `gh pr list --head "<current-branch>" --state all --json number,state,url,baseRefName,headRefOid`.
+
+      - On `main`: `git switch -c "archive/<name>"`
+      - Current branch has no open PR but has a merged one: `git switch -c "archive/<name>" --no-track origin/main` (uncommitted changes carry over). If the branch has commits after the merged PR's `headRefOid`, ask the user whether to include them (cherry-pick onto the new branch).
+      - Otherwise: stay on the current branch.
+
+      If `archive/<name>` already exists or the switch fails, stop and report. Do not force it.
+
+   b. **Commit**
+
+      The archive changes are: the old `changeRoot` (removed), the new archive directory, and any main specs under `openspec/specs/` updated for this change.
+
+      If there are other uncommitted or already staged files, list them and use the **AskUserQuestion tool** to ask whether to include them in the PR (they may be the change's implementation) or leave them uncommitted. Never stage files that likely contain secrets.
+
+      Stage only the chosen paths with `git add -A -- <paths>` (never a bare `git add -A` or `git add .`), then commit. Follow the repository's commit message convention, e.g. `docs: <name> の change をアーカイブする`. Do not bypass hooks.
+
+   c. **Push and open the PR**
+
+      Check `git log --oneline origin/main..HEAD` to see everything the PR will contain, then run `git push -u origin HEAD`.
+
+      - If an open PR with base `main` already exists for this branch: do not create another. The push updates it; report its URL.
+      - Otherwise: `gh pr create --base main --head "<branch>" --title "<title>" --body-file "<temp file outside the repository>"`
+
+      Write the title and body in the language of the repository's recent PRs. Base them on the change's `proposal.md` (now in the archive directory) and the commits in `origin/main..HEAD`. The body covers: summary, changes, verification actually performed, and any archive warnings (incomplete artifacts/tasks, skipped sync). Do not claim checks that were not run.
+
+   **If any command fails** (no `gh`, not authenticated, no remote, push rejected, etc.): keep the archive as is, report the error and the commands left to run. Never force push, and never merge the PR.
+
+7. **Display summary**
 
    Show archive completion summary including:
    - Change name
    - Schema that was used
    - Archive location
    - Whether specs were synced (if applicable)
+   - Pull request URL (or why it was not created)
    - Note about any warnings (incomplete artifacts/tasks)
 
 **Output On Success**
@@ -103,6 +139,7 @@ Archive a completed change in the experimental workflow.
 **Schema:** <schema-name>
 **Archived to:** the archive path derived from `planningHome.changesDir`/YYYY-MM-DD-<name>/
 **Specs:** ✓ Synced to main specs (or "No delta specs" or "Sync skipped")
+**PR:** <pull-request-url> (base: main)
 
 All artifacts complete. All tasks complete.
 ```
@@ -113,5 +150,6 @@ All artifacts complete. All tasks complete.
 - Don't block archive on warnings - just inform and confirm
 - Preserve .openspec.yaml when moving to archive (it moves with the directory)
 - Show clear summary of what happened
+- After a successful archive, always create (or update) the PR to `main`; never force push or merge
 - If sync is requested, use openspec-sync-specs approach (agent-driven)
 - If delta specs exist, always run the sync assessment and show the combined summary before prompting
