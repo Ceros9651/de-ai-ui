@@ -74,7 +74,13 @@ disable-model-invocation: true
    - **重複**: 同じ変更を二重に行う。質問せず、1つのタスクにまとめる。
    - 矛盾が無ければ、確認の質問は出さずに次へ進む。
 5. 採用された指摘が0件なら、`.ui-review-tmp/` を空にして終了する（矛盾の解消で採用が0件になった場合も同じ）。
-6. 1件以上あれば、採用した指摘をすべて1つの change にまとめて「起票」へ。次回のレビューに先送りしない。
+6. **影響画面の Before を撮る**（採用案に【他画面にも影響】の案があるときだけ。無ければ何もせず次へ）。verify で他画面を Before/After で比べられるよう、起票の前に撮っておく。その画面のレビューはしない。
+   1. 採用した【他画面にも影響】の案（「その他」で決まった案のうち、共通の部品・クラス・トークン・テーマを変えるものを含む）の影響範囲に挙がった画面を重複なく集め、対象画面自身を除く。
+   2. 各画面を `project.md` の画面一覧と突き合わせ（英字名・日本語名・主なファイルのどれかで一致）、英字名と URL を決める。一覧に無い画面は撮らず「未撮影（画面一覧に無い）」と控える。英字名が無い画面は、change 名の命名と同じ kebab-case にする。
+   3. 残った画面の URL ごとに、`project.md` の起動確認（dev サーバーが画面ごとに別ならその起動確認）で確かめ、動いていなければ準備の4と同じ手順で起動する（自分で起動したものはフローの最後に止める）。起動できない画面は「未撮影（dev サーバーを起動できない）」と控え、渡さない。
+   4. 撮る画面が残っていれば、`git status --porcelain` を実行して控え、`ui-reviewer` を `mode: capture`、`screens: <英字名> (<URL>), ...` で呼ぶ。呼び出しが終わったら、もう一度 `git status --porcelain` を実行して控えと比べ、差があれば差のあるファイルを利用者に伝えて止まる（手順1と同じ）。
+   5. 返ってきた「撮影結果」の未撮影の画面と理由も控える。控えた画面ごとの結果（撮れた／未撮影と理由）は、起票の proposal.md の Impact と、最後の伝達に使う。
+7. 1件以上あれば、採用した指摘をすべて1つの change にまとめて「起票」へ。次回のレビューに先送りしない。
 
 ## 起票（1回のレビュー＝1 change）
 
@@ -110,7 +116,9 @@ change 名は `project.md` の画面一覧の change 名（無ければ `ui-refi
 ## Impact
 
 - <変えるファイル・クラス・トークン・コンポーネント>
-- 影響する他画面: <共通部品・トークンを変える場合に列挙。無ければ「なし（この画面だけ）」>
+- 影響する他画面: <共通部品・トークンを変える場合に、レビューフローの手順6の結果を画面ごとに1行で列挙（下の形）。無ければ「なし（この画面だけ）」>
+  - <英字名>（<URL>）: Before `screenshots/before-<英字名>-*.png` / `screenshots/before-full-<英字名>-*.png`
+  - <画面名>: 未撮影（<理由>）
 - テスト: <見た目の変更で期待値が変わりそうなテストがあれば挙げる>
 - 検証: `/ui-review --verify <change名>` の Before/After スクショと実機で確認する。
 - 参考スクショ: `screenshots/before-*.png`（計測値: `screenshots/before-metrics.json`）
@@ -156,6 +164,7 @@ tasks.md の並べ方:
 
 **`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。`recheck-*.png`（2回撮りの確認用）は移さない（`.ui-review-tmp/` ごと消える）。
 
+- レビューフローの手順6で撮った影響画面の `before-<英字名>-<ビューポート名>.png` / `before-full-<英字名>-<ビューポート名>.png` も、同じく `before-*.png` として移す。
 - `before-metrics.json` は、ui-reviewer がビューポートごとに保存した計測値をまとめて作る: `node .claude/skills/ui-review/fixtures/metrics.mjs merge before .ui-review-tmp`。ビューポート別の一時ファイル（`before-metrics-<ビューポート名>.json`）は移さない。
 - merge が失敗した（読めないファイルがある）場合や Node.js が無い場合は、`before-metrics.json` を作らずに起票を続け、最後にその旨を伝える。計測値を手で書き写して作らない。
 - 採用0件で終わる場合は作らない（`.ui-review-tmp/` ごと消す）。
@@ -167,12 +176,12 @@ tasks.md の並べ方:
 
 1. `docs/design-principles.md` の該当する節に、採用した案の「方針ルール」を `- <ルール>（<change名>）` の形で追記する。既存ルールと重複・矛盾する場合は追記せず、AskUserQuestion で「既存ルールを更新する／今回は例外とする」を聞く。例外にするなら「例外」の節に書く。
 2. `.ui-review-tmp/` を空にする（ディレクトリごと削除してよい）。自分で起動した dev サーバーがあれば止める。
-3. 最後に、change のパスと「実装後に `/ui-review --verify <change名>` を実行する」ことだけを短く伝える。実装はしない。
+3. 最後に、change のパスと「実装後に `/ui-review --verify <change名>` を実行する」ことだけを短く伝える。レビューフローの手順6で未撮影の影響画面があれば、その画面名と理由も伝える（verify ではその画面は Before なしで判定される）。実装はしない。
 
 ## 検証フロー（--verify）
 
 1. change のディレクトリ（`openspec/changes/<change名>/` または `docs/ui-reviews/<change名>/`）が存在し、`screenshots/before-*.png` があることを確認する。無ければ理由を伝えて止める。
-2. change 名と proposal.md から対象画面を特定し、`project.md` の画面一覧で URL を決める。準備の4・5・8を行う。
+2. change 名と proposal.md から対象画面を特定し、`project.md` の画面一覧で URL を決める。準備の4・5・8を行う。proposal.md の Impact の「影響する他画面」に画面があれば（「未撮影」の画面を含む）、画面一覧で URL が決まる画面ごとに準備の4（起動確認と起動）も行う。
 3. `ui-reviewer` を `mode: verify`、`screen: <画面名> (<URL>)`、`change: <change のディレクトリ>` で呼ぶ。
 4. 計測値をまとめ、差分を出す:
    1. `node .claude/skills/ui-review/fixtures/metrics.mjs merge after .ui-review-tmp` で `after-metrics.json` を作る。
@@ -188,5 +197,5 @@ tasks.md の並べ方:
 ## やらないこと
 
 - このスキルの中でアプリのコードを編集しない。実装は通常のフロー（OpenSpec なら apply）で行う。
-- 指定されていない画面をレビューしない（共通部品の影響確認のための撮影は除く）。
+- 指定されていない画面をレビューしない（共通部品の影響確認のための撮影は除く。review の手順6で撮る影響画面の Before と、verify で撮る影響画面の After がこれに当たり、どちらも撮るだけで指摘・計測はしない）。
 - 指摘を件数で絞ったり、次回のレビューに先送りしたりしない。見つかった指摘は1回のレビューで全件相談し、採用分を1つの change で直す。
