@@ -86,6 +86,7 @@
 
 - OpenSpec: <使う / 使わない>
   - 使う場合: <CLI のバージョン、spec 差分が必須か（`openspec validate --strict` が「delta が無い」で落ちるか）、既存 change の書式の参考にするパス>
+  - spec 差分が必須でも、守る目的（情報の優先順位・配置・判別・操作など）の要件が無い change には要件を作らず、`.openspec.yaml` に `skip_specs: true` を付ける。
   - 使わない場合: `docs/ui-reviews/ui-refine-<画面>/` に proposal.md / tasks.md / screenshots/ を書き出す。
 - テスト・lint のコマンド: <コマンド / なし>
   - コマンドは1つずつバッククォートで囲んで書く（例: `npm run lint`、`npm test`）。どちらも無いプロジェクトは、バッククォートなしで「なし」と書く。
