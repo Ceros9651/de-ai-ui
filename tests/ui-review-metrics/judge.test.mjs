@@ -44,7 +44,10 @@ const base = () => ({
 const set = (obj, path, value) => {
   const keys = path.split(".");
   let cur = obj;
-  for (const k of keys.slice(0, -1)) cur = cur[k];
+  for (const k of keys.slice(0, -1)) {
+    if (cur[k] === undefined) cur[k] = {};
+    cur = cur[k];
+  }
   cur[keys[keys.length - 1]] = value;
   return obj;
 };
@@ -199,4 +202,71 @@ test("anti-patterns.md の閾値表が THRESHOLDS と一致する", () => {
     assert.equal(rows[t.id].condition, t.condition, `${t.id} の条件`);
     assert.equal(rows[t.id].near, t.near, `${t.id} の手前`);
   }
+});
+
+// ---- タイポグラフィ（Y1〜Y3）・アニメーション（A1〜A3） ----
+const family = (name, areaRatio) => ({ kinds: 1, values: { [name]: { count: 1, area: 0, areaRatio } } });
+const dist = (entries) => ({
+  kinds: Object.keys(entries).length,
+  values: Object.fromEntries(Object.entries(entries).map(([k, count]) => [k, { count, area: 0, areaRatio: 0 }])),
+});
+
+test("Y1: 既定フォントが文字面積の 0.80 以上を占めると超え、0.64 で手前、既定リスト外なら —", () => {
+  assert.equal(resultOf("Y1", { "typography.fontFamily": family("inter", 0.45) }), "超え");
+  assert.equal(resultOf("Y1", { "typography.fontFamily": family("inter", 0.35) }), "手前");
+  assert.equal(resultOf("Y1", { "typography.fontFamily": family("inter", 0.3) }), "—");
+  assert.equal(resultOf("Y1", { "typography.fontFamily": family("system-ui", 0.45) }), "—");
+});
+
+test("Y2: 太字（600 以上）が文字面積の 0.50 で超え、0.40 で手前、0.38 なら —", () => {
+  assert.equal(resultOf("Y2", { "typography.heavy.areaRatio": 0.25 }), "超え");
+  assert.equal(resultOf("Y2", { "typography.heavy.areaRatio": 0.21 }), "手前");
+  assert.equal(resultOf("Y2", { "typography.heavy.areaRatio": 0.19 }), "—");
+});
+
+test("Y3: 見出しの字間が1種類の負の値で超え、0 なら —、見出し1つ以下は対象外", () => {
+  assert.equal(resultOf("Y3", { "typography.headingLetterSpacing": dist({ "-0.025": 3 }) }), "超え");
+  assert.equal(resultOf("Y3", { "typography.headingLetterSpacing": dist({ "0": 3 }) }), "—");
+  assert.equal(resultOf("Y3", { "typography.headingLetterSpacing": dist({ "-0.025": 1 }) }), "対象外");
+  assert.equal(resultOf("Y3", { "typography.headingLetterSpacing": dist({ "-0.025": 2, "0": 1 }) }), "—");
+});
+
+test("A1: 同じ名前の登場アニメーションが 3 要素で超え、2 要素で手前、1 要素なら —", () => {
+  const anim = (count) => ({ kinds: 1, values: { rise: { count, area: 0, areaRatio: 0 } } });
+  assert.equal(resultOf("A1", { "motion.animation": anim(3) }), "超え");
+  assert.equal(resultOf("A1", { "motion.animation": anim(2) }), "手前");
+  assert.equal(resultOf("A1", { "motion.animation": anim(1) }), "—");
+});
+
+test("A2: hover で動く要素が 3 で超え、2 で手前、1 なら —", () => {
+  assert.equal(resultOf("A2", { "motion.hoverTransform.count": 3 }), "超え");
+  assert.equal(resultOf("A2", { "motion.hoverTransform.count": 2 }), "手前");
+  assert.equal(resultOf("A2", { "motion.hoverTransform.count": 1 }), "—");
+});
+
+test("A3: transition が 5 以上で、その半分以上が all なら超え、0.40 で手前", () => {
+  const set3 = (n, all) => ({ "motion.transition.count": n, "motion.transitionAll.count": all });
+  assert.equal(resultOf("A3", set3(5, 3)), "超え");
+  assert.equal(resultOf("A3", set3(5, 2)), "手前");
+  assert.equal(resultOf("A3", set3(5, 1)), "—");
+  assert.equal(resultOf("A3", set3(4, 4)), "—");
+});
+
+test("VERSION 1 の計測値（新しい指標が無い）では Y・A はすべて対象外", () => {
+  for (const id of ["Y1", "Y2", "Y3", "A1", "A2", "A3"]) {
+    assert.equal(T[id].evaluate(base()).result, "対象外", id);
+  }
+});
+
+test("judge: 新しいカテゴリの行が表に出る", () => {
+  const md = judge({
+    viewports: {
+      mobile: vpWith({
+        "typography.heavy.areaRatio": 0.25,
+        "motion.hoverTransform.count": 3,
+      }),
+    },
+  });
+  assert.match(md, /^\| Y2 \| タイポグラフィ \| 超え（太字の割合 0\.5） \|$/m);
+  assert.match(md, /^\| A2 \| アニメーション \| 超え（hover で動く 3） \|$/m);
 });

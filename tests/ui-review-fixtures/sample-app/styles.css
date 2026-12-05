@@ -4,7 +4,7 @@
   --shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f5f3ff; color: #1e1b4b; text-align: center; }
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 600; background: #f5f3ff; color: #1e1b4b; text-align: center; }
 .app { max-width: 480px; margin: 0 auto; padding: var(--pad); display: flex; flex-direction: column; gap: var(--pad); }
 .hero { padding: var(--pad); border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, #8b5cf6, #6366f1, #3b82f6); box-shadow: var(--shadow); }
 .hero h1 { margin: 8px 0; font-size: 28px; }
@@ -29,3 +29,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f5f3ff; color
 .card, .item { animation: rise 0.6s ease-out both; }
 .month { display: inline-block; margin: 8px 0 0; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 14px; animation: blink 1.2s infinite; }
 .stat, .amount { font-family: "Inter", system-ui, sans-serif; }
+/* 見出しは一律に字間を詰め、カードと項目は全部の性質を transition し、hover で浮き上がる（AI っぽさのアニメーション） */
+h1, h2, h3 { letter-spacing: -0.025em; }
+.card, .item, .cta { transition: all 0.2s; }
+.card:hover, .item:hover, .cta:hover { transform: translateY(-4px); }
