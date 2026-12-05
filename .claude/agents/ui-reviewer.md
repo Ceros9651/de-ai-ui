@@ -31,11 +31,12 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 
 ## 入力（呼び出し元から渡される）
 
-- `mode`: `seed-references` / `review` / `verify`
+- `mode`: `seed-references` / `review` / `verify` / `capture`
 - `screen`: 対象画面名と、dev サーバー上のURL
 - `change`: verify のときのみ。対象の change のディレクトリ
+- `screens`: capture のときのみ。撮る画面ごとの、画面一覧の英字名と dev サーバー上のURL（例: `home-careful (http://localhost:5174/)`）の一覧
 
-## データの準備（review / verify の撮影前に毎回）
+## データの準備（review / verify / capture の撮影前に毎回）
 
 `project.md` の「データの準備」に方法が書かれていれば、それに従う。ブラウザで実行するスクリプトの場合は、対象URLを開いてからスクリプトの関数式を `browser_evaluate` の `function` に渡して実行し、その後ページを再読み込みする。
 
@@ -43,7 +44,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - 再読み込み後は、データが画面に表示されていることを確かめ、`window.scrollTo(0, 0)` で先頭に戻してから撮る。
 - 方法が「なし」なら、そのまま撮る。空状態しか撮れなかった画面は、その旨をレポートに書く。
 
-## 撮影の安定化（review / verify / プレビューで毎回）
+## 撮影の安定化（review / verify / capture / プレビューで毎回）
 
 同じ画面を別の日・別の読み込みで撮っても差が出ないよう、撮影の前に次を毎回行う。
 
@@ -57,6 +58,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
    - 差分があれば、その範囲の変化は指摘や判定の根拠にしない。
    - `same` が失敗したら（非対応の形式、ファイルが読めない）、エラーの内容を書き、2枚を目視で比べる。
    - `recheck-*.png` は指摘の根拠にせず、起票のときに `screenshots/` へ移さない。
+   - capture と、verify の影響画面の撮影では2回撮りを行わない（撮影の安定は対象画面の2回撮りで確かめている）。
 
 ## スクショの保存
 
@@ -67,7 +69,8 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, mcp__playwright__browser_nav
 - review: `before-<ビューポート名>.png`（見える範囲）、`before-full-<ビューポート名>.png`（フルページ）。追加の状態は `before-<状態>-<ビューポート名>.png`。
 - ダークモードがあるアプリは、`browser_emulate_media` で `colorScheme: "dark"` にして（`colorScheme` だけを渡し、reducedMotion は変えない）、手順2の stabilize.js を実行してから主ビューポートの見える範囲を1枚撮る（`before-dark-<ビューポート名>.png`）。撮ったら `colorScheme: "light"` に戻す。指摘はライトモードを主にし、ダークで別の問題がある場合だけ触れる。
 - プレビュー（review のみ。主ビューポートの見える範囲だけ）: `preview-F<n>-before.png`（注入前）、`preview-F<n>-<案>.png`（案は A, B, C）。注入スクリプトの出力は `preview-F<n>-before.json` / `preview-F<n>-<案>.json`、後始末の確認は `preview-restore.json`。
-- verify: review と同じ名前の `before-` を `after-` に変えたもの。共通部品の影響確認で他画面を撮る場合は `after-<画面名>-<ビューポート名>.png`。
+- capture（影響画面の Before）: 各ビューポートで `before-<画面名>-<ビューポート名>.png`（見える範囲）と `before-full-<画面名>-<ビューポート名>.png`（フルページ）。`<画面名>` は `screens` で渡された画面一覧の英字名。ダーク・追加の状態・プレビューは撮らない。
+- verify: review と同じ名前の `before-` を `after-` に変えたもの。影響画面（proposal.md の Impact の「影響する他画面」）は、capture と同じ組を `after-<画面名>-<ビューポート名>.png` / `after-full-<画面名>-<ビューポート名>.png` で撮る。
 - 金額や名前の長い場合など、データでは再現しにくい状態を確かめたいときは、`browser_evaluate` で表示中の DOM の文字だけを一時的に書き換えて撮ってよい（データは変えない。撮影後に再読み込みする）。その場合はレポートに明記する。
 
 ## 計測（review / verify で毎回）
@@ -154,6 +157,16 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
    4. 全部撮り終えたら、ページを再読み込みし、`inject-preview.js` を CSS 空・セレクタ空で実行して（`preview-restore.json`）`meta.leftover` が `false` であることを確かめる。`true` なら再読み込みをやり直す。結果をレポートの「対象」に書く。
    - `breakage` が失敗した（Node.js が無い、ファイルが読めない）場合は、エラーの内容をレポートに書き、スクショの目視だけで判定する。
 
+## mode: capture（影響画面の Before）
+
+採用案が他画面に影響するとき、メイン側が起票の前に呼ぶ。影響画面の比較用の Before を撮るだけで、その画面のレビューはしない。
+
+1. `project.md` のビューポート表を読む。`screens` の画面を1つずつ、次の2〜3で撮る。
+2. その画面の URL を開き、データを準備し、「撮影の安定化」の1〜4を行う（2回撮りはしない）。
+3. 各ビューポートで `browser_resize` し、stabilize.js を実行し、`window.scrollTo(0, 0)` の後に見える範囲（`fullPage: false`）を `.ui-review-tmp/before-<画面名>-<ビューポート名>.png`、フルページ（`fullPage: true`）を `.ui-review-tmp/before-full-<画面名>-<ビューポート名>.png` で撮る。
+4. 開けない・撮れない画面があれば、理由を控えて次の画面に進む（撮れた分のファイルはそのまま残す）。
+5. 指摘・計測（measure.js）・閾値の判定・プレビュー・ダークモードの撮影・`metrics.mjs` の実行はしない。画面のコードも読まなくてよい。
+
 ## mode: verify
 
 1. change のディレクトリの proposal.md / tasks.md（あれば design.md と specs）と `screenshots/before-*.png` を読む。`screenshots/preview-*.png` があれば、採用案の「目標の見た目」の参考として読む（CSS 注入による近似なので、一致は求めない。無ければ従来どおり）。`screenshots/before-metrics.json` があれば、それも Read して判定の根拠に使ってよい（無ければ「計測導入前の change」としてスクショだけで判定する）。
@@ -162,7 +175,7 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
    - 上の「計測」の手順で、review と同じビューポート（ダークも同じ）の `after-metrics-<ビューポート名>.json` を保存し、上の「閾値の判定」の手順で judge を実行する。
 3. 各 task について「意図通り直っているか」を Before/After とコードで判定する。After が採用案のプレビュー画像と大きく違う（例: 画像では区切りが罫線なのに After ではカードの影が残っている）場合は、そのタスクの判定で触れる。計測値を根拠にするときは Before と After の値をキー名付きで書く（例: `borderRadius.ge8.count 12 → 3`）。差分表はメイン側がスクリプトで作るので、ここでは判定に使った値だけでよい。change が直したカテゴリの閾値が After でも「超え」のままなら、そのタスクの判定で必ず触れる。超えたままでも「OK」とするなら、その理由（例: 残っている角丸は独立して操作するカードだけ）を書く。lint・テストの実行はしないので、それらのタスクは「メイン側で確認」とする。
 4. anti-patterns.md と design-principles.md で画面を再チェックし、**修正によって新たに生まれたAIっぽさ**がないか確認する（例: カードを外した代わりに区切り線だらけになった、アイコンを消して操作の手がかりがなくなった）。
-5. 副作用（レイアウト崩れ、狭い幅でのはみ出し、コントラスト低下、フォーカス表示の消失、タップ領域の縮小、読み上げ順の乱れ）を確認する。コントラストは、After の `contrast.worst` のうち `ratio < threshold` の要素と、Before からの `contrast.failing.count` の増加を見て、増えていればスクショで確かめて副作用に書く。共通部品やトークンを変えた change なら、proposal.md の Impact に挙がった他画面も撮って確認する。
+5. 副作用（レイアウト崩れ、狭い幅でのはみ出し、コントラスト低下、フォーカス表示の消失、タップ領域の縮小、読み上げ順の乱れ）を確認する。コントラストは、After の `contrast.worst` のうち `ratio < threshold` の要素と、Before からの `contrast.failing.count` の増加を見て、増えていればスクショで確かめて副作用に書く。共通部品やトークンを変えた change なら、proposal.md の Impact の「影響する他画面」に挙がった画面（「未撮影」の画面を含む。画面一覧で URL が決まらないものは除いて理由を書く）ごとに、データを準備し「撮影の安定化」の1〜4を行ってから、capture と同じ組の After（`after-<画面名>-<ビューポート名>.png` / `after-full-<画面名>-<ビューポート名>.png`）を撮る。change の `screenshots/` に同じ画面の `before-<画面名>-*.png` / `before-full-<画面名>-*.png` があれば、Before と After を見比べて、その画面の副作用（意図しない見た目の変化を含む）を判定する。無ければ（この仕組みより前に起票された change、または review で未撮影）After だけで判定し、「対象」の影響画面の行に「Before なし」と書く。影響画面の計測と閾値の判定はしない。
 6. 軽微な好みの問題は「新たに生まれたAIっぽさ」に入れず、「その他の気になる点」に分けて書く。これもこの change で直すかをメイン側が相談するので、具体的な変更案を添える。
 
 ## 返却フォーマット
@@ -274,12 +287,24 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 - <アプリ名 / URL / 本文で確かめた手法>
 ```
 
+### capture
+
+```
+## 対象
+- 日付の固定: <clock.iso ／ なし（<clock.reason>）>
+- フォント: <読み込み失敗があれば fonts.failedFamilies ／ なし>
+
+## 撮影結果
+- <画面名>（<URL>）: <撮ったファイル名の一覧> ／ 未撮影（<理由>）
+```
+
 ### verify
 
 ```
 ## 対象
 - change: <名前> / 画面: <名前>
 - スクショ: <after のファイル名>
+- 影響画面: <画面名>: Before あり ／ Before なし（<理由>）（影響画面ごとに1行。無ければ「なし（この画面だけ）」）
 - 撮影の安定: <主ビューポートの2回撮りの `same` の出力。差分があればその範囲と、判定に使わなかったこと>
 - 日付の固定: <clock.iso ／ なし（理由）>。change の固定日時（`撮影の固定日時`）との照合: <一致 ／ 食い違い（値）／ 安定化導入前の change>
 - フォント: <読み込み失敗があれば fonts.failedFamilies ／ なし>
