@@ -19,7 +19,7 @@
 ## 4. 確認
 
 - [x] 4.1 `openspec validate ui-review-bulk-minor-and-split --strict` と `node --test "tests/ui-review-metrics/*.test.mjs"` が通ることを確認する
-- [ ] 4.2 （ユーザーが実行）見本アプリ（`tests/ui-review-fixtures/sample-app`）で次を確かめ、結果をこのタスクの下に記録する。確認後は起票した change と `docs/design-principles.md` を元に戻す。実装担当はこのタスクにチェックを付けない
+- [x] 4.2 （ユーザーが実行）見本アプリ（`tests/ui-review-fixtures/sample-app`）で次を確かめ、結果をこのタスクの下に記録する。確認後は起票した change と `docs/design-principles.md` を元に戻す。実装担当はこのタスクにチェックを付けない
   - `/ui-review` で、重大度3以下の指摘が2件以上あるとき、個別の質問の後に一括の1問が出て、本文に各指摘の推奨案・参考・ルール・画像リンクが並ぶ
   - 一括の1問で「個別に選ぶ」を選ぶと、対象の指摘が1件ずつ聞き直される
   - 軽微でも【他画面にも影響】の推奨案や画像の無い推奨案の指摘は、個別に聞かれる

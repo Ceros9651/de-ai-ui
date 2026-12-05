@@ -19,7 +19,7 @@
 ## 4. 確認
 
 - [x] 4.1 `openspec validate run-lint-test-in-ui-review-verify --strict` と `node --test "tests/ui-review-metrics/*.test.mjs"` が通ることを確認する
-- [ ] 4.2 （ユーザーが実行）`screenshots/before-*.png` を持つ /ui-review の change を用意し、次を確かめて結果をこのタスクの下に記録する。確認後は `project.md` を元に戻す。実装担当はこのタスクにチェックを付けない
+- [x] 4.2 （ユーザーが実行）`screenshots/before-*.png` を持つ /ui-review の change を用意し、次を確かめて結果をこのタスクの下に記録する。確認後は `project.md` を元に戻す。実装担当はこのタスクにチェックを付けない
   - 現在のコマンドのまま `/ui-review --verify` し、テストが実行されて報告に「成功」が載り、確認タスクにチェックが付く
   - 欄に `node -e "process.exit(1)"` を足して verify し、両方のコマンドが実行され、質問なしに修正タスクが追記され、検証タスクが未チェックのまま、確認タスクのチェックが外れる。もう一度 verify しても修正タスクが増えない
   - 欄を存在しないコマンドにして verify し、「未実行」と直し方が報告され、修正タスクが追記されず、検証タスクが未チェックのまま
