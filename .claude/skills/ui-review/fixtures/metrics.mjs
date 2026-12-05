@@ -17,6 +17,9 @@
 //     2つの PNG を画素単位で比べ、「差分なし」か「差分 <n> 画素（範囲 …）」を1行で出す（撮影の安定性の確認）。
 //   node metrics.mjs source <source-locations.json> --format "<書式>" [--base "<パスの基準>"]
 //     locate-source.js の出力を project.md の書式とパスの基準で解釈し、症状ごとの file:line と由来を Markdown で出す。
+//   node metrics.mjs round <change のディレクトリ>
+//     verify の回数 n を1行で出す。<dir>/screenshots/after-<n>-* と <dir>/verify-<n>.md の n の最大＋1（無ければ 1）。
+//     番号の無い after-* は数えない。
 
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, resolve, relative, isAbsolute, sep } from "node:path";
@@ -757,8 +760,32 @@ const readJson = (path) => {
 
 // ---- CLI ----
 
+// ---- verify の回数 n（change のディレクトリの after-<n>-* と verify-<n>.md から決める） ----
+
+export function roundNumber(changeDir) {
+  let max = 0;
+  const shots = join(changeDir, "screenshots");
+  if (existsSync(shots)) {
+    for (const name of readdirSync(shots)) {
+      const m = /^after-(\d+)-/.exec(name);
+      if (m) max = Math.max(max, Number(m[1]));
+    }
+  }
+  if (existsSync(changeDir)) {
+    for (const name of readdirSync(changeDir)) {
+      const m = /^verify-(\d+)\.md$/.exec(name);
+      if (m) max = Math.max(max, Number(m[1]));
+    }
+  }
+  return max + 1;
+}
+
 function main(argv) {
   const [cmd, ...args] = argv;
+  if (cmd === "round" && args.length === 1) {
+    process.stdout.write(String(roundNumber(args[0])) + "\n");
+    return;
+  }
   if (cmd === "merge" && args.length === 2) {
     const [prefix, dir] = args;
     const merged = merge(dir, prefix);
@@ -805,7 +832,7 @@ function main(argv) {
     return;
   }
   process.stderr.write(
-    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n  node metrics.mjs same <a.png> <b.png>\n  node metrics.mjs source <source-locations.json> --format \"<書式>\" [--base \"<基準>\"]\n"
+    "使い方:\n  node metrics.mjs merge <before|after> <dir>\n  node metrics.mjs diff <before.json> <after.json>\n  node metrics.mjs judge <before|after> <dir>\n  node metrics.mjs judge <metrics.json>\n  node metrics.mjs breakage <inject.json>\n  node metrics.mjs same <a.png> <b.png>\n  node metrics.mjs source <source-locations.json> --format \"<書式>\" [--base \"<基準>\"]\n  node metrics.mjs round <change のディレクトリ>\n"
   );
   process.exitCode = 2;
 }

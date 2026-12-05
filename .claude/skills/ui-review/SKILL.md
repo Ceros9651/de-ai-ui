@@ -104,6 +104,7 @@ change 名は `project.md` の画面一覧の change 名（無ければ `ui-refi
 - 各 change の tasks.md には、その change の層のタスクだけを置く（共通層: テーマ・トークン・共通部品。画面固有: 画面固有）。確認の節（lint・テストと verify）は両方に置く。
 - 対象画面の Before（`before-*.png` と `before-metrics.json`）は両方の `screenshots/` に入れる（1つは移動し、もう1つは複製する）。影響画面の Before と、proposal.md の Impact の「影響する他画面」は共通層の change だけに書く。
 - プレビュー画像は、各案を入れた change の `screenshots/` にだけ移す。
+- `review.md` は両方の change の直下に、同じ全文で置く。相談結果の各行には、その指摘を入れた change 名を書く（「書く内容」の `review.md` を参照）。
 
 ### OpenSpec を使う場合
 
@@ -114,7 +115,7 @@ change 名は `project.md` の画面一覧の change 名（無ければ `ui-refi
 
 ### OpenSpec を使わない場合
 
-1. `docs/ui-reviews/<change名>/` を作り、下の「書く内容」の proposal.md / tasks.md / screenshots/ を置く（spec 差分は作らない）。
+1. `docs/ui-reviews/<change名>/` を作り、下の「書く内容」の proposal.md / tasks.md / review.md / screenshots/ を置く（spec 差分は作らない）。
 
 ### 書く内容
 
@@ -186,6 +187,13 @@ tasks.md の並べ方:
 - proposal.md の What Changes も、同じ順に並べる。
 - 検証フローで追記するタスクはこの並べ替えの対象にしない（検証タスクの直前に追記する）。
 
+**`review.md`**（change 直下。`screenshots/` へ画像を移した後に書く）
+
+- 先頭に、画面と URL、起票の日付を書く。続けて `## 相談結果` の節を置き、指摘（F 番号）ごとに1行で扱いを書く: 採用した案（`F1: 案A を採用（<change名>）`）、`F2: そのままにする`、軽微の一括で採ったもの、「その他」で決まった内容（言い直して確かめた文）。矛盾の解消があれば `矛盾の解消: F1 案A と F5 案B → F1 案A を採る` のように書く。分けた場合は `（<change名>）` を付ける。
+- 続けて `## レポート（ui-reviewer の原文）` の節を置き、ui-reviewer の返却（review の形）を**原文のまま**貼る。要約・言い換え・省略はしない。変えてよいのは、`screenshots/` へ移した画像のパスを `screenshots/<ファイル名>` に書き換えることだけ。移さなかった画像のパス（採用しなかった案の画像など）は書き換えず、そのまま残す。
+- 分けた場合は、両方の change に同じ全文を置く。相談結果の各行に、その指摘を入れた change 名を書く。
+- 注記として、`.ui-review-tmp/` を指すパスの画像は保存していないと1行書く。
+
 **`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。`recheck-*.png`（2回撮りの確認用）は移さない（`.ui-review-tmp/` ごと消える）。
 
 - レビューフローの手順7で撮った影響画面の `before-<英字名>-<ビューポート名>.png` / `before-full-<英字名>-<ビューポート名>.png` も、同じく `before-*.png` として移す。
@@ -209,14 +217,16 @@ tasks.md の並べ方:
 ## 検証フロー（--verify）
 
 1. change のディレクトリ（`openspec/changes/<change名>/` または `docs/ui-reviews/<change名>/`）が存在し、`screenshots/before-*.png` があることを確認する。無ければ理由を伝えて止める。
+   - 回数 n を決める: `node .claude/skills/ui-review/fixtures/metrics.mjs round <change のディレクトリ>` の出力（1行の数字）を n とする。実行できなければ（Node.js が無いなど）、理由を伝えて止める（回数が決まらないまま保存すると前の回を上書きするため）。数えて決めない。
 2. change 名と proposal.md から対象画面を特定し、`project.md` の画面一覧で URL を決める。準備の4・5・8を行う。proposal.md の Impact の「影響する他画面」に画面があれば（「未撮影」の画面を含む）、画面一覧で URL が決まる画面ごとに準備の4（起動確認と起動）も行う。
-3. `ui-reviewer` を `mode: verify`、`screen: <画面名> (<URL>)`、`change: <change のディレクトリ>` で呼ぶ。
+3. `ui-reviewer` を `mode: verify`、`screen: <画面名> (<URL>)`、`change: <change のディレクトリ>`、`round: <n>` で呼ぶ。（ui-reviewer は `.ui-review-tmp/` へ従来どおり `after-*` の名前で撮る。回数はメイン側が手順5で付ける。）
 4. 計測値をまとめ、差分を出す:
    1. `node .claude/skills/ui-review/fixtures/metrics.mjs merge after .ui-review-tmp` で `after-metrics.json` を作る。
    2. change の `screenshots/before-metrics.json` があれば、`node .claude/skills/ui-review/fixtures/metrics.mjs diff <change>/screenshots/before-metrics.json .ui-review-tmp/after-metrics.json` を実行し、出力（Markdown の差分表）を手を加えずに控えておく。差分を自分で計算したり、値を書き換えたりしない。
    3. 差分表を出せない場合は、その理由を控えておく: `before-metrics.json` が無い（計測導入前に起票された change）／Node.js が無い／merge が失敗した（エラーに出たファイル名も）。
    4. merge できていれば、`node .claude/skills/ui-review/fixtures/metrics.mjs judge .ui-review-tmp/after-metrics.json` を実行し、出力（閾値判定の表と「超えた閾値」の行）を手を加えずに控えておく。実行できない場合（Node.js が無い／merge が失敗した）は、その理由を控えておく。
-5. after 画像と `after-metrics.json` を `.ui-review-tmp/` から change の `screenshots/` へ移動し（同名があれば上書き。ビューポート別の一時ファイルは移さない）、`.ui-review-tmp/` を空にする。
+5. after 画像と `after-metrics.json` を `.ui-review-tmp/` から change の `screenshots/` へ、回数 n を付けた名前で移動し、`.ui-review-tmp/` を空にする。`after-` の直後に `<n>-` を入れる（例: n が2のとき、`after-mobile.png` → `after-2-mobile.png`、`after-full-mobile.png` → `after-2-full-mobile.png`、`after-dark-mobile.png` → `after-2-dark-mobile.png`、`after-metrics.json` → `after-2-metrics.json`、影響画面の `after-home-careful-mobile.png` → `after-2-home-careful-mobile.png`）。移す先に同名があれば上書きせず、そこで止めて理由を伝える（`round` が正しければ起きない）。ビューポート別の一時ファイル（`after-metrics-<VP>.json`）と `recheck-*` は移さない。前の回のファイルは変えない。
+   - 4 の差分と judge は `.ui-review-tmp/after-metrics.json` で行うので、手順4は変えない（移した `after-<n>-metrics.json` と中身は同じ）。
 6. **lint・テストを実行する**（verify のたびに、このメインの会話で実行する。ui-reviewer の判定、過去の実行結果、tasks.md のチェックの有無で省かない）:
    1. `project.md` の「テスト・lint のコマンド」の欄を読む。
       - 値が「なし」なら何も実行せず、結果を「なし」と控える。
@@ -238,6 +248,29 @@ tasks.md の並べ方:
      - 通過: tasks.md の検証タスクにチェックを付け、「仮ルールの確定」を行い、完了と確定したルールを伝える（アーカイブは通常のフローで行う）。
      - 通過でない: 検証タスクはチェックしないまま残し、`docs/design-principles.md` は変えない。
    - tasks.md や spec 差分を直し終えたら、OpenSpec なら `validate --strict` を通す。
+   - **verify-<n>.md の保存**（通過の判定、tasks.md・spec 差分の修正、validate の後に行う）: change のディレクトリの直下に `verify-<n>.md` を書く。書式は次のとおり。差分表・閾値判定・lint・テストの出力は、控えたものを手を加えずに貼る。
+
+     ```markdown
+     # Verify <n>
+
+     - 日付: <実行日> / 結果: 通過 ／ 通過でない（<理由: 直すタスク n 件、lint・テストの失敗・未実行>）
+
+     ## 計測値の差分
+     <手順4-2 の表、または出せなかった理由>
+
+     ## 閾値判定（After）
+     <手順4-4 の出力、または出せなかった理由>
+
+     ## lint・テスト
+     <手順6 の結果（コマンドごと。欄が「なし」なら「なし」）>
+
+     ## 相談結果
+     - <質問した項目ごとに「このchangeで直す」「問題ない」「その他（内容）」と、追記したタスク番号>
+
+     ## レポート（ui-reviewer の原文）
+     <ui-reviewer の verify の返却を原文のまま>
+     ```
+
 8. 自分で起動した dev サーバーがあれば止める。
 
 ## 仮ルールの確定
