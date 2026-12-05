@@ -57,7 +57,7 @@ review と verify の計測は、スキルに同梱された固定の計測ス�
 
 ### Requirement: 計測結果の保存
 
-review の計測結果は `before-metrics.json`、verify の計測結果は `after-metrics.json` として、change の `screenshots/` に保存しなければならない（SHALL）。各ファイルは、そのとき撮影したすべてのビューポート（とダークモードの撮影があればその状態）の計測結果を含まなければならない（SHALL）。計測値は撮影用ブラウザの出力をそのままファイルにし、LLM が書き写してはならない（MUST NOT）。
+review の計測結果は `before-metrics.json`、verify の計測結果はその回の回数 n を付けた `after-<n>-metrics.json` として、change の `screenshots/` に保存しなければならない（SHALL）。前の回の `after-<n>-metrics.json` を上書きしてはならない（MUST NOT）。各ファイルは、そのとき撮影したすべてのビューポート（とダークモードの撮影があればその状態）の計測結果を含まなければならない（SHALL）。計測値は撮影用ブラウザの出力をそのままファイルにし、LLM が書き写してはならない（MUST NOT）。
 
 #### Scenario: review の起票
 
@@ -66,12 +66,12 @@ review の計測結果は `before-metrics.json`、verify の計測結果は `aft
 
 #### Scenario: verify の実行
 
-- **WHEN** `/ui-review --verify <change名>` を実行する
-- **THEN** change の `screenshots/` に `after-metrics.json` が保存される
+- **WHEN** `/ui-review --verify <change名>` を2回実行する
+- **THEN** change の `screenshots/` に `after-1-metrics.json` と `after-2-metrics.json` が保存され、1回目のファイルは変わっていない
 
 ### Requirement: verify での Before/After 差分の報告
 
-verify の結果報告には、`before-metrics.json` と `after-metrics.json` の指標ごと・ビューポートごとの差分（Before の値、After の値、増減）の表を載せなければならない（SHALL）。差分はスクリプトで計算し、LLM が暗算してはならない（MUST NOT）。`before-metrics.json` が無い change では差分表を出さず、無い理由（この機能の導入前に起票された等）を伝えなければならない（SHALL）。
+verify の結果報告には、`before-metrics.json` と今回の回の `after-<n>-metrics.json` の指標ごと・ビューポートごとの差分（Before の値、After の値、増減）の表を載せなければならない（SHALL）。差分はスクリプトで計算し、LLM が暗算してはならない（MUST NOT）。`before-metrics.json` が無い change では差分表を出さず、無い理由（この機能の導入前に起票された等）を伝えなければならない（SHALL）。
 
 #### Scenario: 角丸を減らした change の verify
 
@@ -81,7 +81,7 @@ verify の結果報告には、`before-metrics.json` と `after-metrics.json` �
 #### Scenario: 計測導入前の change の verify
 
 - **WHEN** `screenshots/` に `before-metrics.json` が無い change を verify する
-- **THEN** 差分表の代わりに、Before の計測値が無いため比較できない旨が報告され、`after-metrics.json` は保存される
+- **THEN** 差分表の代わりに、Before の計測値が無いため比較できない旨が報告され、その回の `after-<n>-metrics.json` は保存される
 
 ### Requirement: フォントと字間の計測
 
