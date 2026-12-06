@@ -1,0 +1,7 @@
+{
+  "name": "de-ai-ui",
+  "description": "生成AIで作ったフロントエンドの「AIっぽさ」を見つけて、実在アプリを参考に直すためのスキルとエージェント",
+  "author": { "name": "Ceros9651" },
+  "repository": "https://github.com/Ceros9651/de-ai-ui",
+  "license": "MIT"
+}

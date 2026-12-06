@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseLenient, merge, diff } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { parseLenient, merge, diff } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
 const vp = (version, ge8Count, ge8Ratio, failing = []) => ({
   meta: { version, url: "http://localhost/", measuredAt: "2026-11-30T00:00:00.000Z" },
