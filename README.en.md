@@ -112,6 +112,22 @@ On the first run, two setup steps happen first:
 
 Implement the filed plan with your usual workflow (for example `/opsx:apply` with OpenSpec). The agent never edits your app code during a review.
 
+### Recommended setup for capture (mock API)
+
+Capture against a dev server connected to a mock API, whose data can change without harm. If the dev server is connected to a shared or production API, a mistaken click can change real data. "Don't press data-changing buttons" is only a promise in the prompt, so making the connection itself safe is the reliable choice.
+
+1. Prepare a mock API (MSW, json-server, or whatever your repo uses; this README does not prescribe one).
+2. Start the dev server pointed at the mock API's URL (for example, `VITE_API_URL=http://localhost:4010` in `.env.local` with `npm run dev`; use your repo's variable name).
+3. In `.ui-review/project.md`, set the 「撮影時の API 接続先」 (API connection for capture) section to kind `モック` (mock) with the connection URL.
+
+`/de-ai-ui:ui-review` (and `--verify`) reads the kind before capturing.
+
+- For `モック` / `ローカル専用` / `なし`, it captures right away.
+- For `共有` / `本番`, it warns that data may change and stops. It asks 「中断する（推奨）」 (stop, recommended) or 「承知のうえで続行」 (continue, I accept), and captures only if you choose to continue.
+- If the section is missing or still the template placeholder, it asks for the kind and writes it into `project.md` (existing content is not overwritten).
+
+This check stops a capture; it does not block network traffic. When the connection is shared or production, decide before capturing whether to stop.
+
 ### Source locations (optional)
 
 With Tailwind or shadcn, the same classes appear in shared components and in screens, so grepping for a finding's "matching code" points to the wrong place; classes built with `clsx` or `cn()` can't be grepped at all. If a dev-server plugin embeds source locations in the DOM, the reviewer can follow an element on screen straight to the file and line that wrote it.
