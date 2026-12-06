@@ -101,7 +101,7 @@ Before と After を同じ物差しで比べるため、計測は固定のスク
 
 ## 閾値の判定（review / verify で毎回）
 
-計測ファイルを保存して確かめた後、次を実行する。出力は Markdown の表（行が閾値、列がビューポート）と「超えた閾値: …」の1行。
+計測ファイルを保存して確かめた後、次を実行する。出力は Markdown の表（行が閾値、列がビューポート）と「超えた閾値: …」の1行。確信度の上限を持つ閾値があれば、続けて「確信度の上限: R2（中）, …」の行が出る。上限のある閾値だけが根拠の指摘は、確信度をその上限までにする（anti-patterns.md の「確信度」）。
 
 - review: `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" judge before .ui-review-tmp`
 - verify: `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" judge after .ui-review-tmp`

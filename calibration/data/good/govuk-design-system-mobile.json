@@ -1,0 +1,647 @@
+{
+  "source": {
+    "url": "https://design-system.service.gov.uk/"
+  },
+  "measuredAt": "2026-12-06T09:07:06.974Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://design-system.service.gov.uk/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 4309
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 131,
+    "area": 10561712,
+    "areaRatio": 6.285
+  },
+  "borderRadius": {
+    "any": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "ge8": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "distribution": {
+      "kinds": 0,
+      "values": {}
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 11,
+      "values": {
+        "5": {
+          "count": 1,
+          "area": 14400,
+          "areaRatio": 0.009
+        },
+        "7": {
+          "count": 3,
+          "area": 41760,
+          "areaRatio": 0.025
+        },
+        "8": {
+          "count": 3,
+          "area": 41760,
+          "areaRatio": 0.025
+        },
+        "10": {
+          "count": 3,
+          "area": 41760,
+          "areaRatio": 0.025
+        },
+        "12": {
+          "count": 1,
+          "area": 31050,
+          "areaRatio": 0.018
+        },
+        "15": {
+          "count": 12,
+          "area": 1318590,
+          "areaRatio": 0.785
+        },
+        "16": {
+          "count": 1,
+          "area": 31050,
+          "areaRatio": 0.018
+        },
+        "20": {
+          "count": 4,
+          "area": 1314540,
+          "areaRatio": 0.782
+        },
+        "25": {
+          "count": 1,
+          "area": 204750,
+          "areaRatio": 0.122
+        },
+        "30": {
+          "count": 2,
+          "area": 1008000,
+          "areaRatio": 0.6
+        },
+        "35": {
+          "count": 1,
+          "area": 14400,
+          "areaRatio": 0.009
+        }
+      }
+    },
+    "margin": {
+      "kinds": 11,
+      "values": {
+        "5": {
+          "count": 7,
+          "area": 70675,
+          "areaRatio": 0.042
+        },
+        "10": {
+          "count": 3,
+          "area": 29660,
+          "areaRatio": 0.018
+        },
+        "15": {
+          "count": 36,
+          "area": 2235630,
+          "areaRatio": 1.33
+        },
+        "17": {
+          "count": 2,
+          "area": 27360,
+          "areaRatio": 0.016
+        },
+        "20": {
+          "count": 14,
+          "area": 205426,
+          "areaRatio": 0.122
+        },
+        "21": {
+          "count": 1,
+          "area": 54000,
+          "areaRatio": 0.032
+        },
+        "25": {
+          "count": 2,
+          "area": 103011,
+          "areaRatio": 0.061
+        },
+        "30": {
+          "count": 3,
+          "area": 193050,
+          "areaRatio": 0.115
+        },
+        "-15": {
+          "count": 10,
+          "area": 1298700,
+          "areaRatio": 0.773
+        },
+        "-10": {
+          "count": 1,
+          "area": 125640,
+          "areaRatio": 0.075
+        },
+        "-1": {
+          "count": 2,
+          "area": 22181,
+          "areaRatio": 0.013
+        }
+      }
+    },
+    "gap": {
+      "kinds": 0,
+      "values": {}
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 67,
+      "area": 1127950,
+      "areaRatio": 0.671
+    },
+    "center": {
+      "count": 5,
+      "area": 45734,
+      "areaRatio": 0.027
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 5,
+      "values": {
+        "19": {
+          "count": 51,
+          "area": 846569,
+          "areaRatio": 0.504
+        },
+        "21": {
+          "count": 4,
+          "area": 95400,
+          "areaRatio": 0.057
+        },
+        "27": {
+          "count": 10,
+          "area": 129600,
+          "areaRatio": 0.077
+        },
+        "31": {
+          "count": 1,
+          "area": 5981,
+          "areaRatio": 0.004
+        },
+        "32": {
+          "count": 1,
+          "area": 50400,
+          "areaRatio": 0.03
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 2,
+      "values": {
+        "400": {
+          "count": 49,
+          "area": 892320,
+          "areaRatio": 0.531
+        },
+        "700": {
+          "count": 18,
+          "area": 235630,
+          "areaRatio": 0.14
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 1,
+      "values": {
+        "gds transport": {
+          "count": 67,
+          "area": 1127950,
+          "areaRatio": 0.671
+        }
+      }
+    },
+    "heavy": {
+      "count": 18,
+      "area": 235630,
+      "areaRatio": 0.14
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 13,
+          "area": 207000,
+          "areaRatio": 0.123
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 2,
+      "area": 5820,
+      "areaRatio": 0.003
+    },
+    "svgList": [
+      {
+        "selector": "div.govuk-header__container.app-width-container > div.govuk-header__logo.app-header-logo:nth-of-type(1) > a.govuk-header__homepage-link > svg.govuk-header__logotype",
+        "top": 387,
+        "width": 162,
+        "height": 30
+      },
+      {
+        "selector": "footer.govuk-template__footer > div.govuk-footer.app-footer > div.govuk-width-container.app-width-container > svg.govuk-footer__crown",
+        "top": 3819,
+        "width": 32,
+        "height": 30
+      }
+    ],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "div.govuk-cookie-banner__message.app-width-container:nth-of-type(1) > div.govuk-grid-row:nth-of-type(1) > div.govuk-grid-column-two-thirds > h2.govuk-cookie-banner__heading.govuk-heading-m",
+        "tag": "h2",
+        "top": 20,
+        "inFirstView": true,
+        "text": "Cookies on GOV.UK Design System"
+      },
+      {
+        "selector": "body.govuk-template__body.js-enabled > header.govuk-template__header",
+        "tag": "header",
+        "top": 374,
+        "inFirstView": true,
+        "text": "GOV.UK Design System Search Design syste"
+      },
+      {
+        "selector": "div.govuk-service-navigation.govuk-service-navigation--inverse:nth-of-type(2) > div.govuk-width-container > div.govuk-service-navigation__container > nav.govuk-service-navigation__wrapper.app-service-navigation__wrapper",
+        "tag": "nav",
+        "top": 525,
+        "inFirstView": true,
+        "text": "Menu Get started Get started Get started"
+      },
+      {
+        "selector": "main#main-content",
+        "tag": "main",
+        "top": 571,
+        "inFirstView": true,
+        "text": "Design your service using GOV.UK styles,"
+      },
+      {
+        "selector": "div.app-width-container > div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop:nth-of-type(1) > h1.govuk-heading-xl.app-masthead__title",
+        "tag": "h1",
+        "top": 591,
+        "inFirstView": true,
+        "text": "Design your service using GOV.UK styles,"
+      },
+      {
+        "selector": "h2#whats-new",
+        "tag": "h2",
+        "top": 1013,
+        "inFirstView": false,
+        "text": "What’s new"
+      },
+      {
+        "selector": "h3#\\31 5-october-2026-weve-released-govuk-frontend-v660",
+        "tag": "h3",
+        "top": 1063,
+        "inFirstView": false,
+        "text": "15 October 2026: We’ve released GOV.UK F"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop > h2.govuk-heading-l:nth-of-type(2)",
+        "tag": "h2",
+        "top": 1323,
+        "inFirstView": false,
+        "text": "Get updates on the Design System"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(1) > div.govuk-grid-column-one-third-from-desktop.govuk-\\!-margin-bottom-8:nth-of-type(1) > h2.govuk-heading-l.govuk-\\!-font-weight-bold",
+        "tag": "h2",
+        "top": 1559,
+        "inFirstView": false,
+        "text": "Styles"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(1) > div.govuk-grid-column-one-third-from-desktop.govuk-\\!-margin-bottom-8:nth-of-type(2) > h2.govuk-heading-l",
+        "tag": "h2",
+        "top": 1754,
+        "inFirstView": false,
+        "text": "Components"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(1) > div.govuk-grid-column-one-third-from-desktop.govuk-\\!-margin-bottom-8:nth-of-type(3) > h2.govuk-heading-l",
+        "tag": "h2",
+        "top": 1949,
+        "inFirstView": false,
+        "text": "Patterns"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(2) > div.govuk-grid-column-two-thirds-from-desktop > h2.govuk-heading-l",
+        "tag": "h2",
+        "top": 2175,
+        "inFirstView": false,
+        "text": "Update your service to use the refreshed"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(3) > div.govuk-grid-column-two-thirds-from-desktop > h2.govuk-heading-l",
+        "tag": "h2",
+        "top": 2506,
+        "inFirstView": false,
+        "text": "Principles we follow"
+      },
+      {
+        "selector": "h2#community",
+        "tag": "h2",
+        "top": 2857,
+        "inFirstView": false,
+        "text": "Community"
+      },
+      {
+        "selector": "h2#support",
+        "tag": "h2",
+        "top": 3323,
+        "inFirstView": false,
+        "text": "Support"
+      },
+      {
+        "selector": "div.govuk-main-wrapper.govuk-main-wrapper--l > div.govuk-grid-row:nth-of-type(6) > div.govuk-grid-column-two-thirds-from-desktop > h2.govuk-heading-l",
+        "tag": "h2",
+        "top": 3624,
+        "inFirstView": false,
+        "text": "Roadmap"
+      },
+      {
+        "selector": "body.govuk-template__body.js-enabled > footer.govuk-template__footer",
+        "tag": "footer",
+        "top": 3784,
+        "inFirstView": false,
+        "text": "Support links Accessibility statement Si"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 67,
+      "area": 1127950,
+      "areaRatio": 0.671
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 5.17,
+    "worst": [
+      {
+        "selector": "div.app-width-container > div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop:nth-of-type(1) > a.govuk-button.govuk-button--inverse",
+        "ratio": 5.17,
+        "threshold": 3,
+        "fontSize": 21,
+        "fontWeight": "700",
+        "color": "#1d70b8",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.app-width-container > div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop:nth-of-type(1) > h1.govuk-heading-xl.app-masthead__title",
+        "ratio": 5.17,
+        "threshold": 3,
+        "fontSize": 32,
+        "fontWeight": "700",
+        "color": "#ffffff",
+        "background": "#1d70b8"
+      },
+      {
+        "selector": "div.app-width-container > div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop:nth-of-type(1) > p.app-masthead__description",
+        "ratio": 5.17,
+        "threshold": 4.5,
+        "fontSize": 21,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#1d70b8"
+      },
+      {
+        "selector": "div.govuk-header__container.app-width-container > div.govuk-header__logo.app-header-logo:nth-of-type(1) > a.govuk-header__homepage-link > span.govuk-header__product-name",
+        "ratio": 5.17,
+        "threshold": 3,
+        "fontSize": 31,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#1d70b8"
+      },
+      {
+        "selector": "div.govuk-width-container > div.govuk-service-navigation__container > nav.govuk-service-navigation__wrapper.app-service-navigation__wrapper > button.govuk-service-navigation__toggle.govuk-js-service-navigation-toggle",
+        "ratio": 5.17,
+        "threshold": 3,
+        "fontSize": 19,
+        "fontWeight": "700",
+        "color": "#ffffff",
+        "background": "#1d70b8"
+      },
+      {
+        "selector": "div.govuk-cookie-banner > div.govuk-cookie-banner__message.app-width-container:nth-of-type(1) > div.govuk-button-group:nth-of-type(2) > button.govuk-button.js-cookie-banner-accept:nth-of-type(1)",
+        "ratio": 5.35,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0f7a52"
+      },
+      {
+        "selector": "div.govuk-cookie-banner > div.govuk-cookie-banner__message.app-width-container:nth-of-type(1) > div.govuk-button-group:nth-of-type(2) > button.govuk-button.js-cookie-banner-reject:nth-of-type(2)",
+        "ratio": 5.35,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0f7a52"
+      },
+      {
+        "selector": "div.govuk-cookie-banner > div.govuk-cookie-banner__message.app-width-container:nth-of-type(1) > div.govuk-button-group:nth-of-type(2) > a.govuk-link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta > div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > div.govuk-footer__meta-custom > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta > div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > span.govuk-footer__licence-description > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > ul.govuk-footer__inline-list > li.govuk-footer__inline-list-item:nth-of-type(1) > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > ul.govuk-footer__inline-list > li.govuk-footer__inline-list-item:nth-of-type(2) > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > ul.govuk-footer__inline-list > li.govuk-footer__inline-list-item:nth-of-type(3) > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > ul.govuk-footer__inline-list > li.govuk-footer__inline-list-item:nth-of-type(4) > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-footer__meta-item.govuk-footer__meta-item--grow:nth-of-type(1) > ul.govuk-footer__inline-list > li.govuk-footer__inline-list-item:nth-of-type(5) > a.govuk-footer__link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-grid-column-two-thirds-from-desktop > div.app-prose-scope > p:nth-of-type(1) > a",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-grid-column-two-thirds-from-desktop > div.app-prose-scope > p:nth-of-type(2) > a:nth-of-type(1)",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-grid-column-two-thirds-from-desktop > div.app-prose-scope > p:nth-of-type(2) > a:nth-of-type(2)",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-grid-row > div.govuk-grid-column-two-thirds-from-desktop > p.govuk-body:nth-of-type(2) > a.govuk-link",
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "fontSize": 19,
+        "fontWeight": "400",
+        "color": "#1a65a6",
+        "background": "#f4f8fb"
+      },
+      {
+        "selector": "div.govuk-grid-row:nth-of-type(1) > div.govuk-grid-column-one-third-from-desktop.govuk-\\!-margin-bottom-8:nth-of-type(1) > p.govuk-body.govuk-\\!-margin-bottom-0:nth-of-type(2) > a.govuk-link.govuk-\\!-font-weight-bold",
+        "ratio": 6.08,
+        "threshold": 3,
+        "fontSize": 19,
+        "fontWeight": "700",
+        "color": "#1a65a6",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

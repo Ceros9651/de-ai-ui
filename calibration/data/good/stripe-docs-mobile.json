@@ -1,0 +1,815 @@
+{
+  "source": {
+    "url": "https://docs.stripe.com/payments/accept-a-payment"
+  },
+  "measuredAt": "2026-12-06T09:07:27.153Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://docs.stripe.com/payments/accept-a-payment",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 11311
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 899,
+    "area": 102084109,
+    "areaRatio": 23.142
+  },
+  "borderRadius": {
+    "any": {
+      "count": 83,
+      "area": 1594204,
+      "areaRatio": 0.361
+    },
+    "ge8": {
+      "count": 3,
+      "area": 187302,
+      "areaRatio": 0.042
+    },
+    "distribution": {
+      "kinds": 4,
+      "values": {
+        "4": {
+          "count": 64,
+          "area": 1328118,
+          "areaRatio": 0.301
+        },
+        "6": {
+          "count": 14,
+          "area": 69409,
+          "areaRatio": 0.016
+        },
+        "8": {
+          "count": 3,
+          "area": 187302,
+          "areaRatio": 0.042
+        },
+        "3.8": {
+          "count": 2,
+          "area": 9375,
+          "areaRatio": 0.002
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 3,
+    "area": 4452,
+    "areaRatio": 0.001
+  },
+  "gradient": {
+    "count": 1,
+    "area": 756,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 12,
+      "values": {
+        "1": {
+          "count": 10,
+          "area": 17328,
+          "areaRatio": 0.004
+        },
+        "2": {
+          "count": 18,
+          "area": 70552,
+          "areaRatio": 0.016
+        },
+        "4": {
+          "count": 19,
+          "area": 1006796,
+          "areaRatio": 0.228
+        },
+        "6": {
+          "count": 14,
+          "area": 82098,
+          "areaRatio": 0.019
+        },
+        "8": {
+          "count": 41,
+          "area": 3653487,
+          "areaRatio": 0.828
+        },
+        "12": {
+          "count": 46,
+          "area": 2591846,
+          "areaRatio": 0.588
+        },
+        "16": {
+          "count": 48,
+          "area": 1842499,
+          "areaRatio": 0.418
+        },
+        "20": {
+          "count": 13,
+          "area": 50376,
+          "areaRatio": 0.011
+        },
+        "24": {
+          "count": 4,
+          "area": 4571273,
+          "areaRatio": 1.036
+        },
+        "32": {
+          "count": 28,
+          "area": 7505843,
+          "areaRatio": 1.702
+        },
+        "64": {
+          "count": 3,
+          "area": 403698,
+          "areaRatio": 0.092
+        },
+        "0.1": {
+          "count": 1,
+          "area": 13723,
+          "areaRatio": 0.003
+        }
+      }
+    },
+    "margin": {
+      "kinds": 15,
+      "values": {
+        "1": {
+          "count": 1,
+          "area": 2912,
+          "areaRatio": 0.001
+        },
+        "2": {
+          "count": 9,
+          "area": 13698,
+          "areaRatio": 0.003
+        },
+        "4": {
+          "count": 30,
+          "area": 470533,
+          "areaRatio": 0.107
+        },
+        "6": {
+          "count": 5,
+          "area": 41040,
+          "areaRatio": 0.009
+        },
+        "8": {
+          "count": 15,
+          "area": 930838,
+          "areaRatio": 0.211
+        },
+        "12": {
+          "count": 7,
+          "area": 135823,
+          "areaRatio": 0.031
+        },
+        "16": {
+          "count": 7,
+          "area": 1432950,
+          "areaRatio": 0.325
+        },
+        "18": {
+          "count": 3,
+          "area": 19520,
+          "areaRatio": 0.004
+        },
+        "20": {
+          "count": 6,
+          "area": 333489,
+          "areaRatio": 0.076
+        },
+        "24": {
+          "count": 2,
+          "area": 221317,
+          "areaRatio": 0.05
+        },
+        "48": {
+          "count": 1,
+          "area": 1064988,
+          "areaRatio": 0.241
+        },
+        "-12": {
+          "count": 1,
+          "area": 13723,
+          "areaRatio": 0.003
+        },
+        "-8": {
+          "count": 12,
+          "area": 3543527,
+          "areaRatio": 0.803
+        },
+        "-4": {
+          "count": 5,
+          "area": 887154,
+          "areaRatio": 0.201
+        },
+        "-2": {
+          "count": 11,
+          "area": 13155,
+          "areaRatio": 0.003
+        }
+      }
+    },
+    "gap": {
+      "kinds": 9,
+      "values": {
+        "2": {
+          "count": 1,
+          "area": 1150,
+          "areaRatio": 0
+        },
+        "4": {
+          "count": 49,
+          "area": 517798,
+          "areaRatio": 0.117
+        },
+        "6": {
+          "count": 8,
+          "area": 16411,
+          "areaRatio": 0.004
+        },
+        "8": {
+          "count": 16,
+          "area": 52107,
+          "areaRatio": 0.012
+        },
+        "10": {
+          "count": 5,
+          "area": 57456,
+          "areaRatio": 0.013
+        },
+        "12": {
+          "count": 5,
+          "area": 4620,
+          "areaRatio": 0.001
+        },
+        "16": {
+          "count": 13,
+          "area": 421211,
+          "areaRatio": 0.095
+        },
+        "20": {
+          "count": 1,
+          "area": 193118,
+          "areaRatio": 0.044
+        },
+        "40": {
+          "count": 2,
+          "area": 279756,
+          "areaRatio": 0.063
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 380,
+      "area": 2527507,
+      "areaRatio": 0.573
+    },
+    "center": {
+      "count": 9,
+      "area": 14377,
+      "areaRatio": 0.003
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 10,
+      "values": {
+        "12": {
+          "count": 19,
+          "area": 39801,
+          "areaRatio": 0.009
+        },
+        "13": {
+          "count": 191,
+          "area": 159556,
+          "areaRatio": 0.036
+        },
+        "14": {
+          "count": 66,
+          "area": 601929,
+          "areaRatio": 0.136
+        },
+        "16": {
+          "count": 80,
+          "area": 1475085,
+          "areaRatio": 0.334
+        },
+        "20": {
+          "count": 1,
+          "area": 14000,
+          "areaRatio": 0.003
+        },
+        "21": {
+          "count": 14,
+          "area": 142731,
+          "areaRatio": 0.032
+        },
+        "24": {
+          "count": 1,
+          "area": 24624,
+          "areaRatio": 0.006
+        },
+        "32": {
+          "count": 1,
+          "area": 12384,
+          "areaRatio": 0.003
+        },
+        "12.6": {
+          "count": 1,
+          "area": 3630,
+          "areaRatio": 0.001
+        },
+        "14.4": {
+          "count": 6,
+          "area": 53767,
+          "areaRatio": 0.012
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 4,
+      "values": {
+        "400": {
+          "count": 231,
+          "area": 1990892,
+          "areaRatio": 0.451
+        },
+        "500": {
+          "count": 72,
+          "area": 253961,
+          "areaRatio": 0.058
+        },
+        "600": {
+          "count": 58,
+          "area": 103555,
+          "areaRatio": 0.023
+        },
+        "700": {
+          "count": 19,
+          "area": 179099,
+          "areaRatio": 0.041
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "-apple-system": {
+          "count": 172,
+          "area": 2331018,
+          "areaRatio": 0.528
+        },
+        "menlo": {
+          "count": 208,
+          "area": 196489,
+          "areaRatio": 0.045
+        }
+      }
+    },
+    "heavy": {
+      "count": 77,
+      "area": 282654,
+      "areaRatio": 0.064
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 5,
+          "area": 58032,
+          "areaRatio": 0.013
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 1,
+      "area": 256,
+      "areaRatio": 0
+    },
+    "svgList": [
+      {
+        "selector": "a#react-aria-\\:Rciqt9kmiq\\: > div.SVGInline.SVGInline--cleaned > svg.SVGInline-svg.SVGInline--cleaned-svg",
+        "top": 11269,
+        "width": 16,
+        "height": 16
+      }
+    ],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 42,
+      "area": 8904457,
+      "areaRatio": 2.019
+    },
+    "transitionAll": {
+      "count": 12,
+      "area": 4424366,
+      "areaRatio": 1.003
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 3
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "div.Content.Box-root > div.Content-container.Box-root > div.Content-articleContainer.sn-token-provider > nav.⚙.rs-3",
+        "tag": "nav",
+        "top": 96,
+        "inFirstView": true,
+        "text": "ホーム/決済管理"
+      },
+      {
+        "selector": "div.Box-root.Flex-flex > div.Content-article.MarkdocContentWrapper:nth-of-type(1) > div.CalloutWrapper.⚙:nth-of-type(1) > h4.⚙.rs-3",
+        "tag": "h4",
+        "top": 152,
+        "inFirstView": true,
+        "text": "メモ"
+      },
+      {
+        "selector": "div.⚙.rs-4:nth-of-type(1) > div.⚙ > span.⚙.as-6v > h1.⚙.rs-3",
+        "tag": "h1",
+        "top": 262,
+        "inFirstView": true,
+        "text": "支払いを受け付ける"
+      },
+      {
+        "selector": "article#content > div.⚙.rs-4:nth-of-type(1) > div.⚙ > h2.⚙.rs-3",
+        "tag": "h2",
+        "top": 304,
+        "inFirstView": true,
+        "text": "オンライン支払いを安全に受け付けます。"
+      },
+      {
+        "selector": "article#content > div.Document:nth-of-type(3) > div.CalloutWrapper.⚙:nth-of-type(1) > h4.⚙.rs-3",
+        "tag": "h4",
+        "top": 556,
+        "inFirstView": true,
+        "text": "開発者ではない場合"
+      },
+      {
+        "selector": "div.ComplexityCallout.⚙:nth-of-type(1) > div.ComplexityCallout-RightComponent.⚙:nth-of-type(2) > div.ComplexityCalloutRow.⚙:nth-of-type(1) > h3.⚙.rs-3",
+        "tag": "h3",
+        "top": 1383,
+        "inFirstView": false,
+        "text": "実装作業"
+      },
+      {
+        "selector": "div.ComplexityCallout.⚙:nth-of-type(1) > div.ComplexityCallout-RightComponent.⚙:nth-of-type(2) > div.ComplexityCalloutRow.⚙:nth-of-type(2) > h3.⚙.rs-3",
+        "tag": "h3",
+        "top": 1448,
+        "inFirstView": false,
+        "text": "システム構築のタイプ"
+      },
+      {
+        "selector": "div.ComplexityCallout.⚙:nth-of-type(1) > div.ComplexityCallout-RightComponent.⚙:nth-of-type(2) > div.ComplexityCalloutRow.⚙:nth-of-type(3) > h3.⚙.rs-3",
+        "tag": "h3",
+        "top": 1532,
+        "inFirstView": false,
+        "text": "UI のカスタマイズ"
+      },
+      {
+        "selector": "h2#redirect-customers",
+        "tag": "h2",
+        "top": 2080,
+        "inFirstView": false,
+        "text": "顧客を Stripe Checkout にリダイレクトするクライアント側サーバー"
+      },
+      {
+        "selector": "div.⚙ > div.Section-content.Box-root > div.CalloutWrapper.⚙:nth-of-type(1) > h4.⚙.rs-3",
+        "tag": "h4",
+        "top": 2786,
+        "inFirstView": false,
+        "text": "メモ"
+      },
+      {
+        "selector": "h3#add-a-checkout-button-to-your-website",
+        "tag": "h3",
+        "top": 3671,
+        "inFirstView": false,
+        "text": "ウェブサイトに決済ボタンを追加する"
+      },
+      {
+        "selector": "h3#payment-methods",
+        "tag": "h3",
+        "top": 4116,
+        "inFirstView": false,
+        "text": "決済手段"
+      },
+      {
+        "selector": "h3#redirect-stripe-checkout-testing",
+        "tag": "h3",
+        "top": 4548,
+        "inFirstView": false,
+        "text": "導入の確認"
+      },
+      {
+        "selector": "h2#success-page",
+        "tag": "h2",
+        "top": 5193,
+        "inFirstView": false,
+        "text": "成功ページを表示するクライアント側サーバー側"
+      },
+      {
+        "selector": "div.⚙ > div.Section-content.Box-root > div.CalloutWrapper.⚙:nth-of-type(2) > h4.⚙.rs-3",
+        "tag": "h4",
+        "top": 5870,
+        "inFirstView": false,
+        "text": "メモ"
+      },
+      {
+        "selector": "h2#post-payment",
+        "tag": "h2",
+        "top": 5991,
+        "inFirstView": false,
+        "text": "支払い後のイベントを処理するサーバー側"
+      },
+      {
+        "selector": "h2#additional-testing-resources",
+        "tag": "h2",
+        "top": 6622,
+        "inFirstView": false,
+        "text": "導入をテストする"
+      },
+      {
+        "selector": "h2#create-product-prices-upfront",
+        "tag": "h2",
+        "top": 10132,
+        "inFirstView": false,
+        "text": "オプション商品および価格を作成するサーバー側"
+      },
+      {
+        "selector": "h2#prefill-customer-data",
+        "tag": "h2",
+        "top": 10225,
+        "inFirstView": false,
+        "text": "オプション顧客データを事前入力するサーバー側"
+      },
+      {
+        "selector": "h2#save-payment-method-details",
+        "tag": "h2",
+        "top": 10318,
+        "inFirstView": false,
+        "text": "オプション支払い方法の詳細を保存するサーバー側"
+      },
+      {
+        "selector": "h2#auth-and-capture",
+        "tag": "h2",
+        "top": 10411,
+        "inFirstView": false,
+        "text": "オプションオーソリとキャプチャーを分離するサーバー側"
+      },
+      {
+        "selector": "h2#see-also",
+        "tag": "h2",
+        "top": 10488,
+        "inFirstView": false,
+        "text": "参照情報"
+      },
+      {
+        "selector": "div.Content-articleContainer.sn-token-provider > div.Box-root.Flex-flex > div.Content-article.MarkdocContentWrapper:nth-of-type(1) > footer.⚙.rs-4",
+        "tag": "footer",
+        "top": 10752,
+        "inFirstView": false,
+        "text": "このページはお役に立ちましたか。はいいいえお困りのことがございましたら 、サポー"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 379,
+      "area": 2526751,
+      "areaRatio": 0.573
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 1,
+      "area": 756,
+      "areaRatio": 0
+    },
+    "minRatio": 3.15,
+    "worst": [
+      {
+        "selector": "span.⚙.rs-4 > span.⚙.rs-4:nth-of-type(1) > span.algolia-heading-content.⚙ > span.Section--optional.Text-color--default:nth-of-type(1)",
+        "ratio": 3.15,
+        "threshold": 3,
+        "fontSize": 21,
+        "fontWeight": "700",
+        "color": "#8792a2",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "span.⚙.rs-4 > span.⚙.rs-4:nth-of-type(1) > span.algolia-heading-content.⚙ > span.Section--optional.Text-color--default:nth-of-type(1)",
+        "ratio": 3.15,
+        "threshold": 3,
+        "fontSize": 21,
+        "fontWeight": "700",
+        "color": "#8792a2",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "span.⚙.rs-4 > span.⚙.rs-4:nth-of-type(1) > span.algolia-heading-content.⚙ > span.Section--optional.Text-color--default:nth-of-type(1)",
+        "ratio": 3.15,
+        "threshold": 3,
+        "fontSize": 21,
+        "fontWeight": "700",
+        "color": "#8792a2",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "span.⚙.rs-4 > span.⚙.rs-4:nth-of-type(1) > span.algolia-heading-content.⚙ > span.Section--optional.Text-color--default:nth-of-type(1)",
+        "ratio": 3.15,
+        "threshold": 3,
+        "fontSize": 21,
+        "fontWeight": "700",
+        "color": "#8792a2",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "button#tab-完全埋め込みページ > div.ContentTab-inner.Box-root > span.Text-color--gray.Text-align--center > span.ContentTab-text",
+        "ratio": 4.78,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#697386",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.ContentTab-inner.Box-root > span.Text-color--gray.Text-align--center > span.ContentTab-text > div.⚙.as-78",
+        "ratio": 4.78,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#697386",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.ContentTab-inner.Box-root > span.Text-color--gray.Text-align--center > span.ContentTab-text > div.⚙.as-78",
+        "ratio": 4.78,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#697386",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.ContentTab-inner.Box-root > span.Text-color--gray.Text-align--center > span.ContentTab-text > div.⚙.as-78",
+        "ratio": 4.78,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#697386",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "button#tab-Stripe\\ がオンラインで提供するページ > div.ContentTab-inner.ContentTab-inner--active > span.Text-color--blue.Text-align--center > span.ContentTab-text",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.ContentTab-inner.ContentTab-inner--active > span.Text-color--blue.Text-align--center > span.ContentTab-text > div.⚙.as-78",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Header.⚙:nth-of-type(1) > div.⚙.rs-4:nth-of-type(1) > div.Header-buttons--small.MobileNavRightLink--loggedOutWrapper:nth-of-type(2) > a.⚙.rs-2:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Header.⚙:nth-of-type(1) > div.⚙.rs-4:nth-of-type(1) > div.Header-buttons--small.MobileNavRightLink--loggedOutWrapper:nth-of-type(2) > a.⚙.rs-2:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Page--transition.Page--is-showing > p:nth-of-type(1) > a.Link.⚙:nth-of-type(1) > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Page--transition.Page--is-showing > p:nth-of-type(1) > a.Link.⚙:nth-of-type(2) > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Page--transition.Page--is-showing > p:nth-of-type(2) > a.Link.⚙ > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Page--transition.Page--is-showing > p:nth-of-type(3) > a.Link.⚙ > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.PressableCore.PressableCore--cursor--pointer > div.PressableCore-base.Box-root:nth-of-type(1) > div.ToggleItem-fill.Box-root > span.ToggleItem-label.Text-color--blue",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Section-content.Box-root > p:nth-of-type(1) > a.Link.⚙ > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Section-content.Box-root > p:nth-of-type(1) > a.Link.⚙:nth-of-type(1) > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.Section-content.Box-root > p:nth-of-type(1) > a.Link.⚙:nth-of-type(2) > span",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#5469d4",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

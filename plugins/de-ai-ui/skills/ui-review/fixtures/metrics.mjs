@@ -505,6 +505,7 @@ export const THRESHOLDS = [
   },
   {
     id: "I1",
+    confidenceCap: "中",
     category: "飾りアイコン",
     condition: "`icons.emoji.chars >= 1`",
     near: "なし",
@@ -525,6 +526,7 @@ export const THRESHOLDS = [
   },
   {
     id: "G1",
+    confidenceCap: "中",
     category: "グラデ・影",
     condition: "`gradient.count >= 1`",
     near: "なし",
@@ -543,6 +545,7 @@ export const THRESHOLDS = [
   },
   {
     id: "G3",
+    confidenceCap: "中",
     category: "グラデ・影",
     condition: "`backdropFilter.count >= 1`",
     near: "なし",
@@ -574,6 +577,7 @@ export const THRESHOLDS = [
   },
   {
     id: "S2",
+    confidenceCap: "中",
     category: "余白・中央寄せ",
     condition: "`spacing.padding.values` の最大の `areaRatio` ÷ `areaRatio` の合計 `>= 0.60`",
     near: "0.48 以上",
@@ -587,6 +591,7 @@ export const THRESHOLDS = [
   },
   {
     id: "S3",
+    confidenceCap: "中",
     category: "余白・中央寄せ",
     condition:
       "`textAlignCenter.center.areaRatio / textAlignCenter.textElements.areaRatio >= 0.50`",
@@ -679,6 +684,7 @@ export const THRESHOLDS = [
   },
   {
     id: "A2",
+    confidenceCap: "中",
     category: "アニメーション",
     condition: "`motion.hoverTransform.count >= 3`",
     near: "`count` が 2",
@@ -709,7 +715,7 @@ const versionWarning = (viewports) => {
 };
 
 // merge 済みの { viewports } を判定し、Markdown を返す。
-export function judge(metrics) {
+export function judge(metrics, thresholds = THRESHOLDS) {
   const vps = (metrics && metrics.viewports) || {};
   const names = Object.keys(vps).sort();
   if (names.length === 0) throw new Error("ビューポートの計測値が無い");
@@ -723,7 +729,7 @@ export function judge(metrics) {
     `| --- | --- | ${names.map(() => "---").join(" | ")} |`
   );
   const over = [];
-  for (const t of THRESHOLDS) {
+  for (const t of thresholds) {
     const cells = [];
     const hit = [];
     for (const name of names) {
@@ -732,9 +738,11 @@ export function judge(metrics) {
       if (result === OVER) hit.push(name);
     }
     lines.push(`| ${t.id} | ${t.category} | ${cells.join(" | ")} |`);
-    if (hit.length) over.push(`${t.id}（${hit.join(", ")}）`);
+    if (hit.length) over.push(`${t.id}（${hit.join(", ")}${t.confidenceCap ? `・上限 ${t.confidenceCap}` : ""}）`);
   }
   lines.push("", `超えた閾値: ${over.length ? over.join(", ") : "なし"}`);
+  const capped = thresholds.filter((t) => t.confidenceCap);
+  if (capped.length) lines.push(`確信度の上限: ${capped.map((t) => `${t.id}（${t.confidenceCap}）`).join(", ")}`);
   return lines.join("\n");
 }
 

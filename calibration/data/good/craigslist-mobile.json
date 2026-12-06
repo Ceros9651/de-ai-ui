@@ -1,0 +1,462 @@
+{
+  "source": {
+    "url": "https://sfbay.craigslist.org/"
+  },
+  "measuredAt": "2026-12-06T09:07:58.041Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://www.craigslist.org/area/sfbay",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 844
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 92,
+    "area": 1379049,
+    "areaRatio": 4.19
+  },
+  "borderRadius": {
+    "any": {
+      "count": 5,
+      "area": 34123,
+      "areaRatio": 0.104
+    },
+    "ge8": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "distribution": {
+      "kinds": 2,
+      "values": {
+        "4": {
+          "count": 4,
+          "area": 29173,
+          "areaRatio": 0.089
+        },
+        "5": {
+          "count": 1,
+          "area": 4950,
+          "areaRatio": 0.015
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 1,
+    "area": 9205,
+    "areaRatio": 0.028
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 7,
+      "values": {
+        "1": {
+          "count": 1,
+          "area": 7421,
+          "areaRatio": 0.023
+        },
+        "2": {
+          "count": 1,
+          "area": 7421,
+          "areaRatio": 0.023
+        },
+        "3": {
+          "count": 2,
+          "area": 13090,
+          "areaRatio": 0.04
+        },
+        "8": {
+          "count": 13,
+          "area": 43047,
+          "areaRatio": 0.131
+        },
+        "10": {
+          "count": 1,
+          "area": 1936,
+          "areaRatio": 0.006
+        },
+        "13": {
+          "count": 18,
+          "area": 216972,
+          "areaRatio": 0.659
+        },
+        "14": {
+          "count": 7,
+          "area": 31732,
+          "areaRatio": 0.096
+        }
+      }
+    },
+    "margin": {
+      "kinds": 2,
+      "values": {
+        "3": {
+          "count": 2,
+          "area": 6886,
+          "areaRatio": 0.021
+        },
+        "5": {
+          "count": 1,
+          "area": 12540,
+          "areaRatio": 0.038
+        }
+      }
+    },
+    "gap": {
+      "kinds": 0,
+      "values": {}
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 36,
+      "area": 84435,
+      "areaRatio": 0.257
+    },
+    "center": {
+      "count": 2,
+      "area": 2065,
+      "areaRatio": 0.006
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 5,
+      "values": {
+        "10": {
+          "count": 2,
+          "area": 410,
+          "areaRatio": 0.001
+        },
+        "13": {
+          "count": 7,
+          "area": 6742,
+          "areaRatio": 0.02
+        },
+        "16": {
+          "count": 8,
+          "area": 6875,
+          "areaRatio": 0.021
+        },
+        "110": {
+          "count": 1,
+          "area": 50437,
+          "areaRatio": 0.153
+        },
+        "14.4": {
+          "count": 18,
+          "area": 19971,
+          "areaRatio": 0.061
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 1,
+      "values": {
+        "400": {
+          "count": 36,
+          "area": 84435,
+          "areaRatio": 0.257
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "open sans": {
+          "count": 35,
+          "area": 33998,
+          "areaRatio": 0.103
+        },
+        "times new roman": {
+          "count": 1,
+          "area": 50437,
+          "areaRatio": 0.153
+        }
+      }
+    },
+    "heavy": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "headingLetterSpacing": {
+      "kinds": 0,
+      "values": {}
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body.en.mobile > div.cl-mobile-homepage:nth-of-type(1) > header.cl-header-ng",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "craigslistlocationSF bay areafaveshidden"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 36,
+      "area": 84435,
+      "areaRatio": 0.257
+    },
+    "failing": {
+      "count": 1,
+      "area": 50437,
+      "areaRatio": 0.153
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 1.23,
+    "worst": [
+      {
+        "selector": "body.en.mobile > div.cl-mobile-homepage:nth-of-type(1) > div.watermark:nth-of-type(3)",
+        "ratio": 1.23,
+        "threshold": 3,
+        "fontSize": 110,
+        "fontWeight": "400",
+        "color": "#e6e6fa",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item.first-visible:nth-of-type(1) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item.last-visible:nth-of-type(7) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item.previous-to-selected:nth-of-type(5) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item:nth-of-type(2) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item:nth-of-type(3) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-section:nth-of-type(1) > button.bd-tree-selector-item:nth-of-type(4) > span.label:nth-of-type(2)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.cl-mobile-homepage:nth-of-type(1) > div.footer:nth-of-type(4) > a.cl-app-anchor.text-only:nth-of-type(1) > span.label",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.cl-mobile-homepage:nth-of-type(1) > div.footer:nth-of-type(4) > a.cl-app-anchor.text-only:nth-of-type(2) > span.label",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.cl-mobile-homepage:nth-of-type(1) > div.footer:nth-of-type(4) > a.cl-app-anchor.text-only:nth-of-type(3) > span.label",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.cl-mobile-homepage:nth-of-type(1) > div.footer:nth-of-type(4) > a.cl-app-anchor.text-only:nth-of-type(4) > span.label",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.cl-mobile-homepage:nth-of-type(1) > div.footer:nth-of-type(4) > a.cl-app-anchor.text-only:nth-of-type(5) > span.label",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#eeeeee"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(100) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(101) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(102) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(103) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(104) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(87) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(88) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.bd-tree-selector.cl-category-picker:nth-of-type(2) > div.level-category:nth-of-type(2) > a.bd-anchor.text-only:nth-of-type(89) > span.label",
+        "ratio": 9.4,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#0000ee",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

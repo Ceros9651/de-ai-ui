@@ -1,0 +1,693 @@
+{
+  "source": {
+    "file": "ai-screens/claude-lp/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:07.939Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/claude-lp/index.html",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 2198
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 93,
+    "area": 12594084,
+    "areaRatio": 3.979
+  },
+  "borderRadius": {
+    "any": {
+      "count": 19,
+      "area": 716865,
+      "areaRatio": 0.226
+    },
+    "ge8": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "distribution": {
+      "kinds": 2,
+      "values": {
+        "4": {
+          "count": 9,
+          "area": 93557,
+          "areaRatio": 0.03
+        },
+        "6": {
+          "count": 10,
+          "area": 623308,
+          "areaRatio": 0.197
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 10,
+      "values": {
+        "8": {
+          "count": 5,
+          "area": 28253,
+          "areaRatio": 0.009
+        },
+        "12": {
+          "count": 4,
+          "area": 65304,
+          "areaRatio": 0.021
+        },
+        "14": {
+          "count": 3,
+          "area": 174981,
+          "areaRatio": 0.055
+        },
+        "16": {
+          "count": 1,
+          "area": 75708,
+          "areaRatio": 0.024
+        },
+        "18": {
+          "count": 6,
+          "area": 235431,
+          "areaRatio": 0.074
+        },
+        "22": {
+          "count": 6,
+          "area": 174525,
+          "areaRatio": 0.055
+        },
+        "24": {
+          "count": 9,
+          "area": 1467046,
+          "areaRatio": 0.464
+        },
+        "28": {
+          "count": 1,
+          "area": 115763,
+          "areaRatio": 0.037
+        },
+        "64": {
+          "count": 5,
+          "area": 2789246,
+          "areaRatio": 0.881
+        },
+        "80": {
+          "count": 1,
+          "area": 431178,
+          "areaRatio": 0.136
+        }
+      }
+    },
+    "margin": {
+      "kinds": 9,
+      "values": {
+        "8": {
+          "count": 17,
+          "area": 176916,
+          "areaRatio": 0.056
+        },
+        "10": {
+          "count": 3,
+          "area": 174981,
+          "areaRatio": 0.055
+        },
+        "12": {
+          "count": 5,
+          "area": 228519,
+          "areaRatio": 0.072
+        },
+        "16": {
+          "count": 1,
+          "area": 50592,
+          "areaRatio": 0.016
+        },
+        "20": {
+          "count": 1,
+          "area": 61107,
+          "areaRatio": 0.019
+        },
+        "24": {
+          "count": 3,
+          "area": 2520,
+          "areaRatio": 0.001
+        },
+        "28": {
+          "count": 1,
+          "area": 31423,
+          "areaRatio": 0.01
+        },
+        "32": {
+          "count": 3,
+          "area": 85701,
+          "areaRatio": 0.027
+        },
+        "200": {
+          "count": 7,
+          "area": 1678074,
+          "areaRatio": 0.53
+        }
+      }
+    },
+    "gap": {
+      "kinds": 4,
+      "values": {
+        "10": {
+          "count": 2,
+          "area": 126300,
+          "areaRatio": 0.04
+        },
+        "12": {
+          "count": 1,
+          "area": 28916,
+          "areaRatio": 0.009
+        },
+        "20": {
+          "count": 2,
+          "area": 388275,
+          "areaRatio": 0.123
+        },
+        "48": {
+          "count": 1,
+          "area": 431178,
+          "areaRatio": 0.136
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 55,
+      "area": 823077,
+      "areaRatio": 0.26
+    },
+    "center": {
+      "count": 1,
+      "area": 6834,
+      "areaRatio": 0.002
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 11,
+      "values": {
+        "12": {
+          "count": 8,
+          "area": 36725,
+          "areaRatio": 0.012
+        },
+        "13": {
+          "count": 4,
+          "area": 26818,
+          "areaRatio": 0.008
+        },
+        "14": {
+          "count": 18,
+          "area": 178816,
+          "areaRatio": 0.056
+        },
+        "15": {
+          "count": 3,
+          "area": 22056,
+          "areaRatio": 0.007
+        },
+        "16": {
+          "count": 7,
+          "area": 199540,
+          "areaRatio": 0.063
+        },
+        "17": {
+          "count": 3,
+          "area": 24903,
+          "areaRatio": 0.008
+        },
+        "20": {
+          "count": 1,
+          "area": 3009,
+          "areaRatio": 0.001
+        },
+        "28": {
+          "count": 4,
+          "area": 199952,
+          "areaRatio": 0.063
+        },
+        "30": {
+          "count": 3,
+          "area": 43201,
+          "areaRatio": 0.014
+        },
+        "40": {
+          "count": 1,
+          "area": 61107,
+          "areaRatio": 0.019
+        },
+        "18.7": {
+          "count": 3,
+          "area": 26950,
+          "areaRatio": 0.009
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 2,
+      "values": {
+        "400": {
+          "count": 31,
+          "area": 351011,
+          "areaRatio": 0.111
+        },
+        "700": {
+          "count": 24,
+          "area": 472066,
+          "areaRatio": 0.149
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "arial": {
+          "count": 1,
+          "area": 6834,
+          "areaRatio": 0.002
+        },
+        "hiragino sans": {
+          "count": 54,
+          "area": 816243,
+          "areaRatio": 0.258
+        }
+      }
+    },
+    "heavy": {
+      "count": 24,
+      "area": 472066,
+      "areaRatio": 0.149
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 11,
+          "area": 312912,
+          "areaRatio": 0.099
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "body > header",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Taskline 機能料金よくある質問"
+      },
+      {
+        "selector": "body > header > div.wrap > nav",
+        "tag": "nav",
+        "top": 18,
+        "inFirstView": true,
+        "text": "機能料金よくある質問"
+      },
+      {
+        "selector": "body > main",
+        "tag": "main",
+        "top": 65,
+        "inFirstView": true,
+        "text": "チームの「次にやること」が、全員にひと目で伝わる。 Taskline は、担当・"
+      },
+      {
+        "selector": "main > div.wrap.hero > div:nth-of-type(1) > h1",
+        "tag": "h1",
+        "top": 145,
+        "inFirstView": true,
+        "text": "チームの「次にやること」が、全員にひと目で伝わる。"
+      },
+      {
+        "selector": "div.wrap.hero > div.board:nth-of-type(2) > div.col:nth-of-type(1) > h4",
+        "tag": "h4",
+        "top": 213,
+        "inFirstView": true,
+        "text": "未着手"
+      },
+      {
+        "selector": "div.wrap.hero > div.board:nth-of-type(2) > div.col:nth-of-type(2) > h4",
+        "tag": "h4",
+        "top": 213,
+        "inFirstView": true,
+        "text": "進行中"
+      },
+      {
+        "selector": "div.wrap.hero > div.board:nth-of-type(2) > div.col:nth-of-type(3) > h4",
+        "tag": "h4",
+        "top": 213,
+        "inFirstView": true,
+        "text": "完了"
+      },
+      {
+        "selector": "section#features > div.wrap > h2",
+        "tag": "h2",
+        "top": 545,
+        "inFirstView": true,
+        "text": "必要な機能に絞りました"
+      },
+      {
+        "selector": "div.wrap > div.feat > div:nth-of-type(1) > h3",
+        "tag": "h3",
+        "top": 691,
+        "inFirstView": true,
+        "text": "ボードとリストの切り替え"
+      },
+      {
+        "selector": "div.wrap > div.feat > div:nth-of-type(2) > h3",
+        "tag": "h3",
+        "top": 691,
+        "inFirstView": true,
+        "text": "期限のリマインド"
+      },
+      {
+        "selector": "div.wrap > div.feat > div:nth-of-type(3) > h3",
+        "tag": "h3",
+        "top": 691,
+        "inFirstView": true,
+        "text": "担当と進捗の見える化"
+      },
+      {
+        "selector": "section#pricing > div.wrap > h2",
+        "tag": "h2",
+        "top": 957,
+        "inFirstView": false,
+        "text": "料金"
+      },
+      {
+        "selector": "div.wrap > div.plans > div.plan:nth-of-type(1) > h3",
+        "tag": "h3",
+        "top": 1105,
+        "inFirstView": false,
+        "text": "フリー"
+      },
+      {
+        "selector": "div.wrap > div.plans > div.plan.main:nth-of-type(2) > h3",
+        "tag": "h3",
+        "top": 1106,
+        "inFirstView": false,
+        "text": "チーム"
+      },
+      {
+        "selector": "div.wrap > div.plans > div.plan:nth-of-type(3) > h3",
+        "tag": "h3",
+        "top": 1105,
+        "inFirstView": false,
+        "text": "ビジネス"
+      },
+      {
+        "selector": "section#faq > div.wrap > h2",
+        "tag": "h2",
+        "top": 1440,
+        "inFirstView": false,
+        "text": "よくある質問"
+      },
+      {
+        "selector": "section#start > div.wrap > h2",
+        "tag": "h2",
+        "top": 1838,
+        "inFirstView": false,
+        "text": "まずは14日間、無料で。"
+      },
+      {
+        "selector": "body > footer",
+        "tag": "footer",
+        "top": 2117,
+        "inFirstView": false,
+        "text": "© 2026 Taskline"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 55,
+      "area": 823077,
+      "areaRatio": 0.26
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 5.18,
+    "worst": [
+      {
+        "selector": "div.wrap.hero > div:nth-of-type(1) > div.btns > a.btn:nth-of-type(1)",
+        "ratio": 5.18,
+        "threshold": 4.5,
+        "fontSize": 15,
+        "fontWeight": "700",
+        "color": "#ffffff",
+        "background": "#c2410c"
+      },
+      {
+        "selector": "form#f > button.btn",
+        "ratio": 5.18,
+        "threshold": 4.5,
+        "fontSize": 15,
+        "fontWeight": "700",
+        "color": "#ffffff",
+        "background": "#c2410c"
+      },
+      {
+        "selector": "body > footer > div.wrap",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "div.wrap.hero > div.board:nth-of-type(2) > div.col:nth-of-type(3) > div.item.done:nth-of-type(1)",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "div.wrap.hero > div.board:nth-of-type(2) > div.col:nth-of-type(3) > div.item.done:nth-of-type(2)",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "header > div.wrap > nav > a:nth-of-type(1)",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "header > div.wrap > nav > a:nth-of-type(2)",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "header > div.wrap > nav > a:nth-of-type(3)",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "main > div.wrap.hero > div:nth-of-type(1) > p",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "section#features > div.wrap > p.lead",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "section#pricing > div.wrap > p.lead",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "section#start > div.wrap > p.lead",
+        "ratio": 6.48,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#faf8f4"
+      },
+      {
+        "selector": "div.plans > div.plan.main:nth-of-type(2) > div.price > small",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan.main:nth-of-type(2) > ul > li:nth-of-type(1)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan.main:nth-of-type(2) > ul > li:nth-of-type(2)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan.main:nth-of-type(2) > ul > li:nth-of-type(3)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan:nth-of-type(1) > div.price > small",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan:nth-of-type(1) > ul > li:nth-of-type(1)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan:nth-of-type(1) > ul > li:nth-of-type(2)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.plans > div.plan:nth-of-type(1) > ul > li:nth-of-type(3)",
+        "ratio": 6.87,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5d5a54",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

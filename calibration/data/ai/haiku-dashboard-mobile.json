@@ -1,0 +1,682 @@
+{
+  "source": {
+    "file": "ai-screens/haiku-dashboard/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:10.640Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/haiku-dashboard/index.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 2506
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 163,
+    "area": 5559107,
+    "areaRatio": 5.688
+  },
+  "borderRadius": {
+    "any": {
+      "count": 55,
+      "area": 777770,
+      "areaRatio": 0.796
+    },
+    "ge8": {
+      "count": 35,
+      "area": 755951,
+      "areaRatio": 0.773
+    },
+    "distribution": {
+      "kinds": 8,
+      "values": {
+        "4": {
+          "count": 6,
+          "area": 9600,
+          "areaRatio": 0.01
+        },
+        "6": {
+          "count": 9,
+          "area": 11744,
+          "areaRatio": 0.012
+        },
+        "8": {
+          "count": 14,
+          "area": 146779,
+          "areaRatio": 0.15
+        },
+        "10": {
+          "count": 3,
+          "area": 1347,
+          "areaRatio": 0.001
+        },
+        "11": {
+          "count": 7,
+          "area": 4928,
+          "areaRatio": 0.005
+        },
+        "12": {
+          "count": 8,
+          "area": 597743,
+          "areaRatio": 0.612
+        },
+        "1.4": {
+          "count": 5,
+          "area": 475,
+          "areaRatio": 0
+        },
+        "14.8": {
+          "count": 3,
+          "area": 5154,
+          "areaRatio": 0.005
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 8,
+    "area": 597743,
+    "areaRatio": 0.612
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 15,
+      "values": {
+        "1": {
+          "count": 10,
+          "area": 6835,
+          "areaRatio": 0.007
+        },
+        "2": {
+          "count": 7,
+          "area": 4928,
+          "areaRatio": 0.005
+        },
+        "4": {
+          "count": 11,
+          "area": 257778,
+          "areaRatio": 0.264
+        },
+        "6": {
+          "count": 7,
+          "area": 5488,
+          "areaRatio": 0.006
+        },
+        "8": {
+          "count": 19,
+          "area": 172320,
+          "areaRatio": 0.176
+        },
+        "10": {
+          "count": 19,
+          "area": 180292,
+          "areaRatio": 0.184
+        },
+        "11": {
+          "count": 7,
+          "area": 239592,
+          "areaRatio": 0.245
+        },
+        "12": {
+          "count": 3,
+          "area": 5154,
+          "areaRatio": 0.005
+        },
+        "14": {
+          "count": 3,
+          "area": 201751,
+          "areaRatio": 0.206
+        },
+        "16": {
+          "count": 4,
+          "area": 75200,
+          "areaRatio": 0.077
+        },
+        "18": {
+          "count": 8,
+          "area": 597743,
+          "areaRatio": 0.612
+        },
+        "20": {
+          "count": 1,
+          "area": 186420,
+          "areaRatio": 0.191
+        },
+        "24": {
+          "count": 1,
+          "area": 790725,
+          "areaRatio": 0.809
+        },
+        "28": {
+          "count": 1,
+          "area": 790725,
+          "areaRatio": 0.809
+        },
+        "40": {
+          "count": 1,
+          "area": 790725,
+          "areaRatio": 0.809
+        }
+      }
+    },
+    "margin": {
+      "kinds": 6,
+      "values": {
+        "2": {
+          "count": 5,
+          "area": 11801,
+          "areaRatio": 0.012
+        },
+        "4": {
+          "count": 6,
+          "area": 32778,
+          "areaRatio": 0.034
+        },
+        "6": {
+          "count": 1,
+          "area": 64,
+          "areaRatio": 0
+        },
+        "12": {
+          "count": 2,
+          "area": 19966,
+          "areaRatio": 0.02
+        },
+        "14": {
+          "count": 5,
+          "area": 69881,
+          "areaRatio": 0.072
+        },
+        "20": {
+          "count": 2,
+          "area": 101870,
+          "areaRatio": 0.104
+        }
+      }
+    },
+    "gap": {
+      "kinds": 9,
+      "values": {
+        "2": {
+          "count": 2,
+          "area": 127786,
+          "areaRatio": 0.131
+        },
+        "6": {
+          "count": 11,
+          "area": 68776,
+          "areaRatio": 0.07
+        },
+        "8": {
+          "count": 1,
+          "area": 39634,
+          "areaRatio": 0.041
+        },
+        "10": {
+          "count": 3,
+          "area": 68907,
+          "areaRatio": 0.071
+        },
+        "12": {
+          "count": 12,
+          "area": 281014,
+          "areaRatio": 0.288
+        },
+        "14": {
+          "count": 1,
+          "area": 83166,
+          "areaRatio": 0.085
+        },
+        "16": {
+          "count": 1,
+          "area": 18704,
+          "areaRatio": 0.019
+        },
+        "18": {
+          "count": 2,
+          "area": 730959,
+          "areaRatio": 0.748
+        },
+        "24": {
+          "count": 1,
+          "area": 186420,
+          "areaRatio": 0.191
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 88,
+      "area": 261722,
+      "areaRatio": 0.268
+    },
+    "center": {
+      "count": 12,
+      "area": 25973,
+      "areaRatio": 0.027
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 7,
+      "values": {
+        "11": {
+          "count": 2,
+          "area": 11946,
+          "areaRatio": 0.012
+        },
+        "12": {
+          "count": 36,
+          "area": 25739,
+          "areaRatio": 0.026
+        },
+        "13": {
+          "count": 14,
+          "area": 23743,
+          "areaRatio": 0.024
+        },
+        "14": {
+          "count": 19,
+          "area": 158186,
+          "areaRatio": 0.162
+        },
+        "16": {
+          "count": 12,
+          "area": 16761,
+          "areaRatio": 0.017
+        },
+        "22": {
+          "count": 1,
+          "area": 4515,
+          "areaRatio": 0.005
+        },
+        "28": {
+          "count": 4,
+          "area": 20832,
+          "areaRatio": 0.021
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 64,
+          "area": 174277,
+          "areaRatio": 0.178
+        },
+        "600": {
+          "count": 13,
+          "area": 50041,
+          "areaRatio": 0.051
+        },
+        "700": {
+          "count": 11,
+          "area": 37404,
+          "areaRatio": 0.038
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 1,
+      "values": {
+        "hiragino sans": {
+          "count": 88,
+          "area": 261722,
+          "areaRatio": 0.268
+        }
+      }
+    },
+    "heavy": {
+      "count": 24,
+      "area": 87445,
+      "areaRatio": 0.089
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 5,
+          "area": 14037,
+          "areaRatio": 0.014
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 9,
+      "area": 9115,
+      "areaRatio": 0.009
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body > div.app > aside.sidebar",
+        "tag": "aside",
+        "top": 0,
+        "inFirstView": true,
+        "text": "T タスクボード 表示 ダッシュボード 今日 2 今後の予定 3 完了済み 2 "
+      },
+      {
+        "selector": "body > div.app > aside.sidebar > nav.nav:nth-of-type(1)",
+        "tag": "nav",
+        "top": 80,
+        "inFirstView": true,
+        "text": "表示 ダッシュボード 今日 2 今後の予定 3 完了済み 2"
+      },
+      {
+        "selector": "body > div.app > aside.sidebar > nav.nav:nth-of-type(2)",
+        "tag": "nav",
+        "top": 281,
+        "inFirstView": true,
+        "text": "プロジェクト すべて 設計 開発 運用"
+      },
+      {
+        "selector": "body > div.app > main.main",
+        "tag": "main",
+        "top": 478,
+        "inFirstView": true,
+        "text": "ダッシュボード 2026年1月15日（木） サンプルに戻す 未完了 5 対応が必"
+      },
+      {
+        "selector": "body > div.app > main.main > header.topbar",
+        "tag": "header",
+        "top": 502,
+        "inFirstView": true,
+        "text": "ダッシュボード 2026年1月15日（木） サンプルに戻す"
+      },
+      {
+        "selector": "main.main > header.topbar > div.page-title > h1",
+        "tag": "h1",
+        "top": 502,
+        "inFirstView": true,
+        "text": "ダッシュボード"
+      },
+      {
+        "selector": "h2#list-title",
+        "tag": "h2",
+        "top": 868,
+        "inFirstView": false,
+        "text": "タスク一覧"
+      },
+      {
+        "selector": "h2#week-title",
+        "tag": "h2",
+        "top": 1914,
+        "inFirstView": false,
+        "text": "直近7日の完了数"
+      },
+      {
+        "selector": "h2#progress-title",
+        "tag": "h2",
+        "top": 2156,
+        "inFirstView": false,
+        "text": "プロジェクト別の進捗"
+      },
+      {
+        "selector": "h2#activity-title",
+        "tag": "h2",
+        "top": 2372,
+        "inFirstView": false,
+        "text": "最近の操作"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 88,
+      "area": 261722,
+      "areaRatio": 0.268
+    },
+    "failing": {
+      "count": 11,
+      "area": 9148,
+      "areaRatio": 0.009
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 2.86,
+    "worst": [
+      {
+        "selector": "ul#task-list > li.task.done:nth-of-type(6) > span.pill.medium:nth-of-type(2)",
+        "ratio": 2.86,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#d97706",
+        "background": "#fef3c7"
+      },
+      {
+        "selector": "ul#task-list > li.task.done:nth-of-type(7) > span.pill.medium:nth-of-type(2)",
+        "ratio": 2.86,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#d97706",
+        "background": "#fef3c7"
+      },
+      {
+        "selector": "ul#task-list > li.task:nth-of-type(4) > span.pill.medium:nth-of-type(2)",
+        "ratio": 2.86,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#d97706",
+        "background": "#fef3c7"
+      },
+      {
+        "selector": "ul#task-list > li.task:nth-of-type(3) > span.pill.low:nth-of-type(2)",
+        "ratio": 3,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#16a34a",
+        "background": "#dcfce7"
+      },
+      {
+        "selector": "ul#task-list > li.task:nth-of-type(5) > span.pill.low:nth-of-type(2)",
+        "ratio": 3,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#16a34a",
+        "background": "#dcfce7"
+      },
+      {
+        "selector": "ul#task-list > li.task:nth-of-type(1) > span.pill.high:nth-of-type(2)",
+        "ratio": 3.95,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#dc2626",
+        "background": "#fee2e2"
+      },
+      {
+        "selector": "ul#task-list > li.task:nth-of-type(2) > span.pill.high:nth-of-type(2)",
+        "ratio": 3.95,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#dc2626",
+        "background": "#fee2e2"
+      },
+      {
+        "selector": "p#today-label",
+        "ratio": 4.47,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#f4f6fb"
+      },
+      {
+        "selector": "span#nav-done-count",
+        "ratio": 4.47,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#f4f6fb"
+      },
+      {
+        "selector": "span#nav-today-count",
+        "ratio": 4.47,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#f4f6fb"
+      },
+      {
+        "selector": "span#nav-upcoming-count",
+        "ratio": 4.47,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#f4f6fb"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(1) > span.bar-day:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(1) > span.bar-value:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(2) > span.bar-day:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(2) > span.bar-value:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(3) > span.bar-day:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(3) > span.bar-value:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(4) > span.bar-day:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(4) > span.bar-value:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#bar-chart > div.bar-col:nth-of-type(5) > span.bar-day:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "source": {
+    "url": "https://en.wikipedia.org/wiki/Typography"
+  },
+  "measuredAt": "2026-12-06T09:07:09.658Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://en.wikipedia.org/wiki/Typography",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 31931
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 1857,
+    "area": 120953061,
+    "areaRatio": 9.713
+  },
+  "borderRadius": {
+    "any": {
+      "count": 48,
+      "area": 365813,
+      "areaRatio": 0.029
+    },
+    "ge8": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "distribution": {
+      "kinds": 1,
+      "values": {
+        "2": {
+          "count": 48,
+          "area": 365813,
+          "areaRatio": 0.029
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 24,
+      "values": {
+        "2": {
+          "count": 2,
+          "area": 29920,
+          "areaRatio": 0.002
+        },
+        "3": {
+          "count": 3,
+          "area": 44320,
+          "areaRatio": 0.004
+        },
+        "4": {
+          "count": 1,
+          "area": 1912,
+          "areaRatio": 0
+        },
+        "5": {
+          "count": 1,
+          "area": 21888,
+          "areaRatio": 0.002
+        },
+        "6": {
+          "count": 24,
+          "area": 301642,
+          "areaRatio": 0.024
+        },
+        "8": {
+          "count": 7,
+          "area": 70551,
+          "areaRatio": 0.006
+        },
+        "12": {
+          "count": 11,
+          "area": 232344,
+          "areaRatio": 0.019
+        },
+        "16": {
+          "count": 12,
+          "area": 34269,
+          "areaRatio": 0.003
+        },
+        "18": {
+          "count": 2,
+          "area": 35751,
+          "areaRatio": 0.003
+        },
+        "23": {
+          "count": 21,
+          "area": 696435,
+          "areaRatio": 0.056
+        },
+        "24": {
+          "count": 2,
+          "area": 12425778,
+          "areaRatio": 0.998
+        },
+        "32": {
+          "count": 1,
+          "area": 44460,
+          "areaRatio": 0.004
+        },
+        "50": {
+          "count": 1,
+          "area": 106218,
+          "areaRatio": 0.009
+        },
+        "82": {
+          "count": 1,
+          "area": 106218,
+          "areaRatio": 0.009
+        },
+        "0.1": {
+          "count": 1,
+          "area": 12400038,
+          "areaRatio": 0.996
+        },
+        "2.8": {
+          "count": 3,
+          "area": 2937,
+          "areaRatio": 0
+        },
+        "2.9": {
+          "count": 1,
+          "area": 46,
+          "areaRatio": 0
+        },
+        "3.5": {
+          "count": 5,
+          "area": 59424,
+          "areaRatio": 0.005
+        },
+        "4.1": {
+          "count": 10,
+          "area": 171270,
+          "areaRatio": 0.014
+        },
+        "9.6": {
+          "count": 10,
+          "area": 158882,
+          "areaRatio": 0.013
+        },
+        "12.7": {
+          "count": 4,
+          "area": 58628,
+          "areaRatio": 0.005
+        },
+        "14.1": {
+          "count": 3,
+          "area": 30716,
+          "areaRatio": 0.002
+        },
+        "14.4": {
+          "count": 32,
+          "area": 292009,
+          "areaRatio": 0.023
+        },
+        "25.6": {
+          "count": 6,
+          "area": 106704,
+          "areaRatio": 0.009
+        }
+      }
+    },
+    "margin": {
+      "kinds": 27,
+      "values": {
+        "1": {
+          "count": 1,
+          "area": 10944,
+          "areaRatio": 0.001
+        },
+        "2": {
+          "count": 2,
+          "area": 5276,
+          "areaRatio": 0
+        },
+        "3": {
+          "count": 9,
+          "area": 579870,
+          "areaRatio": 0.047
+        },
+        "4": {
+          "count": 2,
+          "area": 60342,
+          "areaRatio": 0.005
+        },
+        "5": {
+          "count": 1,
+          "area": 1540,
+          "areaRatio": 0
+        },
+        "6": {
+          "count": 23,
+          "area": 214423,
+          "areaRatio": 0.017
+        },
+        "7": {
+          "count": 2,
+          "area": 1722,
+          "areaRatio": 0
+        },
+        "8": {
+          "count": 57,
+          "area": 5195795,
+          "areaRatio": 0.417
+        },
+        "12": {
+          "count": 10,
+          "area": 28720,
+          "areaRatio": 0.002
+        },
+        "13": {
+          "count": 20,
+          "area": 10420,
+          "areaRatio": 0.001
+        },
+        "16": {
+          "count": 50,
+          "area": 15822491,
+          "areaRatio": 1.271
+        },
+        "41": {
+          "count": 6,
+          "area": 605209,
+          "areaRatio": 0.049
+        },
+        "71": {
+          "count": 1,
+          "area": 73597,
+          "areaRatio": 0.006
+        },
+        "-20": {
+          "count": 2,
+          "area": 4620,
+          "areaRatio": 0
+        },
+        "-12": {
+          "count": 4,
+          "area": 11175,
+          "areaRatio": 0.001
+        },
+        "-8": {
+          "count": 5,
+          "area": 270025,
+          "areaRatio": 0.022
+        },
+        "-1": {
+          "count": 2,
+          "area": 31955,
+          "areaRatio": 0.003
+        },
+        "1.4": {
+          "count": 79,
+          "area": 2414189,
+          "areaRatio": 0.194
+        },
+        "1.6": {
+          "count": 45,
+          "area": 707494,
+          "areaRatio": 0.057
+        },
+        "4.3": {
+          "count": 1,
+          "area": 706262,
+          "areaRatio": 0.057
+        },
+        "4.8": {
+          "count": 26,
+          "area": 2697443,
+          "areaRatio": 0.217
+        },
+        "7.2": {
+          "count": 2,
+          "area": 2448262,
+          "areaRatio": 0.197
+        },
+        "14.1": {
+          "count": 1,
+          "area": 12365,
+          "areaRatio": 0.001
+        },
+        "25.6": {
+          "count": 7,
+          "area": 726646,
+          "areaRatio": 0.058
+        },
+        "46.1": {
+          "count": 1,
+          "area": 1742000,
+          "areaRatio": 0.14
+        },
+        "53.5": {
+          "count": 2,
+          "area": 156312,
+          "areaRatio": 0.013
+        },
+        "64.2": {
+          "count": 3,
+          "area": 12051,
+          "areaRatio": 0.001
+        }
+      }
+    },
+    "gap": {
+      "kinds": 3,
+      "values": {
+        "6": {
+          "count": 3,
+          "area": 5720,
+          "areaRatio": 0
+        },
+        "16": {
+          "count": 1,
+          "area": 25740,
+          "areaRatio": 0.002
+        },
+        "20": {
+          "count": 1,
+          "area": 8000,
+          "areaRatio": 0.001
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 1028,
+      "area": 10978475,
+      "areaRatio": 0.882
+    },
+    "center": {
+      "count": 6,
+      "area": 8010,
+      "areaRatio": 0.001
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 12,
+      "values": {
+        "12": {
+          "count": 19,
+          "area": 80267,
+          "areaRatio": 0.006
+        },
+        "13": {
+          "count": 20,
+          "area": 6300,
+          "areaRatio": 0.001
+        },
+        "14": {
+          "count": 3,
+          "area": 8803,
+          "areaRatio": 0.001
+        },
+        "16": {
+          "count": 333,
+          "area": 6447623,
+          "areaRatio": 0.518
+        },
+        "24": {
+          "count": 10,
+          "area": 33777,
+          "areaRatio": 0.003
+        },
+        "12.8": {
+          "count": 232,
+          "area": 32995,
+          "areaRatio": 0.003
+        },
+        "13.7": {
+          "count": 2,
+          "area": 1094,
+          "areaRatio": 0
+        },
+        "14.1": {
+          "count": 44,
+          "area": 305187,
+          "areaRatio": 0.025
+        },
+        "14.4": {
+          "count": 351,
+          "area": 4006761,
+          "areaRatio": 0.322
+        },
+        "16.1": {
+          "count": 3,
+          "area": 6432,
+          "areaRatio": 0.001
+        },
+        "19.2": {
+          "count": 10,
+          "area": 44361,
+          "areaRatio": 0.004
+        },
+        "28.8": {
+          "count": 1,
+          "area": 4875,
+          "areaRatio": 0
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 2,
+      "values": {
+        "400": {
+          "count": 1003,
+          "area": 10921356,
+          "areaRatio": 0.877
+        },
+        "700": {
+          "count": 25,
+          "area": 57119,
+          "areaRatio": 0.005
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 3,
+      "values": {
+        "linux libertine": {
+          "count": 11,
+          "area": 38652,
+          "areaRatio": 0.003
+        },
+        "sans-serif": {
+          "count": 1015,
+          "area": 10924807,
+          "areaRatio": 0.877
+        },
+        "serif": {
+          "count": 2,
+          "area": 15016,
+          "areaRatio": 0.001
+        }
+      }
+    },
+    "heavy": {
+      "count": 25,
+      "area": 57119,
+      "areaRatio": 0.005
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 20,
+          "area": 78138,
+          "areaRatio": 0.006
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 3,
+      "area": 5720,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body.mediawiki.ltr > div.vector-header-container:nth-of-type(2) > header.vector-header.mw-header",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Main menu Main menu move to sidebar hide"
+      },
+      {
+        "selector": "div.vector-header-container:nth-of-type(2) > header.vector-header.mw-header > div.vector-header-start:nth-of-type(1) > nav.vector-main-menu-landmark",
+        "tag": "nav",
+        "top": 11,
+        "inFirstView": true,
+        "text": "Main menu Main menu move to sidebar hide"
+      },
+      {
+        "selector": "div.vector-header-container:nth-of-type(2) > header.vector-header.mw-header > div.vector-header-end:nth-of-type(2) > nav.vector-user-links.vector-user-links-wide",
+        "tag": "nav",
+        "top": 11,
+        "inFirstView": true,
+        "text": "Appearance Appearance move to sidebar hi"
+      },
+      {
+        "selector": "div.vector-header-end:nth-of-type(2) > nav.vector-user-links.vector-user-links-wide > div.vector-user-links-main:nth-of-type(1) > nav.vector-appearance-landmark",
+        "tag": "nav",
+        "top": 11,
+        "inFirstView": true,
+        "text": "Appearance Appearance move to sidebar hi"
+      },
+      {
+        "selector": "main#content",
+        "tag": "main",
+        "top": 90,
+        "inFirstView": true,
+        "text": "Toggle the table of contents Contents mo"
+      },
+      {
+        "selector": "main#content > header.mw-body-header.vector-page-titlebar",
+        "tag": "header",
+        "top": 90,
+        "inFirstView": true,
+        "text": "Toggle the table of contents Contents mo"
+      },
+      {
+        "selector": "main#content > header.mw-body-header.vector-page-titlebar > nav.vector-toc-landmark",
+        "tag": "nav",
+        "top": 90,
+        "inFirstView": true,
+        "text": "Toggle the table of contents Contents mo"
+      },
+      {
+        "selector": "h1#firstHeading",
+        "tag": "h1",
+        "top": 92,
+        "inFirstView": true,
+        "text": "Typography"
+      },
+      {
+        "selector": "div#left-navigation > nav",
+        "tag": "nav",
+        "top": 166,
+        "inFirstView": true,
+        "text": "Article Talk English"
+      },
+      {
+        "selector": "div#right-navigation > nav.vector-page-tools-landmark:nth-of-type(2)",
+        "tag": "nav",
+        "top": 166,
+        "inFirstView": true,
+        "text": "Tools Tools move to sidebar hide Actions"
+      },
+      {
+        "selector": "h2#Etymology",
+        "tag": "h2",
+        "top": 1910,
+        "inFirstView": false,
+        "text": "Etymology"
+      },
+      {
+        "selector": "h2#History",
+        "tag": "h2",
+        "top": 2062,
+        "inFirstView": false,
+        "text": "History"
+      },
+      {
+        "selector": "h3#Evolution",
+        "tag": "h3",
+        "top": 5430,
+        "inFirstView": false,
+        "text": "Evolution"
+      },
+      {
+        "selector": "h3#Experimental_typeface_uses",
+        "tag": "h3",
+        "top": 7223,
+        "inFirstView": false,
+        "text": "Experimental typeface uses"
+      },
+      {
+        "selector": "h2#Techniques",
+        "tag": "h2",
+        "top": 7652,
+        "inFirstView": false,
+        "text": "Techniques"
+      },
+      {
+        "selector": "h2#Scope",
+        "tag": "h2",
+        "top": 8194,
+        "inFirstView": false,
+        "text": "Scope"
+      },
+      {
+        "selector": "h2#Text_typefaces",
+        "tag": "h2",
+        "top": 8868,
+        "inFirstView": false,
+        "text": "Text typefaces"
+      },
+      {
+        "selector": "h3#Color",
+        "tag": "h3",
+        "top": 10620,
+        "inFirstView": false,
+        "text": "Color"
+      },
+      {
+        "selector": "h3#Principles_of_the_typographic_craft",
+        "tag": "h3",
+        "top": 11027,
+        "inFirstView": false,
+        "text": "Principles of the typographic craft"
+      },
+      {
+        "selector": "h2#Display_graphics",
+        "tag": "h2",
+        "top": 17594,
+        "inFirstView": false,
+        "text": "Display graphics"
+      },
+      {
+        "selector": "h3#Advertising",
+        "tag": "h3",
+        "top": 19103,
+        "inFirstView": false,
+        "text": "Advertising"
+      },
+      {
+        "selector": "h3#Inscriptional_and_architectural_lettering",
+        "tag": "h3",
+        "top": 19953,
+        "inFirstView": false,
+        "text": "Inscriptional and architectural letterin"
+      },
+      {
+        "selector": "h2#Digital_typography",
+        "tag": "h2",
+        "top": 20836,
+        "inFirstView": false,
+        "text": "Digital typography"
+      },
+      {
+        "selector": "h2#See_also",
+        "tag": "h2",
+        "top": 21306,
+        "inFirstView": false,
+        "text": "See also"
+      },
+      {
+        "selector": "h3#By_writing_system",
+        "tag": "h3",
+        "top": 21957,
+        "inFirstView": false,
+        "text": "By writing system"
+      },
+      {
+        "selector": "h3#Supporting_organizations",
+        "tag": "h3",
+        "top": 22088,
+        "inFirstView": false,
+        "text": "Supporting organizations"
+      },
+      {
+        "selector": "h2#References",
+        "tag": "h2",
+        "top": 22327,
+        "inFirstView": false,
+        "text": "References"
+      },
+      {
+        "selector": "h3#Citations",
+        "tag": "h3",
+        "top": 22382,
+        "inFirstView": false,
+        "text": "Citations"
+      },
+      {
+        "selector": "h3#General_sources",
+        "tag": "h3",
+        "top": 28326,
+        "inFirstView": false,
+        "text": "General sources"
+      },
+      {
+        "selector": "h2#External_links",
+        "tag": "h2",
+        "top": 30444,
+        "inFirstView": false,
+        "text": "External links"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 982,
+      "area": 10620984,
+      "areaRatio": 0.853
+    },
+    "failing": {
+      "count": 11,
+      "area": 7106,
+      "areaRatio": 0.001
+    },
+    "undetermined": {
+      "count": 46,
+      "area": 357491,
+      "areaRatio": 0.029
+    },
+    "minRatio": 3.49,
+    "worst": [
+      {
+        "selector": "div#Authority_control_databases_frameless\\&\\#124\\;text-top\\&\\#124\\;10px\\&\\#124\\;alt\\=Edit_this_at_Wikidata\\&\\#124\\;link\\=https\\&\\#58\\;\\/\\/www\\.wikidata\\.org\\/wiki\\/Q159964\\#identifiers\\&\\#124\\;class\\=noprint\\&\\#124\\;Edit_this_at_Wikidata1188 > a",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 16.1,
+        "fontWeight": "700",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "div#Design13893 > a",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 16.1,
+        "fontWeight": "700",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "tr:nth-of-type(1) > th.navbox-title > button.mw-collapsible-toggle.mw-collapsible-toggle-default > span.mw-collapsible-text",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "tr:nth-of-type(1) > th.navbox-title > button.mw-collapsible-toggle.mw-collapsible-toggle-default > span.mw-collapsible-text",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "tr:nth-of-type(1) > th.navbox-title > button.mw-collapsible-toggle.mw-collapsible-toggle-default > span.mw-collapsible-text",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-edit:nth-of-type(3) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-edit:nth-of-type(3) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-talk:nth-of-type(2) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-talk:nth-of-type(2) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-view:nth-of-type(1) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "ul > li.nv-view:nth-of-type(1) > a > abbr",
+        "ratio": 3.49,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#ccccff"
+      },
+      {
+        "selector": "a#mwAZI",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAdk",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAdo",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAds",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAdw",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAg0",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAjU",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAjY",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      },
+      {
+        "selector": "a#mwAn0",
+        "ratio": 5.09,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#3366cc",
+        "background": "#f8f9fa"
+      }
+    ]
+  }
+}

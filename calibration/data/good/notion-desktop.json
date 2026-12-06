@@ -1,0 +1,807 @@
+{
+  "source": {
+    "url": "https://www.notion.com/"
+  },
+  "measuredAt": "2026-12-06T09:08:43.668Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://www.notion.com/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 4820
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 255,
+    "area": 53627609,
+    "areaRatio": 7.726
+  },
+  "borderRadius": {
+    "any": {
+      "count": 27,
+      "area": 2260457,
+      "areaRatio": 0.326
+    },
+    "ge8": {
+      "count": 27,
+      "area": 2260457,
+      "areaRatio": 0.326
+    },
+    "distribution": {
+      "kinds": 7,
+      "values": {
+        "12": {
+          "count": 12,
+          "area": 2169166,
+          "areaRatio": 0.313
+        },
+        "16": {
+          "count": 4,
+          "area": 5989,
+          "areaRatio": 0.001
+        },
+        "19": {
+          "count": 1,
+          "area": 6226,
+          "areaRatio": 0.001
+        },
+        "20": {
+          "count": 2,
+          "area": 3200,
+          "areaRatio": 0
+        },
+        "22": {
+          "count": 6,
+          "area": 39449,
+          "areaRatio": 0.006
+        },
+        "38": {
+          "count": 1,
+          "area": 35718,
+          "areaRatio": 0.005
+        },
+        "8.4": {
+          "count": 1,
+          "area": 709,
+          "areaRatio": 0
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 7,
+    "area": 1120301,
+    "areaRatio": 0.161
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 1,
+    "area": 35718,
+    "areaRatio": 0.005
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 18,
+      "values": {
+        "2": {
+          "count": 8,
+          "area": 28060,
+          "areaRatio": 0.004
+        },
+        "3": {
+          "count": 23,
+          "area": 58928,
+          "areaRatio": 0.008
+        },
+        "4": {
+          "count": 2,
+          "area": 3626,
+          "areaRatio": 0.001
+        },
+        "6": {
+          "count": 5,
+          "area": 34643,
+          "areaRatio": 0.005
+        },
+        "8": {
+          "count": 31,
+          "area": 89831,
+          "areaRatio": 0.013
+        },
+        "9": {
+          "count": 2,
+          "area": 17110,
+          "areaRatio": 0.002
+        },
+        "12": {
+          "count": 10,
+          "area": 124059,
+          "areaRatio": 0.018
+        },
+        "16": {
+          "count": 24,
+          "area": 65154,
+          "areaRatio": 0.009
+        },
+        "20": {
+          "count": 1,
+          "area": 35718,
+          "areaRatio": 0.005
+        },
+        "23": {
+          "count": 5,
+          "area": 34643,
+          "areaRatio": 0.005
+        },
+        "24": {
+          "count": 2,
+          "area": 1430685,
+          "areaRatio": 0.206
+        },
+        "28": {
+          "count": 6,
+          "area": 118319,
+          "areaRatio": 0.017
+        },
+        "32": {
+          "count": 7,
+          "area": 1098009,
+          "areaRatio": 0.158
+        },
+        "40": {
+          "count": 1,
+          "area": 63360,
+          "areaRatio": 0.009
+        },
+        "48": {
+          "count": 1,
+          "area": 677293,
+          "areaRatio": 0.098
+        },
+        "80": {
+          "count": 1,
+          "area": 569565,
+          "areaRatio": 0.082
+        },
+        "94": {
+          "count": 1,
+          "area": 861120,
+          "areaRatio": 0.124
+        },
+        "160": {
+          "count": 1,
+          "area": 4252275,
+          "areaRatio": 0.613
+        }
+      }
+    },
+    "margin": {
+      "kinds": 12,
+      "values": {
+        "8": {
+          "count": 1,
+          "area": 3307,
+          "areaRatio": 0
+        },
+        "32": {
+          "count": 2,
+          "area": 194508,
+          "areaRatio": 0.028
+        },
+        "56": {
+          "count": 1,
+          "area": 979690,
+          "areaRatio": 0.141
+        },
+        "79": {
+          "count": 1,
+          "area": 32106,
+          "areaRatio": 0.005
+        },
+        "-142.2": {
+          "count": 6,
+          "area": 1084583,
+          "areaRatio": 0.156
+        },
+        "-24": {
+          "count": 1,
+          "area": 861120,
+          "areaRatio": 0.124
+        },
+        "-16": {
+          "count": 1,
+          "area": 3520,
+          "areaRatio": 0.001
+        },
+        "-8": {
+          "count": 28,
+          "area": 80512,
+          "areaRatio": 0.012
+        },
+        "-6": {
+          "count": 1,
+          "area": 1936,
+          "areaRatio": 0
+        },
+        "-2": {
+          "count": 1,
+          "area": 2917,
+          "areaRatio": 0
+        },
+        "244.1": {
+          "count": 2,
+          "area": 28664,
+          "areaRatio": 0.004
+        },
+        "598.9": {
+          "count": 1,
+          "area": 2384,
+          "areaRatio": 0
+        }
+      }
+    },
+    "gap": {
+      "kinds": 10,
+      "values": {
+        "4": {
+          "count": 2,
+          "area": 6525,
+          "areaRatio": 0.001
+        },
+        "6": {
+          "count": 3,
+          "area": 82176,
+          "areaRatio": 0.012
+        },
+        "8": {
+          "count": 37,
+          "area": 122799,
+          "areaRatio": 0.018
+        },
+        "12": {
+          "count": 6,
+          "area": 41146,
+          "areaRatio": 0.006
+        },
+        "16": {
+          "count": 16,
+          "area": 495570,
+          "areaRatio": 0.071
+        },
+        "24": {
+          "count": 10,
+          "area": 1847427,
+          "areaRatio": 0.266
+        },
+        "40": {
+          "count": 5,
+          "area": 3381141,
+          "areaRatio": 0.487
+        },
+        "48": {
+          "count": 1,
+          "area": 201572,
+          "areaRatio": 0.029
+        },
+        "80": {
+          "count": 1,
+          "area": 176908,
+          "areaRatio": 0.025
+        },
+        "160": {
+          "count": 1,
+          "area": 4252275,
+          "areaRatio": 0.613
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 65,
+      "area": 721266,
+      "areaRatio": 0.104
+    },
+    "center": {
+      "count": 13,
+      "area": 365298,
+      "areaRatio": 0.053
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 8,
+      "values": {
+        "12": {
+          "count": 5,
+          "area": 20357,
+          "areaRatio": 0.003
+        },
+        "13": {
+          "count": 2,
+          "area": 4835,
+          "areaRatio": 0.001
+        },
+        "14": {
+          "count": 34,
+          "area": 71878,
+          "areaRatio": 0.01
+        },
+        "15": {
+          "count": 1,
+          "area": 15573,
+          "areaRatio": 0.002
+        },
+        "16": {
+          "count": 17,
+          "area": 208021,
+          "areaRatio": 0.03
+        },
+        "18": {
+          "count": 1,
+          "area": 15112,
+          "areaRatio": 0.002
+        },
+        "54": {
+          "count": 3,
+          "area": 119706,
+          "areaRatio": 0.017
+        },
+        "80": {
+          "count": 2,
+          "area": 265784,
+          "areaRatio": 0.038
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 5,
+      "values": {
+        "400": {
+          "count": 7,
+          "area": 130698,
+          "areaRatio": 0.019
+        },
+        "420": {
+          "count": 37,
+          "area": 90468,
+          "areaRatio": 0.013
+        },
+        "460": {
+          "count": 1,
+          "area": 15573,
+          "areaRatio": 0.002
+        },
+        "500": {
+          "count": 19,
+          "area": 483818,
+          "areaRatio": 0.07
+        },
+        "600": {
+          "count": 1,
+          "area": 709,
+          "areaRatio": 0
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 3,
+      "values": {
+        "die grotesk": {
+          "count": 63,
+          "area": 704984,
+          "areaRatio": 0.102
+        },
+        "notioninter": {
+          "count": 1,
+          "area": 709,
+          "areaRatio": 0
+        },
+        "termoli": {
+          "count": 1,
+          "area": 15573,
+          "areaRatio": 0.002
+        }
+      }
+    },
+    "heavy": {
+      "count": 1,
+      "area": 709,
+      "areaRatio": 0
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 11,
+          "area": 443282,
+          "areaRatio": 0.064
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 1,
+      "values": {
+        "ppgYka_heroDockEntrance": {
+          "count": 1,
+          "area": 44096,
+          "areaRatio": 0.006
+        }
+      }
+    },
+    "transition": {
+      "count": 50,
+      "area": 1289152,
+      "areaRatio": 0.186
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 6,
+      "area": 1084583,
+      "areaRatio": 0.156
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > header.n7b-xa_header.hYLoNa_sectionBackground",
+        "tag": "header",
+        "top": 44,
+        "inFirstView": true,
+        "text": "ProductHow toEnterpriseResourcesNotion f"
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > header.n7b-xa_header.hYLoNa_sectionBackground > nav.QYbyBq_navigation.hYLoNa_sectionBackground",
+        "tag": "nav",
+        "top": 44,
+        "inFirstView": true,
+        "text": "ProductHow toEnterpriseResourcesNotion f"
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > main._18xgza_main._18xgza_withoutPadding",
+        "tag": "main",
+        "top": 108,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > main._18xgza_main._18xgza_withoutPadding > header.surface._5TkrBW_container",
+        "tag": "header",
+        "top": 108,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "h1#dollywood-hero-heading",
+        "tag": "h1",
+        "top": 188,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "h2#dollywood-agents-heading",
+        "tag": "h2",
+        "top": 1472,
+        "inFirstView": false,
+        "text": "Notion knows what your agents don’t."
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2079,
+        "inFirstView": false,
+        "text": "Bring all your context together"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2079,
+        "inFirstView": false,
+        "text": "Make any agent smarter"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2079,
+        "inFirstView": false,
+        "text": "More control, lower cost"
+      },
+      {
+        "selector": "h2#dollywood-brain-heading",
+        "tag": "h2",
+        "top": 2327,
+        "inFirstView": false,
+        "text": "All your context, in one place."
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2414,
+        "inFirstView": false,
+        "text": "Know what everyone knows"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2414,
+        "inFirstView": false,
+        "text": "Do the work once"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2414,
+        "inFirstView": false,
+        "text": "Have more “aha!” moments"
+      },
+      {
+        "selector": "h2#dollywood-teams-heading",
+        "tag": "h2",
+        "top": 3242,
+        "inFirstView": false,
+        "text": "The smartest teams already work this way"
+      },
+      {
+        "selector": "h2#dollywood-cta-heading",
+        "tag": "h2",
+        "top": 4103,
+        "inFirstView": false,
+        "text": "Join the new way of working."
+      },
+      {
+        "selector": "footer#site-footer",
+        "tag": "footer",
+        "top": 4424,
+        "inFirstView": false,
+        "text": "We shape our tools, and thereafter our t"
+      },
+      {
+        "selector": "footer#site-footer > div.e_tYXa_layout > div.lgnKUW_grid.U-iC1W_grid > nav.U-iC1W_nav",
+        "tag": "nav",
+        "top": 4504,
+        "inFirstView": false,
+        "text": "ProductFeaturesWhat's NewNotion AIPricin"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 65,
+      "area": 721266,
+      "areaRatio": 0.104
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 4.59,
+    "worst": [
+      {
+        "selector": "div.U-iC1W_brand.cwVo7a_brand:nth-of-type(1) > figure._2NYrkq_quote.cwVo7a_quote > figcaption > span.Db2fhq_semanticTypography.Db2fhq_variantGlobalContext",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.lgnKUW_grid.U-iC1W_grid > div.Db2fhq_semanticTypography.Db2fhq_variantInteractionMenuListItemLabel:nth-of-type(3) > button.Db2fhq_semanticTypography.Db2fhq_notionNeue > span.z5BaEa_linkContent",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "footer#site-footer > div.e_tYXa_layout > div.lgnKUW_grid.U-iC1W_grid > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalContext",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#company",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#notionFor",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#product",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#resources",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(2) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(3) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "ul.flex.flex-col:nth-of-type(1) > li.inline-fit.qf-KyW_menuListItem:nth-of-type(8) > a.inline-full.qf-KyW_menuListItemAnchor > span.Db2fhq_semanticTypography.Db2fhq_variantInteractionMenuListItemLabel",
+        "ratio": 5.53,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#696969",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.justify-start > div.Db2fhq_semanticTypography.Db2fhq_variantNavigationBody > div.flex.flex-col > span.Db2fhq_semanticTypography.Db2fhq_variantNavigationBody:nth-of-type(2)",
+        "ratio": 16.15,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "420",
+        "color": "#191919",
+        "background": "#f6f5f4"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "header.surface._5TkrBW_container > div.Zc4oCG_heroGrid._5TkrBW_grid > div.Zc4oCG_item.Zc4oCG_regionContent:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalDeck",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 18,
+        "fontWeight": "400",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}
