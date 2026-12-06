@@ -1,13 +1,13 @@
 // /ui-review の撮影用 Playwright MCP の起動スクリプト（プラグインの .mcp.json から呼ぶ）。
 //   node playwright.mjs <利用者のプロジェクトのディレクトリ>
-// <プロジェクト>/.ui-review/project.md の固定日時を読み、その日時で時計を止める init script を付けて起動する。
+// <プロジェクト>/.ui-review/project.md の固定日時を読み、その日時で時計を止め、撮影用の関数（window.__uiReview）を定義する init script を付けて起動する。
 // stdout は MCP の通信に使うので、このスクリプトの出力は stderr にだけ書く。
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildInitScript, readClock } from "./clock.mjs";
+import { buildUiReviewInitScript, readClock } from "./clock.mjs";
 
 const log = (message) => process.stderr.write(`[de-ai-ui playwright] ${message}\n`);
 
@@ -25,10 +25,20 @@ try {
 const { iso, warning } = readClock(settings);
 if (warning) log(warning);
 
-const source = readFileSync(fileURLToPath(new URL("../skills/ui-review/fixtures/freeze-clock.js", import.meta.url)), "utf8");
+// 撮影用の固定関数（安定化・計測・プレビュー注入・ソース位置の読み取り）と日付固定を、1つの init script にまとめる。
+// ページには window.__uiReview として事前に定義されるので、ui-reviewer は関数名だけを呼ぶ。
+const fixtureDir = fileURLToPath(new URL("../skills/ui-review/fixtures/", import.meta.url));
+const readFixture = (name) => readFileSync(join(fixtureDir, name), "utf8");
+const fixtures = {
+  freezeClock: readFixture("freeze-clock.js"),
+  stabilize: readFixture("stabilize.js"),
+  measure: readFixture("measure.js"),
+  injectPreview: readFixture("inject-preview.js"),
+  locateSource: readFixture("locate-source.js"),
+};
 const workDir = mkdtempSync(join(tmpdir(), "de-ai-ui-"));
-const initScript = join(workDir, "freeze-clock.js");
-writeFileSync(initScript, buildInitScript(source, iso));
+const initScript = join(workDir, "ui-review-init.js");
+writeFileSync(initScript, buildUiReviewInitScript(fixtures, iso));
 process.on("exit", () => rmSync(workDir, { recursive: true, force: true }));
 
 const args = [

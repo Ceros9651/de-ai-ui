@@ -62,6 +62,8 @@ claude plugin marketplace update de-ai-ui
 claude plugin update de-ai-ui@de-ai-ui --scope project
 ```
 
+After updating the plugin, restart Claude Code. The capture helper functions (`window.__uiReview`) are loaded at startup, so without a restart the old ones keep running. If you start a capture without restarting, the capture stops and asks you to restart.
+
 Optionally, make new screens follow the same rules by adding this to `CLAUDE.md`:
 
 ```markdown
@@ -143,7 +145,7 @@ Before choosing fixes or filing a change plan, run `/de-ai-ui:grill-me` to work 
 plugins/de-ai-ui/                    The distributed plugin (only this is copied to users)
   .claude-plugin/plugin.json
   .mcp.json                          Playwright MCP for screenshots
-  mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md and freezes the clock; parsing is in clock.mjs)
+  mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md, freezes the clock, and loads the capture helper window.__uiReview; assembly is in clock.mjs)
   agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
     SKILL.md                         The /de-ai-ui:ui-review workflow (setup, consultation, filing, verification)

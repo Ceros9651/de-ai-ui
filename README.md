@@ -62,6 +62,8 @@ claude plugin marketplace update de-ai-ui
 claude plugin update de-ai-ui@de-ai-ui --scope project
 ```
 
+プラグインを更新したあとは、Claude Code を再起動してください。撮影用の関数（`window.__uiReview`）は起動時に読み込むため、再起動しないと古いものが動きます。再起動しないまま撮影を始めると、撮影は止まり、再起動を案内します。
+
 新しい画面を作るときにも方針を守らせたい場合は、`CLAUDE.md` に追記します。
 
 ```markdown
@@ -143,7 +145,7 @@ Tailwind や shadcn では、同じクラスが共通コンポーネントにも
 plugins/de-ai-ui/                    配布するプラグイン（利用者にコピーされるのはここだけ）
   .claude-plugin/plugin.json
   .mcp.json                          撮影用の Playwright MCP
-  mcp/playwright.mjs                 起動スクリプト（.ui-review/project.md の固定日時を読んで時計を止める。読み取りは clock.mjs）
+  mcp/playwright.mjs                 起動スクリプト（.ui-review/project.md の固定日時を読んで時計を止め、撮影用の関数 window.__uiReview を読み込む。組み立ては clock.mjs）
   agents/ui-reviewer.md              分析担当のサブエージェント（コード読解・スクショ・計測・案作成。編集しない）
   skills/ui-review/
     SKILL.md                         /de-ai-ui:ui-review の流れ（設定・相談・起票・検証）
