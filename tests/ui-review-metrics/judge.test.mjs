@@ -72,11 +72,50 @@ test("R1: 0.30 で超え、0.24 で手前、それ未満は —", () => {
   assert.equal(resultOf("R1", { "borderRadius.ge8.areaRatio": 0.239 }), "—");
 });
 
-test("R2: kinds 2 かつ count 4 で超え、kinds 3 で手前、count 3 なら —", () => {
-  assert.equal(resultOf("R2", { "borderRadius.distribution.kinds": 2, "borderRadius.any.count": 4 }), "超え");
-  assert.equal(resultOf("R2", { "borderRadius.distribution.kinds": 3, "borderRadius.any.count": 4 }), "手前");
-  assert.equal(resultOf("R2", { "borderRadius.distribution.kinds": 2, "borderRadius.any.count": 3 }), "—");
-  assert.equal(resultOf("R2", { "borderRadius.distribution.kinds": 4, "borderRadius.any.count": 10 }), "—");
+// 角丸の値ごとの内訳（measure.js の distribution と同じ形）。{ "<px>": 要素数 } から作る。
+const radius = (entries) => ({
+  kinds: Object.keys(entries).length,
+  values: Object.fromEntries(Object.entries(entries).map(([k, count]) => [k, { count, area: 0, areaRatio: 0 }])),
+});
+
+test("R2: 種類が2つ以下・4個以上で、最も多い角丸が 8px 以上なら超え（値に最多を出す）", () => {
+  const vp = vpWith({ "borderRadius.distribution": radius({ 20: 4, 4: 2 }), "borderRadius.any.count": 6 });
+  assert.equal(T.R2.evaluate(vp).result, "超え");
+  assert.match(T.R2.evaluate(vp).value, /最多 20/);
+});
+
+test("R2: 角丸が 2px だけ・4個以上の画面（小さな角丸で統一）は —", () => {
+  assert.equal(resultOf("R2", { "borderRadius.distribution": radius({ 2: 4 }), "borderRadius.any.count": 4 }), "—");
+});
+
+test("R2: 角丸が 20px だけ・4個以上の画面（AI 版の見本）は超えのまま", () => {
+  assert.equal(resultOf("R2", { "borderRadius.distribution": radius({ 20: 4 }), "borderRadius.any.count": 4 }), "超え");
+});
+
+test("R2: 種類が3で最も多い角丸が 8px 以上なら手前、8px 未満なら —", () => {
+  assert.equal(
+    resultOf("R2", { "borderRadius.distribution": radius({ 12: 4, 2: 2, 4: 1 }), "borderRadius.any.count": 7 }),
+    "手前"
+  );
+  assert.equal(
+    resultOf("R2", { "borderRadius.distribution": radius({ 6: 4, 2: 2, 4: 1 }), "borderRadius.any.count": 7 }),
+    "—"
+  );
+});
+
+test("R2: 最も多い角丸が同数なら小さい方を取る（2px が3個・20px が3個は —）", () => {
+  assert.equal(
+    resultOf("R2", { "borderRadius.distribution": radius({ 2: 3, 20: 3 }), "borderRadius.any.count": 6 }),
+    "—"
+  );
+});
+
+test("R2: 角丸が1つも無い（values が空）なら —、内訳が無い計測値は対象外", () => {
+  assert.equal(resultOf("R2", { "borderRadius.distribution": radius({}), "borderRadius.any.count": 4 }), "—");
+  assert.equal(
+    resultOf("R2", { "borderRadius.distribution": { kinds: 2 }, "borderRadius.any.count": 4 }),
+    "対象外"
+  );
 });
 
 test("I1・G1・G3・G4: 1つでもあれば超え、手前は無い", () => {

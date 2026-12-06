@@ -452,6 +452,18 @@ const countAtLeast = (label, v, t) => {
   if (v === t - 1) return { result: NEAR, value: `${label} ${v}` };
   return { result: NONE, value: `${label} ${v}` };
 };
+// 角丸の値ごとの内訳のうち、要素数（count）が最も多い値（同数なら小さい方）を { px, count } で返す。
+// 内訳が無いときは undefined、内訳が空（角丸が1つも無い）のときは null。呼び出し側で先に分けて扱う。
+const dominantRadius = (dist) => {
+  if (!dist || !dist.values || typeof dist.values !== "object") return undefined;
+  let best = null;
+  for (const [key, x] of Object.entries(dist.values)) {
+    const count = typeof x.count === "number" ? x.count : 0;
+    const px = parseFloat(key);
+    if (best === null || count > best.count || (count === best.count && px < best.px)) best = { px, count };
+  }
+  return best;
+};
 const maxCount = (dist) =>
   dist && dist.values && typeof dist.values === "object"
     ? Math.max(0, ...Object.values(dist.values).map((x) => (typeof x.count === "number" ? x.count : 0)))
@@ -471,13 +483,25 @@ export const THRESHOLDS = [
   {
     id: "R2",
     category: "角丸カード",
-    condition: "`borderRadius.distribution.kinds <= 2` かつ `borderRadius.any.count >= 4`",
-    near: "`kinds` が 3（`any.count >= 4` は満たす）",
-    evaluate: (vp) =>
-      all(
+    condition:
+      "`borderRadius.distribution.kinds <= 2` かつ `borderRadius.any.count >= 4` かつ `borderRadius.distribution.values` で `count` が最大の値（同数なら小さい方）`>= 8`",
+    near: "`kinds` が 3（ほかの2つは満たす）",
+    evaluate: (vp) => {
+      const dist = vp && vp.borderRadius && vp.borderRadius.distribution;
+      let dominant;
+      if (!dist || !dist.values || typeof dist.values !== "object") {
+        dominant = notApplicable("最多 ?");
+      } else if (Object.keys(dist.values).length === 0) {
+        dominant = { result: NONE, value: "最多 なし" };
+      } else {
+        dominant = atLeast("最多", dominantRadius(dist).px, 8, false);
+      }
+      return all(
         atMost("kinds", num(vp, "borderRadius.distribution.kinds"), 2),
-        atLeast("count", num(vp, "borderRadius.any.count"), 4, false)
-      ),
+        atLeast("count", num(vp, "borderRadius.any.count"), 4, false),
+        dominant
+      );
+    },
   },
   {
     id: "I1",
