@@ -40,7 +40,8 @@ disable-model-invocation: true
    - 自分で起動したサーバーは、フローの最後に止める。
 5. 撮影用の Playwright MCP（このプラグインに同梱。ツール名は `mcp__plugin_de-ai-ui_playwright__*`）と、日付の固定を確かめる。利用者の `.mcp.json` は編集しない。
    - ツールが使えなければ、Claude Code を再起動してプラグインの `playwright` サーバーを許可するよう伝えて止める。直らなければ `/mcp` でエラーを確かめるよう案内する（Node.js と `npx` が必要）。
-   - 対象の URL を `browser_navigate` で開き、`browser_evaluate` で `() => window.__uiReviewClock?.iso ?? null` を実行する。
+   - 対象の URL を `browser_navigate` で開き、`browser_evaluate` で `() => ({ clock: window.__uiReviewClock?.iso ?? null, functions: window.__uiReview?.version ?? null })` を1回実行する（日付の固定と、撮影用の関数の有無を同時に確かめる）。
+   - `functions` が `null` なら撮影用の関数が読み込まれていない（プラグインを更新した後に Claude Code を再起動していない、または起動スクリプトが古い）。撮影を始めず、Claude Code を再起動してプラグインの Playwright MCP を使うよう伝えて止める。自分で起動した dev サーバーがあれば止める。
    - 期待する値は `project.md` の「撮影の固定日時」の固定日時。欄が無い、ひな形の `<…>` のまま、`YYYY-MM-DDTHH:MM:SS` の日時として読めない場合は `2026-01-15T12:00:00`（読めない値が書かれているときは、書き方を直すことも伝える）。
    - 値が違う（`null` を含む）場合は、撮影中の固定日時と `project.md` の値を伝え、固定日時はサーバーの起動時に読むことを添えて、AskUserQuestion で「Claude Code を再起動する（推奨）」「このまま続ける」を聞く。「再起動する」なら、自分で起動した dev サーバーを止めて終了する。
 6. `references.md` に参考アプリが1件も無ければ「参考リスト初期化」を先に行う。

@@ -2,11 +2,11 @@
 
 <!-- status: configured -->
 
-このリポジトリには本物のアプリが無いので、動作確認用のサンプルアプリ（`tests/ui-review-fixtures/sample-app/`、AIっぽさをわざと入れた AI 版）と、誤検出を測るための評価用見本（`tests/ui-review-fixtures/careful-app/`、丁寧版。罠の一覧は同ディレクトリの README.md）を対象にしている。下の「アプリの概要」「技術スタック」は AI 版のもので、丁寧版も同じ構成（素の HTML + CSS、1ページ、デザイントークンは `styles.css` の `:root`、アイコンは SVG）。
+このリポジトリには本物のアプリが無いので、動作確認用のサンプルアプリ（`tests/ui-review-fixtures/sample-app/`、AIっぽさを2つだけ入れた軽量版の AI 版）と、誤検出を測るための評価用見本（`tests/ui-review-fixtures/careful-app/`、丁寧版。罠の一覧は同ディレクトリの README.md）を対象にしている。下の「アプリの概要」「技術スタック」は AI 版のもので、丁寧版も同じ構成（素の HTML + CSS、1ページ、デザイントークンは `styles.css` の `:root`）。アイコンは丁寧版だけが SVG を使う。
 
 ## アプリの概要
 
-- 何のアプリか: 家計簿アプリ風の静的サンプル（Pocket Budget）。AIっぽいUI（角丸カード、絵文字アイコン、グラデーション、均一な余白と中央寄せ、既定のフォントと全部 semibold・見出しの一律の字間、「シームレスに」などの文言、一律の登場アニメーションと hover の浮き上がり）をわざと含む
+- 何のアプリか: 家計簿アプリ風の静的サンプル（Pocket Budget）。指摘が1〜2件になる軽量版で、AIっぽいUIは先頭の結論エリアの紫青グラデーションと、一律の中央寄せの2つだけをわざと含む
 - 主な利用者と使い方: /de-ai-ui:ui-review の動作確認（プレビュー画像の撮影、崩れ判定）に使う
 - 主な対象の画面幅: スマホ中心
 
@@ -15,8 +15,8 @@
 - フレームワーク: なし（素の HTML + CSS）
 - ルーター: なし（1ページ）
 - スタイリング: 素の CSS（`tests/ui-review-fixtures/sample-app/styles.css` の1ファイル、CSS 変数＋クラス名）
-- デザイントークンの場所: `styles.css` の `:root`（`--radius` / `--pad` / `--shadow`）
-- アイコン: 絵文字
+- デザイントークンの場所: `styles.css` の `:root`（`--ink` / `--ink-sub` / `--line` / `--accent`）
+- アイコン: なし
 - ダークモード: なし
 
 ## dev サーバー
