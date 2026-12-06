@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "screen": "home-careful",
+  "files": [
+    "tests/ui-review-fixtures/careful-app/index.html",
+    "tests/ui-review-fixtures/careful-app/styles.css"
+  ],
+  "serve": {
+    "args": [
+      "tests/ui-review-fixtures/careful-app"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "飾りアイコン",
+      "title": "下部タブの単色線画 SVG（currentColor）＋文字",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            139,
+            156
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            79,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "飾りアイコン",
+      "title": "文字なしで機能する操作アイコン（前月・次月の矢印、行の「›」）",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            11,
+            13
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            15,
+            17
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            83,
+            83
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            94,
+            94
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            105,
+            105
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            116,
+            116
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            127,
+            127
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            23,
+            23
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            74,
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "グラデ・影",
+      "title": "右下に固定した「支出を追加」ボタンの影（影はこの1つだけ）",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            134,
+            137
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            76,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "角丸カード",
+      "title": "角丸は検索欄・並び順・再連携・支出を追加だけ（すべて 6px）",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            46,
+            46
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            59,
+            60
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            77,
+            77
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            45,
+            45
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            64,
+            72
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            134,
+            137
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "category": "飾りアイコン",
+      "title": "利用者が入力したメモの中の絵文字",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            80,
+            80
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            102,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "category": "均一な余白と中央寄せ",
+      "title": "予算の残りを 40px・太字で大きく出している",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            21,
+            24
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            28,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "category": "角丸カード",
+      "title": "警告だけを枠と薄いオレンジの背景で囲んでいる",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            43,
+            46
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            43,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "category": "飾りアイコン",
+      "title": "明細の各行の先頭に、カテゴリを示す単色線画アイコンを淡い色の丸に入れている",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            77,
+            77
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            88,
+            88
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            99,
+            99
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            110,
+            110
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            121,
+            121
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            64,
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "category": "グラデ・影",
+      "title": "予算の消化バーをペースが速いので警告色にし、今日までの目安の縦線を入れている",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            25,
+            29
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            32,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "category": "均一な余白と中央寄せ",
+      "title": "「今後の引き落とし」が空のとき、短いメッセージとリンクだけを中央揃えで出している",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            50,
+            53
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            48,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "category": "タイポグラフィ",
+      "title": "月の見出しだけ字間を -0.01em で詰めている",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            14,
+            14
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            19,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "category": "アニメーション",
+      "title": "「明細を保存しました」を1回だけフェードインして出す",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            56,
+            56
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            20,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "category": "文言",
+      "title": "空状態が次の操作を画面の操作名で具体的に書いている",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/careful-app/index.html",
+          "lines": [
+            51,
+            51
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/careful-app/styles.css",
+          "lines": [
+            48,
+            52
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "label": "baseline",
+  "model": null,
+  "runs": 3,
+  "commit": "2cba20f115742822b783ec13510634437e899ee6",
+  "dirty": true,
+  "hashes": {
+    "plugins/de-ai-ui/agents/ui-reviewer.md": "7ee9d5d8506b98b41e1b58f3a6f5ed18d613d9e03394d40178e6c4ddb1458fde",
+    "plugins/de-ai-ui/skills/ui-review/anti-patterns.md": "ca0ebc13944e651ff02c340e4517696ecdd9b84950a546d7d94fb4f6384329e6"
+  },
+  "startedAt": "2026-12-06T10:19:36.095Z",
+  "finishedAt": "2026-12-06T10:34:44.639Z",
+  "fixtures": {
+    "careful-app": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 153,
+        "costUsd": 0.03882635
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 180,
+        "costUsd": 0.04316526
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 90,
+        "costUsd": 0.030271659999999995
+      }
+    ],
+    "sample-app": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 165,
+        "costUsd": 0.03641522
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 180,
+        "costUsd": 0.04057055
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 140,
+        "costUsd": 0.031534150000000004
+      }
+    ]
+  }
+}

@@ -190,6 +190,79 @@ plugins/de-ai-ui/                    The distributed plugin (only this is copied
 .ui-review/                          This repository's own /de-ai-ui:ui-review settings; not distributed
 ```
 
+## Evaluation: measuring ui-reviewer accuracy
+
+Reports from running `ui-reviewer` on the evaluation fixtures (`tests/ui-review-fixtures/<fixture>/`) are matched against each fixture's answer key to produce per-category recall, false-positive rate, and run-to-run variance. It exists to compare before/after numbers when you change the reviewer; it is not part of the distributed plugin.
+
+### Answer key (answer-key.json)
+
+Put `answer-key.json` in a fixture directory and that fixture is picked up automatically (no change to the runner, the scorer, or `.ui-review/project.md`).
+
+- `screen`, `files`, `serve.args`: screen name, main files, and the arguments passed to `sample-app/serve.mjs` after the port
+- `expected`: things the review must report (AI fixture: the top gradient, the blanket centered text)
+- `traps`: things the review must not report (careful fixture: README traps T1–T13)
+- each item: `id`, `category` (the reviewer's category word), `title`, `locations` (what counts as a hit: `{ "file": path from the repo root, "lines": [start, end] }`; include every place a correct finding could cite as its cause or code, e.g. both the token definition and its uses)
+
+Format errors (no location, duplicate ID, a range past the end of the file) make scoring fail and name the fixture and item.
+
+### Scoring: `score.mjs`
+
+Reads only the saved reports (`tests/ui-review-eval/results/<label>/<fixture>/run-<n>.md`). No LLM is involved; the same reports always give the same numbers.
+
+```sh
+node tests/ui-review-eval/score.mjs score <label> [--fixture <fixture>]
+node tests/ui-review-eval/score.mjs compare <labelA> <labelB>
+```
+
+- Matching: a finding F hits an item when its cause location or a symptom's code location (`file:line`) falls inside the item's range (one finding may hit several items)
+- Recall = expected items that appear in findings ÷ expected items. False-positive rate = traps that appear in **findings F** ÷ traps; traps that appear only in dropped findings D are correctly set aside and not counted. Categories come from the answer-key item; categories with no items show "—"
+- Multiple runs: rates are the mean (and min–max) over successful runs. Variance is the share of ever-hit items that were hit in every run, plus per-item hit counts (e.g. 2/3). Failed runs are excluded from the counts and listed
+- Unclassified: findings that hit no item. They are listed but excluded from the rates; if one is a legitimate miss, widen `locations` and re-score
+- `score` also writes `results/<label>/summary.json`. `compare` prints per-category before/after and the difference, with a warning above the table when the model, run count, or answer-key content differs
+
+### Running: `run.mjs`
+
+```sh
+node tests/ui-review-eval/run.mjs --label <name> [--runs 3] [--model <model>] [--fixture <fixture>]... [--max-budget-usd <per-run cap>] [--clean-tmp]
+```
+
+For every fixture with an `answer-key.json`, it starts `serve.mjs` on a free port and runs `claude -p --agent de-ai-ui:ui-reviewer` in mode: review `--runs` times. The final message of each run (the report, verbatim) is saved to `results/<label>/<fixture>/run-<n>.md` (a failed run becomes `run-<n>.error.txt` and the remaining runs continue), and the `score` table is printed at the end.
+
+- Requires: Node.js, the Claude Code CLI, and authentication. Run it in this repository (the plugin is enabled by the repo's `.claude/settings.json`). **Every run costs LLM usage** (measured on the AI fixture: about $0.23–0.28 and about a minute per run; the careful fixture is not measured yet. Per-run cost is kept in `meta.json`. Limit it with the run count and `--max-budget-usd`)
+- Evaluation conditions: ui-reviewer is told to skip step 9 (preview capture and breakage check) and not to read the fixture README, `answer-key.json`, `tests/ui-review-eval/`, or past evaluation.md files. Only the set of findings is compared, so results are unaffected while cost and time drop
+- Fixtures and runs go **sequentially**: ui-reviewer writes fixed file names into `.ui-review-tmp/`, so parallel runs would overwrite each other. It refuses to start if `.ui-review-tmp/` has contents (to protect work in progress; pass `--clean-tmp` to allow clearing), and empties it before each run
+- ui-reviewer's Bash is allowed as `Bash(node *)`, and the prompt makes it replace `${CLAUDE_PLUGIN_ROOT}` with an absolute path (commands with variable expansion do not match the allow list and are denied, which breaks `judge` and friends)
+- An existing label is never overwritten. `results/<label>/meta.json` records the model, commit (and whether the tree was dirty), sha256 of `ui-reviewer.md` and `anti-patterns.md`, run count, timestamps, and per-run success and cost. When comparing before/after, use the same `--model` and `--runs` (`compare` warns otherwise)
+- No images are kept; only the verbatim reports and `summary.json`
+
+### Baseline (`results/baseline/`)
+
+The "before" numbers for before/after comparisons. Model `claude-sonnet-5-5`, 2 fixtures × 3 runs, with the `ui-reviewer.md` and `anti-patterns.md` at commit `2cba20f` (sha256 in `meta.json`).
+
+| Fixture | Category | Recall | False-positive rate |
+| --- | --- | --- | --- |
+| AI | Gradient / shadow | 100% (3/3) | — |
+| AI | Uniform spacing and centering | 100% (3/3) | — |
+| Careful | All categories (13 traps) | — | 0% (no trap was reported in any of the 3 runs) |
+
+- Traps set aside as dropped findings (D) in the careful fixture: T8 in 2/3 runs, T2 and T5 in 1/3 each. They are not counted as false positives
+- Cost was about $1.70 for the 6 runs ($0.23–0.38 each) and 45–78 seconds per run (both fixtures)
+- Unclassified findings: 0. The first version of the scorer failed to match reports that cite only a file name (`styles.css:10`) and left those findings unclassified; matching now resolves a bare file name to the fixture's file (the answer-key ranges were not changed)
+- For reference, the same setup with only the model changed to Haiku 5.5 is in `results/baseline-haiku/` (careful-fixture false-positive rate 13%). **Do not compare results across models** (`compare` warns)
+- `run.mjs` records the models actually used in `meta.json` on every run. Without `--model`, the model selected in the current session is used
+
+### Manual CI run and plugin eval
+
+`.github/workflows/ui-review-eval.yml` runs **only when started manually (workflow_dispatch)**; it never runs on PRs or pushes, because every run costs LLM usage.
+
+1. Add `ANTHROPIC_API_KEY` to the repository secrets
+2. Run "ui-review-eval" in Actions with `label`, `runs`, `model` (pin it when comparing before/after), and `max_budget_usd` (cap per review). Set `plugin_eval` to also run the pass/fail gate below (`plugin_eval_max_cost_usd` caps the whole gate)
+3. The score table appears in the job summary. `tests/ui-review-eval/results/<label>/` (verbatim reports, `meta.json`, `summary.json`) is kept as an artifact. To keep a result as a baseline, download the artifact and commit it in a PR
+
+**plugin eval gate (supplementary)**: `tests/ui-review-eval/plugin-eval/run.mjs` starts each fixture's server, copies `plugins/de-ai-ui/` into a temp directory, adds `evals/` (cases and graders generated from `answer-key.json`), and runs `claude plugin eval` with `--trust-plugin --no-publish --ablation none --mocks off --scaffold`. It only checks pass/fail: the plugin-loaded ui-reviewer runs, the report has its skeleton, the expected findings appear, and no trap is a finding. Numeric comparison is `score.mjs`'s job. `evals/` is never placed in the distributed plugin (no dev files in the distribution); it is assembled in a temp copy on every run. Run it on Linux (CI): native Windows refuses plugin eval runs that grant Bash (`--validate-only` just assembles and runs `claude plugin validate`, so it works on Windows too).
+
+**Not yet verified:** the workflow and the plugin eval gate have never been run on GitHub (because the API usage is billed). Locally, assembly, `claude plugin validate`, and the command arguments are covered by tests. On first use, try `runs` = 1 with a low cost cap. The numeric evaluation (`run.mjs` and `score.mjs`) is unaffected and has been run locally on Windows.
+
 ## Developing this repository
 
 - `.claude/settings.json` registers this repository as a marketplace and enables the plugin. You are asked to trust it the first time. The plugin is read in place, so restart Claude Code after editing.

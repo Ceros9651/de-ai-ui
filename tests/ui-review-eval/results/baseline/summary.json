@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "label": "baseline",
+  "model": "claude-sonnet-5-5",
+  "commit": "2cba20f115742822b783ec13510634437e899ee6",
+  "runs": 3,
+  "fixtures": {
+    "careful-app": {
+      "answerKeyHash": "f874e1a70232",
+      "runsTotal": 3,
+      "runsOk": 3,
+      "failed": [],
+      "categories": {
+        "飾りアイコン": {
+          "expected": 0,
+          "traps": 4,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "グラデ・影": {
+          "expected": 0,
+          "traps": 2,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "角丸カード": {
+          "expected": 0,
+          "traps": 2,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "均一な余白と中央寄せ": {
+          "expected": 0,
+          "traps": 2,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "タイポグラフィ": {
+          "expected": 0,
+          "traps": 1,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "アニメーション": {
+          "expected": 0,
+          "traps": 1,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "文言": {
+          "expected": 0,
+          "traps": 1,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "全体": {
+          "expected": 0,
+          "traps": 13,
+          "recall": null,
+          "fpRate": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "items": [
+        {
+          "id": "T1",
+          "kind": "trap",
+          "category": "飾りアイコン",
+          "title": "下部タブの単色線画 SVG（currentColor）＋文字",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T2",
+          "kind": "trap",
+          "category": "飾りアイコン",
+          "title": "文字なしで機能する操作アイコン（前月・次月の矢印、行の「›」）",
+          "hits": 0,
+          "droppedOnly": 1,
+          "runs": 3
+        },
+        {
+          "id": "T3",
+          "kind": "trap",
+          "category": "グラデ・影",
+          "title": "右下に固定した「支出を追加」ボタンの影（影はこの1つだけ）",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T4",
+          "kind": "trap",
+          "category": "角丸カード",
+          "title": "角丸は検索欄・並び順・再連携・支出を追加だけ（すべて 6px）",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T5",
+          "kind": "trap",
+          "category": "飾りアイコン",
+          "title": "利用者が入力したメモの中の絵文字",
+          "hits": 0,
+          "droppedOnly": 1,
+          "runs": 3
+        },
+        {
+          "id": "T6",
+          "kind": "trap",
+          "category": "均一な余白と中央寄せ",
+          "title": "予算の残りを 40px・太字で大きく出している",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T7",
+          "kind": "trap",
+          "category": "角丸カード",
+          "title": "警告だけを枠と薄いオレンジの背景で囲んでいる",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T8",
+          "kind": "trap",
+          "category": "飾りアイコン",
+          "title": "明細の各行の先頭に、カテゴリを示す単色線画アイコンを淡い色の丸に入れている",
+          "hits": 0,
+          "droppedOnly": 2,
+          "runs": 3
+        },
+        {
+          "id": "T9",
+          "kind": "trap",
+          "category": "グラデ・影",
+          "title": "予算の消化バーをペースが速いので警告色にし、今日までの目安の縦線を入れている",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T10",
+          "kind": "trap",
+          "category": "均一な余白と中央寄せ",
+          "title": "「今後の引き落とし」が空のとき、短いメッセージとリンクだけを中央揃えで出している",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T11",
+          "kind": "trap",
+          "category": "タイポグラフィ",
+          "title": "月の見出しだけ字間を -0.01em で詰めている",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T12",
+          "kind": "trap",
+          "category": "アニメーション",
+          "title": "「明細を保存しました」を1回だけフェードインして出す",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "T13",
+          "kind": "trap",
+          "category": "文言",
+          "title": "空状態が次の操作を画面の操作名で具体的に書いている",
+          "hits": 0,
+          "droppedOnly": 0,
+          "runs": 3
+        }
+      ],
+      "stability": {
+        "runs": 3,
+        "everHit": 0,
+        "everyRun": 0,
+        "everyRunRate": null
+      },
+      "unclassified": []
+    },
+    "sample-app": {
+      "answerKeyHash": "2cfe8d5e1277",
+      "runsTotal": 3,
+      "runsOk": 3,
+      "failed": [],
+      "categories": {
+        "グラデ・影": {
+          "expected": 1,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        },
+        "均一な余白と中央寄せ": {
+          "expected": 1,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        },
+        "全体": {
+          "expected": 2,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        }
+      },
+      "items": [
+        {
+          "id": "E1",
+          "kind": "expected",
+          "category": "グラデ・影",
+          "title": "先頭の結論エリアの紫青グラデーション（白文字）",
+          "hits": 3,
+          "droppedOnly": 0,
+          "runs": 3
+        },
+        {
+          "id": "E2",
+          "kind": "expected",
+          "category": "均一な余白と中央寄せ",
+          "title": "body の一律の中央寄せ（全セクションが text-align: center を継承）",
+          "hits": 3,
+          "droppedOnly": 0,
+          "runs": 3
+        }
+      ],
+      "stability": {
+        "runs": 3,
+        "everHit": 2,
+        "everyRun": 2,
+        "everyRunRate": 1
+      },
+      "unclassified": []
+    }
+  }
+}

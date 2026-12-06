@@ -190,6 +190,79 @@ plugins/de-ai-ui/                    配布するプラグイン（利用者に�
 .ui-review/                          このリポジトリ自身の /de-ai-ui:ui-review の設定。配布しない
 ```
 
+## 評価: ui-reviewer の精度を数値で見る
+
+評価用の見本（`tests/ui-review-fixtures/<見本>/`）に `ui-reviewer` を当てたレポートを、見本ごとの正解リストと突き合わせ、カテゴリ別の再現率・誤検出率・実行ごとのぶれを出します。改良の前後を数値で比べるためのもので、配布するプラグインには含まれません。
+
+### 正解リスト（answer-key.json）
+
+見本のディレクトリに `answer-key.json` を置くと、その見本が自動で評価の対象になります（実行・集計のコードや `.ui-review/project.md` の変更は要りません）。
+
+- `screen`・`files`・`serve.args`: 画面名、主なファイル、`sample-app/serve.mjs` にポートの後ろへ渡す引数
+- `expected`: 指摘されるべきもの（AI 版: 先頭のグラデーション、一律の中央寄せ）
+- `traps`: 指摘されるべきでないもの（丁寧版: README の罠 T1〜T13）
+- 各項目: `id`、`category`（`ui-reviewer` のカテゴリの語）、`title`、`locations`（当たりとみなす `{ "file": リポジトリ直下からの相対パス, "lines": [開始, 終了] }`。トークンの定義行と使っている行の両方など、正しく指摘したときに原因箇所・該当コードとして書かれうる位置を入れる）
+
+書式の誤り（位置が無い、ID の重複、範囲がファイルの行数を超える等）は、見本と項目を示して集計が失敗します。
+
+### 集計: `score.mjs`
+
+保存したレポート（`tests/ui-review-eval/results/<ラベル>/<見本>/run-<n>.md`）だけを読みます。LLM は使わず、同じレポートからは常に同じ数値が出ます。
+
+```sh
+node tests/ui-review-eval/score.mjs score <ラベル> [--fixture <見本>]
+node tests/ui-review-eval/score.mjs compare <ラベルA> <ラベルB>
+```
+
+- 照合: レポートの各指摘 F の「原因箇所」と症状 S の該当コードの `file:line` が、正解リストの項目の範囲に入れば、その項目に当たったとみなす（1つの指摘が複数の項目に当たってよい）
+- 再現率 = 指摘に出た `expected` の数 ÷ `expected` の数。誤検出率 = **指摘 F に出た**罠の数 ÷ 罠の数。落とした指摘 D に出た罠は、正しく見送ったものとして数えない。カテゴリは項目のカテゴリで数え、対象の無いカテゴリは「—」
+- 複数回: 率は成功した回の平均（と最小-最大）。ぶれは「1回以上当たった項目のうち全回で当たった項目の割合」と、項目ごとの当たった回数（例 2/3）。失敗した回は回数に含めず、表に出す
+- 未分類: どの項目にも当たらなかった指摘。率には入れず一覧に出す。正解リストの範囲の取りこぼしなら `locations` を直して再集計する
+- `score` は `results/<ラベル>/summary.json` も書く。`compare` は2つのラベルのカテゴリ別の前後と差を出し、モデル・回数・正解リストの内容が違えば表の前に警告を出す
+
+### 実行: `run.mjs`
+
+```sh
+node tests/ui-review-eval/run.mjs --label <名前> [--runs 3] [--model <モデル>] [--fixture <見本>]... [--max-budget-usd <1回あたりの上限>] [--clean-tmp]
+```
+
+`answer-key.json` のある見本ごとに、空きポートで `serve.mjs` を起動し、`claude -p --agent de-ai-ui:ui-reviewer` で mode: review を `--runs` 回当てます。各回の最終メッセージ（レポートの原文）を `results/<ラベル>/<見本>/run-<n>.md` に保存し（失敗した回は `run-<n>.error.txt`。残りの回は続ける）、終わったら `score` の表を出します。
+
+- 必要なもの: Node.js、Claude Code の CLI と認証。このリポジトリで実行する（プラグインはリポジトリの `.claude/settings.json` で有効になる）。**1回ごとに LLM の費用がかかる**（AI 版の見本で実測: 1回あたり約 $0.23〜0.28・約1分。丁寧版は未実測。`meta.json` に回ごとの費用が残る。回数と `--max-budget-usd` で抑える）
+- 評価の条件: ui-reviewer に手順9（プレビュー撮影と崩れ確認）を省略させ、見本の README・`answer-key.json`・`tests/ui-review-eval/`・過去の evaluation.md を読ませない。比べるのは指摘の集合だけなので、これで結果は変わらず、費用と時間が下がる
+- 見本と回は**順に**回す。ui-reviewer は `.ui-review-tmp/` に決まった名前で書くので、並列にすると上書きし合う。実行前に `.ui-review-tmp/` に中身があれば止まる（作業中のファイルを消さないため。消してよければ `--clean-tmp`）。各回の前に空にする
+- ui-reviewer の Bash の許可は `Bash(node *)` で、プロンプトで `${CLAUDE_PLUGIN_ROOT}` を絶対パスに置き換えさせる（変数展開を含むコマンドは許可リストに合わず拒否され、`judge` などが実行できなくなるため）
+- 同じラベルは上書きしない。`results/<ラベル>/meta.json` に、モデル・コミット（未コミットの変更の有無）・`ui-reviewer.md` と `anti-patterns.md` の sha256・回数・日時・回ごとの成否と費用を記録する。改善の前後を比べるときは、同じ `--model` と `--runs` を使う（`compare` は違うと警告する）
+- 画像は保存しない。レポートの原文と `summary.json` だけ残る
+
+### 基準値（`results/baseline/`）
+
+改善前後の比較の「前」にする基準値です。モデルは `claude-sonnet-5-5`、2見本 × 3回、コミット `2cba20f` 時点の `ui-reviewer.md` と `anti-patterns.md`（sha256 は `meta.json`）。
+
+| 見本 | カテゴリ | 再現率 | 誤検出率 |
+| --- | --- | --- | --- |
+| AI 版 | グラデ・影 | 100%（3/3） | — |
+| AI 版 | 均一な余白と中央寄せ | 100%（3/3） | — |
+| 丁寧版 | 全カテゴリ（罠 13 件） | — | 0%（3回とも罠の指摘なし） |
+
+- 丁寧版で見送られた罠（落とした指摘 D）: T8 が 2/3 回、T2・T5 が各 1/3 回。誤検出には数えない
+- 費用は6回で約 $1.70（1回 $0.23〜0.38）、1回あたり 45〜78 秒（AI 版・丁寧版とも）
+- 未分類の指摘は 0 件。集計の最初の版では、レポートがファイル名だけ（`styles.css:10`）で位置を書くと照合できず未分類になる不具合があったため、照合側でファイル名を見本のファイルに解決するようにした（正解リストの範囲は変えていない）
+- 参考: 同じ条件でモデルだけ Haiku 5.5 にした結果は `results/baseline-haiku/`（丁寧版の誤検出率 13%）。**モデルが違う結果とは比べない**（`compare` は警告する）
+- 評価の条件を揃えるため、`run.mjs` は評価のたびに、使われたモデルを `meta.json` に記録する。`--model` を省くと、その会話で選んでいるモデルが使われる
+
+### CI での手動実行と plugin eval
+
+`.github/workflows/ui-review-eval.yml` は **手動起動（workflow_dispatch）だけ**です（PR や push では動かしません。1回ごとに LLM の費用がかかるため）。
+
+1. リポジトリの Secrets に `ANTHROPIC_API_KEY` を登録する
+2. Actions の「ui-review-eval」を Run workflow し、`label`・`runs`・`model`（改善前後を比べるときは固定）・`max_budget_usd`（1回の review の上限）を入力する。`plugin_eval` を真にすると、下の合否ゲートも回す（`plugin_eval_max_cost_usd` が全体の上限）
+3. 集計の表はジョブの要約に出る。`tests/ui-review-eval/results/<ラベル>/`（レポートの原文・`meta.json`・`summary.json`）は成果物（artifact）に残る。基準値として残したい結果は、artifact を取り出して PR で commit する
+
+**plugin eval の合否ゲート（補助）**: `tests/ui-review-eval/plugin-eval/run.mjs` が、見本ごとにサーバーを起動し、`plugins/de-ai-ui/` を一時ディレクトリへコピーして `evals/`（`answer-key.json` から生成したケースと grader）を足し、`claude plugin eval` を `--trust-plugin --no-publish --ablation none --mocks off --scaffold` で実行します。確かめるのは「プラグインとして読み込んだ ui-reviewer が動き、レポートの骨格があり、期待する指摘が出て、罠が指摘になっていない」ことの合否だけで、数値の比較は `score.mjs` が行います。`evals/` は配布するプラグインに置かず（配布物に開発用ファイルを含めない）、実行のたびに一時コピーで組み立てます。Linux（CI）で動かしてください。ネイティブ Windows では Bash を許可した plugin eval の実行が拒否されます（`--validate-only` は組み立てと `claude plugin validate` だけ行うので Windows でも動きます）。
+
+**未検証:** このワークフローと plugin eval の合否ゲートは、GitHub 上で一度も実行していません（API の従量課金がかかるため）。手元では、組み立て・`claude plugin validate`・コマンドの引数のテストまで確認しています。初めて使うときは、`runs` を 1、費用の上限を低くして試してください。数値の評価（`run.mjs` と `score.mjs`）はこの影響を受けず、手元の Windows で動作確認済みです。
+
 ## このリポジトリの開発
 
 - `.claude/settings.json` がこのリポジトリ自身を marketplace として登録し、プラグインを有効にしています。初回は信頼の承認を求められます。プラグインはその場のファイルを読むので、編集したら Claude Code を再起動すると反映されます。

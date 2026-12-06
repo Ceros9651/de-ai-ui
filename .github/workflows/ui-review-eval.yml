@@ -1,0 +1,86 @@
+# ui-reviewer の評価（手動実行のみ）。PR や push では動かない（1回ごとに LLM の費用がかかるため）。
+# 実行: tests/ui-review-eval/run.mjs → score.mjs の表。plugin_eval を真にすると claude plugin eval の合否ゲートも回す。
+name: ui-review-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "結果のラベル（results/<ラベル>/ になる）"
+        required: true
+        default: "ci"
+      runs:
+        description: "1見本あたりの回数"
+        required: true
+        default: "3"
+      model:
+        description: "モデル（空なら CLI の既定。改善前後を比べるときは固定する）"
+        required: false
+        default: ""
+      max_budget_usd:
+        description: "1回の review あたりの費用の上限（USD）"
+        required: true
+        default: "3"
+      plugin_eval:
+        description: "claude plugin eval の合否ゲートも実行する"
+        type: boolean
+        default: false
+      plugin_eval_max_cost_usd:
+        description: "plugin eval 全体の費用の上限（USD）"
+        required: true
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 単体テスト（照合・集計・実行）
+        run: node --test "tests/ui-review-eval/*.test.mjs"
+      - name: Claude Code CLI と撮影用のブラウザを入れる
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          npx --yes playwright install --with-deps chromium
+      - name: ui-reviewer を見本に当てて集計する
+        env:
+          INPUT_LABEL: ${{ inputs.label }}
+          INPUT_RUNS: ${{ inputs.runs }}
+          INPUT_MODEL: ${{ inputs.model }}
+          INPUT_BUDGET: ${{ inputs.max_budget_usd }}
+        run: |
+          args=(--label "$INPUT_LABEL" --runs "$INPUT_RUNS" --max-budget-usd "$INPUT_BUDGET" --clean-tmp)
+          if [ -n "$INPUT_MODEL" ]; then args+=(--model "$INPUT_MODEL"); fi
+          node tests/ui-review-eval/run.mjs "${args[@]}" | tee "$RUNNER_TEMP/score.txt"
+      - name: plugin eval の合否ゲート
+        if: ${{ inputs.plugin_eval }}
+        env:
+          INPUT_MODEL: ${{ inputs.model }}
+          INPUT_MAX_COST: ${{ inputs.plugin_eval_max_cost_usd }}
+        run: |
+          args=(--runs 1 --max-cost-usd "$INPUT_MAX_COST" --threshold 0.8 --out "$RUNNER_TEMP/plugin-eval")
+          if [ -n "$INPUT_MODEL" ]; then args+=(--model "$INPUT_MODEL"); fi
+          node tests/ui-review-eval/plugin-eval/run.mjs "${args[@]}"
+      - name: 集計の表を要約に出す
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/score.txt" ]; then
+            { echo '```'; cat "$RUNNER_TEMP/score.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 結果を成果物として残す
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-review-eval-${{ inputs.label }}
+          path: |
+            tests/ui-review-eval/results/${{ inputs.label }}/
+            ${{ runner.temp }}/plugin-eval/plugin-eval-result.json
+          if-no-files-found: warn

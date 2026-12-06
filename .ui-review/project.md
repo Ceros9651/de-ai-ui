@@ -69,4 +69,5 @@
 - OpenSpec: 使う
   - CLI のバージョンは `openspec --version`。spec 差分は必須（`openspec validate --strict` が delta 無しで落ちる）。書式の参考: `openspec/changes/archive/` の既存 change
   - spec 差分が必須でも、守る目的（情報の優先順位・配置・判別・操作など）の要件が無い change には要件を作らず、`.openspec.yaml` に `skip_specs: true` を付ける。
-- テスト・lint のコマンド: `node --test "tests/ui-review-metrics/*.test.mjs"`
+- テスト・lint のコマンド: `node --test "tests/ui-review-metrics/*.test.mjs"`、`node --test "tests/ui-review-eval/*.test.mjs"`（評価の集計。見本の正解リスト `tests/ui-review-fixtures/*/answer-key.json` の検査を含む）
+- 評価（`tests/ui-review-eval/`）の見本の起動情報（画面名・主なファイル・`serve.mjs` の引数）の正は各見本の `answer-key.json`。上の「dev サーバー」「画面一覧」は、手で `/ui-review` を回す用

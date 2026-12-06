@@ -1,0 +1,79 @@
+{
+  "label": "baseline",
+  "model": "claude-sonnet-5-5",
+  "runs": 3,
+  "commit": "2cba20f115742822b783ec13510634437e899ee6",
+  "dirty": true,
+  "hashes": {
+    "plugins/de-ai-ui/agents/ui-reviewer.md": "7ee9d5d8506b98b41e1b58f3a6f5ed18d613d9e03394d40178e6c4ddb1458fde",
+    "plugins/de-ai-ui/skills/ui-review/anti-patterns.md": "ca0ebc13944e651ff02c340e4517696ecdd9b84950a546d7d94fb4f6384329e6"
+  },
+  "startedAt": "2026-12-06T11:00:35.475Z",
+  "finishedAt": "2026-12-06T11:06:41.021Z",
+  "fixtures": {
+    "careful-app": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 56,
+        "costUsd": 0.3820757999999999,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 48,
+        "costUsd": 0.24777739999999995,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 45,
+        "costUsd": 0.22776659999999999,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      }
+    ],
+    "sample-app": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 73,
+        "costUsd": 0.2889754,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 65,
+        "costUsd": 0.24826319999999996,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 78,
+        "costUsd": 0.3058147,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ]
+      }
+    ]
+  }
+}
