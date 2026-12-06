@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseSourceValue, formatToRegex, locateSources } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { parseSourceValue, formatToRegex, locateSources } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
 const CODE = "{file}:{line}:{col}:{tag}";
 const VUE = "{file}:{line}:{col}";

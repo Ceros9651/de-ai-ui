@@ -1,0 +1,12 @@
+{
+  "name": "de-ai-ui",
+  "description": "生成AIで作ったフロントエンドの「AIっぽさ」を見つけて直すための Claude Code プラグイン",
+  "owner": { "name": "Ceros9651" },
+  "plugins": [
+    {
+      "name": "de-ai-ui",
+      "source": "./plugins/de-ai-ui",
+      "description": "/ui-review と ui-reviewer、/grill-me、撮影用の Playwright MCP"
+    }
+  ]
+}

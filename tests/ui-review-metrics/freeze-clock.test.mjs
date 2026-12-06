@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 
 const src = readFileSync(
-  new URL("../../.claude/skills/ui-review/fixtures/freeze-clock.js", import.meta.url),
+  new URL("../../plugins/de-ai-ui/skills/ui-review/fixtures/freeze-clock.js", import.meta.url),
   "utf8"
 );
 

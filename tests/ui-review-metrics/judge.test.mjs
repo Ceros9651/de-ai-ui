@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { THRESHOLDS, judge } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { THRESHOLDS, judge } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
 // どの閾値も「—」になる、落ち着いた画面の計測値。各テストで一部だけ上書きする。
 const base = () => ({
@@ -186,7 +186,7 @@ test("judge: 超えた閾値が無ければ「なし」、バージョン違い�
 
 test("anti-patterns.md の閾値表が THRESHOLDS と一致する", () => {
   const md = readFileSync(
-    fileURLToPath(new URL("../../.claude/skills/ui-review/anti-patterns.md", import.meta.url)),
+    fileURLToPath(new URL("../../plugins/de-ai-ui/skills/ui-review/anti-patterns.md", import.meta.url)),
     "utf8"
   );
   const rows = {};

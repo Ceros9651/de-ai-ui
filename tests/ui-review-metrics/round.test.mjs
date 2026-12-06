@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { roundNumber } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { roundNumber } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
 // 一時ディレクトリに change の形を作って fn に渡す
 const withChange = (setup, fn) => {

@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "de-ai-ui": {
+      "source": {
+        "source": "directory",
+        "path": "."
+      }
+    }
+  },
+  "enabledPlugins": {
+    "de-ai-ui@de-ai-ui": true
+  }
+}
