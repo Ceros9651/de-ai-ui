@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurage News</title>
+<style>
+  body { margin: 0; padding: 0; background: #fff; font-family: Verdana, Geneva, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; font-size: 10pt; color: #828282; }
+  a { color: #000; text-decoration: none; }
+  #wrap { width: 85%; margin: 8px auto 0; background: #f6f6ef; }
+  #head { background: #ff6600; padding: 2px; display: flex; align-items: center; gap: 4px; line-height: 12pt; }
+  #logo { width: 18px; height: 18px; border: 1px solid #fff; color: #fff; font-weight: bold; font-size: 10pt; text-align: center; line-height: 18px; margin: 0 2px; flex: none; }
+  #head .site { font-weight: bold; font-size: 10pt; color: #000; margin-right: 6px; }
+  #head nav { font-size: 10pt; color: #000; }
+  #head nav a { color: #000; }
+  #head nav a.on { color: #fff; }
+  #head .right { margin-left: auto; font-size: 10pt; padding-right: 4px; }
+  #head .right a { color: #000; }
+  ol { list-style: none; margin: 0; padding: 10px 0 0; }
+  li.item { display: grid; grid-template-columns: 30px 14px 1fr; column-gap: 0; margin-bottom: 5px; }
+  li.item .rank { text-align: right; color: #828282; font-size: 10pt; padding-right: 4px; line-height: 12pt; }
+  li.item .vote { padding-top: 2px; }
+  .arrow { width: 10px; height: 10px; background: #9a9a9a; clip-path: polygon(50% 0, 100% 100%, 0 100%); display: block; border: 0; padding: 0; cursor: pointer; margin: 1px 0 0 2px; }
+  .arrow:hover { background: #ff6600; }
+  .voted .arrow { visibility: hidden; }
+  li.item .title { font-size: 10pt; line-height: 12pt; }
+  li.item .title a.t { color: #000; }
+  li.item .title a.t:visited { color: #828282; }
+  li.item .title .dom { font-size: 8pt; color: #828282; margin-left: 4px; }
+  li.item .meta { font-size: 7pt; color: #828282; line-height: 10pt; padding-top: 1px; }
+  li.item .meta a { color: #828282; }
+  li.item .meta a:hover { text-decoration: underline; }
+  .more { padding: 8px 0 12px 44px; font-size: 10pt; }
+  .more a { color: #000; }
+  .more a:hover { text-decoration: underline; }
+  #foot { border-top: 2px solid #ff6600; margin-top: 8px; padding: 10px 0 14px; text-align: center; font-size: 8pt; background: #f6f6ef; }
+  #foot a { color: #000; }
+  #foot a:hover { text-decoration: underline; }
+  #foot form { margin-top: 10px; font-size: 10pt; color: #000; }
+  #foot input { font-family: inherit; font-size: 10pt; border: 1px solid #828282; background: #fff; padding: 1px 2px; width: 14em; }
+  @media (max-width: 750px) {
+    #wrap { width: 100%; margin-top: 0; }
+    #head { flex-wrap: wrap; }
+    #head nav { font-size: 11pt; }
+    #head .right { display: none; }
+    li.item { grid-template-columns: 26px 14px 1fr; margin-bottom: 8px; }
+    li.item .title { font-size: 11pt; line-height: 14pt; }
+    li.item .meta { font-size: 9pt; line-height: 12pt; }
+    li.item .title .dom { font-size: 9pt; }
+    .more { padding-left: 40px; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="head">
+    <div id="logo">K</div>
+    <a class="site" href="#">Kurage News</a>
+    <nav>
+      <a class="on" href="#">新着</a> |
+      <a href="#">過去</a> |
+      <a href="#">コメント</a> |
+      <a href="#">質問</a> |
+      <a href="#">紹介</a> |
+      <a href="#">求人</a> |
+      <a href="#">投稿</a>
+    </nav>
+    <span class="right"><a href="#">ログイン</a></span>
+  </div>
+
+  <ol id="list"></ol>
+  <div class="more"><a href="#">もっと見る</a></div>
+
+  <div id="foot">
+    <a href="#">ガイドライン</a> | <a href="#">FAQ</a> | <a href="#">一覧表示</a> | <a href="#">API</a> | <a href="#">セキュリティ</a> | <a href="#">規約</a> | <a href="#">お問い合わせ</a>
+    <form onsubmit="return false">検索: <input type="text" aria-label="検索"></form>
+  </div>
+</div>
+
+<script>
+var items = [
+  ["小さなデータベースエンジンを週末で書いた話", "tsukimi.example", 412, "kaede", "2 時間前", 138],
+  ["Rust 製の新しいリンカが大規模プロジェクトのビルドを半分にした", "ironwood.example", 389, "mitsuba", "3 時間前", 204],
+  ["なぜ私たちは設定ファイルを YAML から捨てたのか", "blog.nokogiri.example", 301, "haruto", "3 時間前", 276],
+  ["ブラウザのレンダリングパイプラインを図解で理解する", "pixelmoss.example", 287, "sora_k", "4 時間前", 59],
+  ["Show: 100 行で動くミニ静的サイトジェネレータ", "github.com/example/mini-ssg", 244, "yuzu", "5 時間前", 71],
+  ["2026 年のメモリ価格動向と、開発機の選び方", "hardwarelog.example", 198, "tanuki", "5 時間前", 112],
+  ["SQLite を本番で使うときに気をつけたい七つのこと", "fieldnotes.example", 187, "ren", "6 時間前", 93],
+  ["オープンソースのメンテナが燃え尽きる前にできること", "oss-care.example", 176, "ayame", "6 時間前", 164],
+  ["古いノート PC を 10 年使い続けるための手入れ", "slowtech.example", 163, "bunta", "7 時間前", 47],
+  ["Ask: 小規模チームのオンコール運用、どうしていますか?", "", 151, "ginko", "7 時間前", 188],
+  ["型システムが捕まえてくれないバグの分類", "typewise.example", 142, "natsu", "8 時間前", 66],
+  ["郵便番号データベースの 30 年史", "datahistory.example", 128, "kuro", "9 時間前", 31],
+  ["ターミナルで動く軽量なタスク管理ツールを公開しました", "github.com/example/taskline", 117, "mizuki", "9 時間前", 29],
+  ["低レイヤから見るガベージコレクションの最新手法", "gcnotes.example", 109, "hibiki", "10 時間前", 54],
+  ["ある印刷会社が自前の組版エンジンを作り続ける理由", "printshop.example", 98, "shino", "11 時間前", 42],
+  ["電子工作入門: 100 円のマイコンで温度ログを取る", "makerbench.example", 91, "rin", "11 時間前", 18],
+  ["Wasm のコンポーネントモデルは何を解決するのか", "wasmwatch.example", 84, "daichi", "12 時間前", 77],
+  ["フォントのヒンティングはなぜいまも難しいのか", "glyphlab.example", 77, "emi", "13 時間前", 25],
+  ["Ask: 個人開発の収益化、最初の 1 円はどこから?", "", 69, "taiga", "13 時間前", 121],
+  ["数学者が書いた、プログラマ向け群論ノート", "algebrabits.example", 62, "nagi", "14 時間前", 38],
+  ["小さな国の電力網をオープンデータで可視化する", "gridmap.example", 55, "kou", "15 時間前", 22],
+  ["古い BASIC マシンのエミュレータを一から作る", "retrobyte.example", 49, "hana", "16 時間前", 16],
+  ["求人: 地図データを扱う基盤チームでエンジニア募集 (東京/リモート)", "mapworks.example", 12, "mapworks", "16 時間前", 0],
+  ["テストが遅いと感じたら最初に計測すべき三つの箇所", "fastsuite.example", 44, "aoi", "17 時間前", 35],
+  ["ネットワーク障害の事後検証、公開レポートを読む", "postmortems.example", 41, "jun", "18 時間前", 27],
+  ["シェルスクリプトでやめておいたほうがいいこと", "shellsense.example", 37, "mei", "19 時間前", 83],
+  ["初めての国際会議発表で学んだこと", "talkdiary.example", 33, "ibuki", "20 時間前", 14],
+  ["軽量 Markdown パーサの仕様の落とし穴", "mdcorner.example", 29, "toma", "21 時間前", 19],
+  ["Show: 音声だけで動く天気予報ミニアプリ", "voicebox.example", 24, "chie", "22 時間前", 9],
+  ["衛星画像から森林の変化を追う入門", "earthlens.example", 21, "ryo", "23 時間前", 11]
+];
+var list = document.getElementById("list");
+items.forEach(function (it, i) {
+  var li = document.createElement("li");
+  li.className = "item";
+  var url = it[1] ? '<span class="dom">(' + it[1].split("/")[0] + ')</span>' : "";
+  var link = it[1] ? "https://" + it[1] : "#";
+  var c = it[5] === 0 ? "議論する" : it[5] + " 件のコメント";
+  li.innerHTML =
+    '<div class="rank">' + (i + 1) + '.</div>' +
+    '<div class="vote"><button class="arrow" title="投票" aria-label="投票"></button></div>' +
+    '<div><div class="title"><a class="t" href="' + link + '">' + it[0] + '</a>' + url + '</div>' +
+    '<div class="meta"><span class="s">' + it[2] + ' ポイント</span> <a href="#">' + it[3] + '</a> が投稿 <a href="#">' + it[4] +
+    '</a> | <a href="#">非表示</a> | <a href="#">' + c + '</a></div></div>';
+  var btn = li.querySelector(".arrow");
+  btn.addEventListener("click", function () {
+    li.classList.add("voted");
+    li.querySelector(".s").textContent = (it[2] + 1) + " ポイント";
+  });
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>

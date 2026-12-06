@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "screen": "docs-2",
+  "files": [
+    "calibration/screens/docs-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/docs-2"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "グラデ・影",
+      "title": "右レールのコードパネルに影が付いている",
+      "reason": "本文から浮かせてコードサンプルを常時見える固定領域として区別する目的があり妥当。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            103,
+            103
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            249,
+            249
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            284,
+            284
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "角丸カード",
+      "title": "「次のステップ」のリンクカードと前後ページャーの角丸枠",
+      "reason": "遷移先を示すリンク部品で、枠で囲む目的が明確。ホバーで影を出すのも操作の手がかりとして妥当。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            81,
+            85
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            90,
+            94
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            229,
+            232
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            235,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "タイポグラフィ",
+      "title": "表のヘッダーを小さな大文字・字間広めにしている",
+      "reason": "本文と見出し行を区別するための一般的な表の作法で、情報の階層に沿っている。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            67,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "コントラスト",
+      "title": "コードパネルが暗い背景に淡い文字と配色で構文を色分け",
+      "reason": "コードを本文と区別し構文を読み取りやすくする目的の配色で、文字と背景の差も十分。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            103,
+            115
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-2/index.html",
+          "lines": [
+            256,
+            292
+          ]
+        }
+      ]
+    }
+  ]
+}

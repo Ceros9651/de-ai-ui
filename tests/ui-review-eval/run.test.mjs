@@ -57,6 +57,12 @@ test("プロンプトに、プレビュー撮影の省略と答えを読まな�
   assert.match(p, /README\.md.*answer-key\.json/);
 });
 
+test("プロンプトで、calibration/ の主なファイル以外（生成の記録・群の対応）を読ませない", () => {
+  const p = buildPrompt({ key: { screen: "pricing-2", files: ["calibration/screens/pricing-2/index.html"] }, url: "http://localhost:5173/", pluginRoot: "C:/r/plugins/de-ai-ui" });
+  assert.match(p, /calibration\/ 以下は、上の「主なファイル」に書いたもの以外を読まない/);
+  assert.ok(p.includes("主なファイル: calibration/screens/pricing-2/index.html"));
+});
+
 test("既存のラベルは上書きせず止まる", async () => {
   const { root, resultsDir } = env();
   mkdirSync(join(resultsDir, "t"), { recursive: true });

@@ -21,7 +21,8 @@ const [group] = opt("--group");
 const ids = opt("--id");
 
 const config = JSON.parse(readFileSync(join(here, "screens.json"), "utf8"));
-const screens = config.screens.filter((s) => (!group || s.group === group) && (ids.length === 0 || ids.includes(s.id)));
+// skipCollect の画面（PBI-27 の評価用の良い画面の写し）は計測しない
+const screens = config.screens.filter((s) => !s.skipCollect && (!group || s.group === group) && (ids.length === 0 || ids.includes(s.id)));
 if (screens.length === 0) {
   console.error("対象の画面が無い（--group / --id を確かめる）");
   process.exit(1);

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "screen": "dashboard-2",
+  "files": [
+    "calibration/screens/dashboard-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/dashboard-2"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "飾りアイコン",
+      "title": "タスク一覧のコメント数だけ絵文字 💬 を使い、他の SVG アイコンと不揃いになっている",
+      "reason": "画面内のアイコンは Octicons 風の SVG で統一されているのに、コメント数の表示だけ OS 依存の絵文字を文字に添えており、装飾的で作り込みが足りない印象を与える",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            285,
+            285
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "box / stats などの角丸 6px の枠で内容を区切っている",
+      "reason": "タスク一覧・グラフ・活動などの性質の違う情報を、細い枠線と控えめな角丸で区切る密度の高い管理画面の作りで、装飾目的のカード乱用ではなく情報整理のために妥当",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            51,
+            53
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            58,
+            60
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            184,
+            209
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            223,
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "タイポグラフィ",
+      "title": "システムフォントの組み合わせと 12〜14px 中心の小さめの文字サイズ",
+      "reason": "情報量の多いダッシュボードで、読みやすさと表示速度のためにシステムフォントを使い、サイズと太さで階層を付けている。既定値の放置ではなく目的のある選択",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            15,
+            16
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            53,
+            53
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            61,
+            63
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            77,
+            80
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-2/index.html",
+          "lines": [
+            109,
+            109
+          ]
+        }
+      ]
+    }
+  ]
+}

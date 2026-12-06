@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アカウント設定 – タスクノート</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{background:#f3f2f1}
+body{margin:0;font-family:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:19px;line-height:1.5;color:#0b0c0c;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#1d70b8;text-decoration:underline;text-underline-offset:.1em}
+a:hover{color:#003078}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid transparent}
+a:focus{background:#fd0;color:#0b0c0c;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+.skip{position:absolute;left:-999px;top:0;padding:10px 15px;background:#fd0;color:#0b0c0c;z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 15px}
+@media(min-width:641px){.wrap{padding:0 30px}}
+header{background:#0b0c0c;border-bottom:10px solid #1d70b8;color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:8px;flex-wrap:wrap;gap:8px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:24px}
+header nav a{font-size:16px;font-weight:400;margin-left:20px;text-decoration:underline}
+header a:focus{color:#0b0c0c}
+.phase{border-bottom:1px solid #b1b4b6;padding:10px 0;font-size:16px}
+.tag{display:inline-block;background:#1d70b8;color:#fff;font-weight:700;font-size:14px;letter-spacing:1px;padding:2px 8px;margin-right:10px;text-transform:uppercase}
+main{padding:20px 0 40px;background:#fff}
+.back{display:inline-block;font-size:16px;margin:10px 0 20px;padding-left:14px;position:relative}
+.back::before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;border:solid #0b0c0c;border-width:1px 0 0 1px;transform:rotate(-45deg)}
+h1{font-size:36px;line-height:1.1;margin:0 0 30px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 20px;font-weight:700}
+h3{font-size:19px;margin:0 0 10px}
+p{margin:0 0 20px}
+.layout{display:flex;gap:30px;flex-wrap:wrap}
+.side{flex:0 0 220px;font-size:16px}
+.side ul{list-style:none;margin:0;padding:0;border-top:1px solid #b1b4b6}
+.side li{border-bottom:1px solid #b1b4b6}
+.side a{display:block;padding:10px 10px 10px 15px;border-left:4px solid transparent}
+.side a[aria-current]{border-left-color:#1d70b8;font-weight:700;color:#0b0c0c;text-decoration:none}
+.content{flex:1 1 440px;min-width:0;max-width:640px}
+section{margin-bottom:40px;padding-bottom:10px}
+section+section{border-top:1px solid #b1b4b6;padding-top:30px}
+.lead{font-size:16px;color:#505a5f;margin-top:-10px}
+dl.summary{margin:0 0 30px;display:table;width:100%;border-collapse:collapse}
+dl.summary .row{display:table-row;border-bottom:1px solid #b1b4b6}
+dl.summary dt,dl.summary dd{display:table-cell;padding:10px 20px 10px 0;margin:0;vertical-align:top}
+dl.summary dt{width:30%;font-weight:700}
+dl.summary dd.act{text-align:right;padding-right:0;width:1%;white-space:nowrap}
+.group{margin-bottom:30px}
+label,legend{display:block;font-weight:400}
+label.b{font-weight:700;margin-bottom:5px}
+.hint{display:block;color:#505a5f;margin-bottom:15px;font-size:19px}
+input[type=text],input[type=email],input[type=password],select{height:40px;width:100%;padding:5px;border:2px solid #0b0c0c;border-radius:0;font:inherit;background:#fff;color:#0b0c0c}
+select{min-width:50%;width:auto}
+input:focus,select:focus{outline:3px solid #fd0;outline-offset:0;box-shadow:inset 0 0 0 2px}
+.w-20{max-width:20.5em}.w-10{max-width:11.5em}
+.err-msg{display:block;color:#d4351c;font-weight:700;margin-bottom:15px}
+.has-err{border-left:5px solid #d4351c;padding-left:15px}
+.has-err input{border-color:#d4351c}
+.has-err input:focus{border-color:#0b0c0c}
+.summaryerr{border:5px solid #d4351c;padding:20px;margin-bottom:30px}
+.summaryerr:focus{outline:3px solid #fd0}
+.summaryerr h2{font-size:24px}
+.summaryerr ul{margin:0;padding:0;list-style:none}
+.summaryerr a{color:#d4351c;font-weight:700}
+.checks .item{display:flex;align-items:flex-start;margin-bottom:10px;position:relative;min-height:40px}
+.checks input{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;opacity:0;cursor:pointer;z-index:1}
+.checks label{padding:8px 15px 5px 56px;cursor:pointer;display:block;position:relative;width:100%}
+.checks label::before{content:"";position:absolute;left:2px;top:2px;width:40px;height:40px;border:2px solid #0b0c0c;background:#fff}
+.checks label::after{content:"";position:absolute;left:12px;top:12px;width:22px;height:11px;border:solid #0b0c0c;border-width:0 0 5px 5px;transform:rotate(-45deg);opacity:0}
+.checks input:checked+label::after{opacity:1}
+.checks input:focus+label::before{outline:3px solid #fd0;outline-offset:1px;box-shadow:0 0 0 4px #0b0c0c inset;box-shadow:0 0 0 3px #fd0}
+.checks .hint{margin:0;padding:0 15px 0 56px;font-size:16px}
+.checks .item{flex-wrap:wrap}
+.btn{font:inherit;font-weight:400;display:inline-block;background:#00703c;color:#fff;border:2px solid transparent;border-radius:0;padding:8px 10px 7px;box-shadow:0 2px 0 #002d18;cursor:pointer;line-height:1.1;margin:0 15px 22px 0;text-align:center;-webkit-appearance:none}
+.btn:hover{background:#005a30}
+.btn:focus{background:#fd0;color:#0b0c0c;border-color:#fd0;box-shadow:0 2px 0 #0b0c0c;outline:3px solid transparent}
+.btn:active{top:2px;box-shadow:none;position:relative}
+.btn.sec{background:#f3f2f1;color:#0b0c0c;box-shadow:0 2px 0 #929191}
+.btn.sec:hover{background:#dbdad9}
+.btn.warn{background:#d4351c;box-shadow:0 2px 0 #55150b}
+.btn.warn:hover{background:#aa2a16}
+.btn.warn:focus{background:#fd0;color:#0b0c0c}
+.banner{border:5px solid #1d70b8;background:#1d70b8;color:#fff;margin-bottom:30px}
+.banner.ok{border-color:#00703c;background:#00703c}
+.banner h2{font-size:19px;margin:0;padding:2px 20px 2px;text-transform:uppercase;letter-spacing:.5px}
+.banner div{background:#fff;color:#0b0c0c;padding:15px 20px;font-weight:700;margin:0}
+.banner[hidden]{display:none}
+.insettext{border-left:10px solid #b1b4b6;padding:15px;margin:0 0 30px}
+details{margin-bottom:20px}
+summary{color:#1d70b8;text-decoration:underline;cursor:pointer;font-size:19px}
+summary:focus{background:#fd0;color:#0b0c0c;outline:none;box-shadow:0 -2px #fd0,0 4px #0b0c0c}
+details>div{border-left:5px solid #b1b4b6;padding:15px;margin-top:10px}
+.warntext{display:flex;gap:15px;font-weight:700;margin-bottom:20px}
+.warntext i{flex:none;width:35px;height:35px;border:3px solid #0b0c0c;border-radius:50%;text-align:center;font-style:normal;font-size:30px;line-height:29px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-bottom:30px;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid #b1b4b6;vertical-align:top}
+footer{background:#f3f2f1;border-top:1px solid #b1b4b6;padding:25px 0 20px;font-size:16px}
+footer ul{list-style:none;margin:0 0 20px;padding:0;display:flex;gap:25px;flex-wrap:wrap}
+footer small{color:#505a5f;font-size:16px}
+@media(max-width:640px){body{font-size:16px}h1{font-size:32px}.side{flex-basis:100%}dl.summary,dl.summary .row,dl.summary dt,dl.summary dd{display:block;width:100%}dl.summary dd.act{text-align:left;width:auto}dl.summary .row{padding:10px 0}dl.summary dt,dl.summary dd{padding:0 0 5px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">メインコンテンツへ移動</a>
+<header>
+  <div class="wrap">
+    <a href="#">タスクノート</a>
+    <nav aria-label="ヘッダー">
+      <a href="#">タスク</a><a href="#">プロジェクト</a><a href="#" aria-current="page">アカウント</a><a href="#">ログアウト</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="phase"><span class="tag">ベータ</span><span>これは新しいサービスです。<a href="#">ご意見をお寄せください</a>。</span></div>
+  <a class="back" href="#">タスク一覧に戻る</a>
+</div>
+<main id="main">
+<div class="wrap">
+  <h1>アカウント設定</h1>
+  <div class="layout">
+    <nav class="side" aria-label="設定の項目">
+      <ul>
+        <li><a href="#profile" aria-current="page">プロフィール</a></li>
+        <li><a href="#notify">通知</a></li>
+        <li><a href="#password">パスワード</a></li>
+        <li><a href="#sessions">ログイン履歴</a></li>
+        <li><a href="#delete">アカウントの削除</a></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <div class="banner ok" id="done" role="alert" hidden tabindex="-1">
+        <h2>完了</h2>
+        <div id="doneMsg"></div>
+      </div>
+
+      <div class="summaryerr" id="errsum" role="alert" tabindex="-1" hidden aria-labelledby="errtitle">
+        <h2 id="errtitle">問題があります</h2>
+        <ul id="errlist"></ul>
+      </div>
+
+      <section id="profile">
+        <h2>プロフィール</h2>
+        <dl class="summary" id="sum">
+          <div class="row"><dt>氏名</dt><dd id="v-name">山田 花子</dd><dd class="act"><a href="#name">変更<span class="vh" style="position:absolute;left:-999px"> 氏名</span></a></dd></div>
+          <div class="row"><dt>メールアドレス</dt><dd id="v-email">hanako.yamada@example.com</dd><dd class="act"><a href="#email">変更<span style="position:absolute;left:-999px"> メールアドレス</span></a></dd></div>
+          <div class="row"><dt>タイムゾーン</dt><dd id="v-tz">東京 (UTC+9)</dd><dd class="act"><a href="#tz">変更<span style="position:absolute;left:-999px"> タイムゾーン</span></a></dd></div>
+          <div class="row"><dt>週の開始日</dt><dd id="v-week">月曜日</dd><dd class="act"><a href="#week">変更<span style="position:absolute;left:-999px"> 週の開始日</span></a></dd></div>
+        </dl>
+
+        <form id="pf" novalidate>
+          <div class="group" id="g-name">
+            <label class="b" for="name">氏名</label>
+            <span class="err-msg" id="e-name" hidden></span>
+            <input class="w-20" id="name" name="name" type="text" autocomplete="name" value="山田 花子">
+          </div>
+          <div class="group" id="g-email">
+            <label class="b" for="email">メールアドレス</label>
+            <span class="hint" id="h-email">確認メールをこのアドレスに送ります。</span>
+            <span class="err-msg" id="e-email" hidden></span>
+            <input class="w-20" id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="h-email" value="hanako.yamada@example.com">
+          </div>
+          <div class="group">
+            <label class="b" for="tz">タイムゾーン</label>
+            <select id="tz" name="tz">
+              <option>東京 (UTC+9)</option><option>ソウル (UTC+9)</option><option>シドニー (UTC+10)</option><option>ロンドン (UTC+0)</option><option>ニューヨーク (UTC-5)</option>
+            </select>
+          </div>
+          <div class="group">
+            <label class="b" for="week">週の開始日</label>
+            <select id="week" name="week"><option>月曜日</option><option>日曜日</option></select>
+          </div>
+          <button class="btn" type="submit">変更を保存</button>
+        </form>
+      </section>
+
+      <section id="notify">
+        <h2>通知</h2>
+        <form id="nf">
+          <fieldset style="border:0;margin:0 0 30px;padding:0">
+            <legend style="font-weight:700;margin-bottom:10px">メールで受け取る通知</legend>
+            <span class="hint">受け取りたいものをすべて選んでください。</span>
+            <div class="checks">
+              <div class="item"><input id="n1" type="checkbox" checked><label for="n1">自分に割り当てられたタスク</label></div>
+              <div class="item"><input id="n2" type="checkbox" checked><label for="n2">期限の前日のお知らせ</label></div>
+              <div class="item"><input id="n3" type="checkbox" aria-describedby="n3h"><label for="n3">コメントとメンション</label><div class="hint" id="n3h">自分宛てのコメントがあったときのみ送ります。</div></div>
+              <div class="item"><input id="n4" type="checkbox"><label for="n4">週次のまとめ</label></div>
+            </div>
+          </fieldset>
+          <button class="btn" type="submit">通知設定を保存</button>
+        </form>
+      </section>
+
+      <section id="password">
+        <h2>パスワード</h2>
+        <p>最後に変更したのは 2026年9月14日です。</p>
+        <details>
+          <summary>パスワードを変更する</summary>
+          <div>
+            <form id="pw" novalidate>
+              <div class="group" id="g-cur">
+                <label class="b" for="cur">現在のパスワード</label>
+                <span class="err-msg" id="e-cur" hidden></span>
+                <input class="w-20" id="cur" type="password" autocomplete="current-password">
+              </div>
+              <div class="group" id="g-new">
+                <label class="b" for="new">新しいパスワード</label>
+                <span class="hint" id="h-new">12文字以上にしてください。</span>
+                <span class="err-msg" id="e-new" hidden></span>
+                <input class="w-20" id="new" type="password" autocomplete="new-password" aria-describedby="h-new">
+              </div>
+              <button class="btn" type="submit">パスワードを変更</button>
+            </form>
+          </div>
+        </details>
+      </section>
+
+      <section id="sessions">
+        <h2>ログイン履歴</h2>
+        <table class="tbl">
+          <caption style="position:absolute;left:-999px">直近のログイン</caption>
+          <thead><tr><th scope="col">日時</th><th scope="col">端末</th><th scope="col">場所</th></tr></thead>
+          <tbody>
+            <tr><td>2026/12/06 09:12</td><td>Chrome（Windows）</td><td>東京</td></tr>
+            <tr><td>2026/12/05 18:40</td><td>Safari（iPhone）</td><td>東京</td></tr>
+            <tr><td>2026/12/03 08:55</td><td>Chrome（Windows）</td><td>大阪</td></tr>
+          </tbody>
+        </table>
+        <button class="btn sec" type="button" id="so">ほかの端末からログアウト</button>
+      </section>
+
+      <section id="delete">
+        <h2>アカウントの削除</h2>
+        <div class="warntext"><i aria-hidden="true">!</i><div><span style="position:absolute;left:-999px">警告 </span>削除すると、タスクとプロジェクトはすべて失われ、元に戻せません。</div></div>
+        <button class="btn warn" type="button" id="del">アカウントを削除する</button>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <ul><li><a href="#">ヘルプ</a></li><li><a href="#">プライバシー</a></li><li><a href="#">利用規約</a></li><li><a href="#">お問い合わせ</a></li></ul>
+    <small>© タスクノート（架空のサービスです）</small>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var done=$('done'),errsum=$('errsum'),errlist=$('errlist');
+  function clear(){errsum.hidden=true;errlist.innerHTML='';
+    document.querySelectorAll('.err-msg').forEach(function(e){e.hidden=true});
+    document.querySelectorAll('.has-err').forEach(function(e){e.classList.remove('has-err')});
+    document.querySelectorAll('[aria-invalid]').forEach(function(e){e.removeAttribute('aria-invalid')});}
+  function fail(list){
+    list.forEach(function(x){
+      var g=$('g-'+x.id),m=$('e-'+x.id),inp=$(x.id);
+      g.classList.add('has-err');m.textContent=x.msg;m.hidden=false;inp.setAttribute('aria-invalid','true');
+      var li=document.createElement('li'),a=document.createElement('a');
+      a.href='#'+x.id;a.textContent=x.msg;li.appendChild(a);errlist.appendChild(li);
+    });
+    errsum.hidden=false;errsum.focus();
+  }
+  function ok(msg){clear();$('doneMsg').textContent=msg;done.hidden=false;done.focus();}
+  $('pf').addEventListener('submit',function(e){
+    e.preventDefault();clear();done.hidden=true;
+    var errs=[],n=$('name').value.trim(),m=$('email').value.trim();
+    if(!n)errs.push({id:'name',msg:'氏名を入力してください'});
+    if(!m)errs.push({id:'email',msg:'メールアドレスを入力してください'});
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))errs.push({id:'email',msg:'メールアドレスは「name@example.com」の形式で入力してください'});
+    if(errs.length)return fail(errs);
+    $('v-name').textContent=n;$('v-email').textContent=m;
+    $('v-tz').textContent=$('tz').value;$('v-week').textContent=$('week').value;
+    ok('プロフィールを保存しました');
+  });
+  $('nf').addEventListener('submit',function(e){e.preventDefault();done.hidden=true;ok('通知設定を保存しました');});
+  $('pw').addEventListener('submit',function(e){
+    e.preventDefault();clear();done.hidden=true;var errs=[];
+    if(!$('cur').value)errs.push({id:'cur',msg:'現在のパスワードを入力してください'});
+    if(!$('new').value)errs.push({id:'new',msg:'新しいパスワードを入力してください'});
+    else if($('new').value.length<12)errs.push({id:'new',msg:'新しいパスワードは12文字以上で入力してください'});
+    if(errs.length)return fail(errs);
+    $('pw').reset();ok('パスワードを変更しました');
+  });
+  $('so').addEventListener('click',function(){ok('ほかの端末からログアウトしました');});
+  $('del').addEventListener('click',function(){if(confirm('本当にアカウントを削除しますか？この操作は元に戻せません。'))ok('削除を受け付けました（デモのため実際には削除されません）');});
+})();
+</script>
+</body>
+</html>

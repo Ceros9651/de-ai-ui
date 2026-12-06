@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "screen": "settings-2",
+  "files": [
+    "calibration/screens/settings-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/settings-2"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "ライブラリ既定値",
+      "title": "通知のチェックボックスがブラウザ標準の見た目のままで、アクセント色（テラコッタ）と揃っていない",
+      "reason": "他の部品は独自の色で整えているのに、checkbox だけ accent-color も指定がなく初期の青系の見た目になる",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            138,
+            149
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "コントラスト",
+      "title": "ヒントや補足文が小さい文字で薄めの色（--muted）になっている",
+      "reason": "主情報と補足の階層づけが目的で、#6b645c は背景に対して十分な差があり読める",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            12,
+            12
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            50,
+            50
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            76,
+            76
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            89,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "均一な余白と中央寄せ",
+      "title": "フォーム欄や行の余白が一定で、並びが揃っている",
+      "reason": "設定フォームは項目の縦の揃いと一定の間隔が読みやすさに必要で、中央寄せもなく左揃えで目的に合う",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            51,
+            51
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            66,
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "文言",
+      "title": "「変更を保存」「パスワードを変更」などの定型的なボタン文言",
+      "reason": "設定画面では操作内容を端的に示す定型文が適切で、誇張や飾りがない",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            130,
+            130
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            164,
+            164
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-2/index.html",
+          "lines": [
+            172,
+            172
+          ]
+        }
+      ]
+    }
+  ]
+}

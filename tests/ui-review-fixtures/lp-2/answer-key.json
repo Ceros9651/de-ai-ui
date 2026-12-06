@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "screen": "lp-2",
+  "files": [
+    "calibration/screens/lp-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/lp-2"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "料金プランを3枚の枠付きカードで並べている",
+      "reason": "比較する3プランを同じ形で並べ、推奨プランだけ枠線を太くして差を付けており、情報構造に合った妥当な使い方。角丸も6pxと控えめ。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            37,
+            43
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            87,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "角丸カード",
+      "title": "機能紹介を3列の枠付きカードで並べている",
+      "reason": "並列な3機能を同格に見せる目的があり、見出し+説明の中身も具体的で、装飾過多でもない。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            33,
+            36
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            77,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "均一な余白と中央寄せ",
+      "title": "セクション間の余白が64pxで揃っている",
+      "reason": "左寄せの見出しと本文で構成され、余白の統一は読みやすさのための整理であり、機械的な中央寄せではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            22,
+            22
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            30,
+            32
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-2/index.html",
+          "lines": [
+            84,
+            86
+          ]
+        }
+      ]
+    }
+  ]
+}

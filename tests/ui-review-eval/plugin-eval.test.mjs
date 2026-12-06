@@ -11,7 +11,8 @@ const gitStatus = () => execFileSync("git", ["status", "--porcelain", "--", "plu
 
 test("assemble: 見本ごとのケースと grader を一時コピーに作り、配布するプラグインには何も書かない", () => {
   const before = gitStatus();
-  const keys = loadKeys();
+  // PBI-27 の見本が増えても、このテストは元の2見本だけで確かめる
+  const keys = loadKeys({ only: ["sample-app", "careful-app"] });
   const out = mkdtempSync(join(tmpdir(), "pe-"));
   const urls = { "sample-app": "http://localhost:1/", "careful-app": "http://localhost:2/" };
   const { pluginDir, evalsDir, cases } = assemble({ keys, urls, outDir: out });

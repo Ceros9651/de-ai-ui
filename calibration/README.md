@@ -22,7 +22,14 @@ node collect.mjs --id gov-uk --id apple
 ## 画面
 
 - 良い群（13）: GOV.UK、GOV.UK Design System、Wikipedia（記事）、MDN（記事）、Hacker News、Linear、Vercel、Stripe Docs、GitHub（nodejs/node）、Basecamp、Craigslist、Apple、Notion。前回（2026-12-01）の7サイトに6つ足した。計測日は 2026-12-06。
-- AI 群（12）: 6種類（SaaS の LP、料金、ダッシュボード、設定、ドキュメント記事、一覧）× 2モデル（Sonnet、Haiku）。デザイン指示の無い同じプロンプトで、新しいサブエージェントに生成させた。プロンプトと生成元は `ai-screens/<id>/prompt.md`。PBI-27 でも使い回す。
+- AI 群（12）: 6種類（SaaS の LP、料金、ダッシュボード、設定、ドキュメント記事、一覧）× 2モデル（Sonnet、Haiku）。デザイン指示の無い同じプロンプトで、新しいサブエージェントに生成させた。PBI-27 でも使い回す。
+
+## 画面のファイルの置き場所（PBI-27 で変更）
+
+- 画面は `screens/<種類>-<番号>/index.html`（種類: lp, pricing, dashboard, settings, docs, list。番号 1〜3）。ui-reviewer の評価でパスから群が分からないように、種類ごとに AI 群の 2 枚と PBI-27 の良い画面の写し 1 枚へ乱数で番号を振った。
+- どの番号がどの画面か（`id`・`group`）は `screens.json` の `file` だけに書く。プロンプトと生成元は `provenance/<種類>-<番号>.md`。
+- `group: "good-replica"` の 6 件は、PBI-27 で良い群のサイトにならって作らせた写し。`skipCollect: true` なので `collect.mjs` は測らず、`rates.mjs` の群にも入らない。
+- 計測値 JSON の `source.file` は、測ったときのパス（移動前の `ai-screens/<id>/index.html`）のまま。値は移動で変わらない。
 
 ## 判断の基準
 

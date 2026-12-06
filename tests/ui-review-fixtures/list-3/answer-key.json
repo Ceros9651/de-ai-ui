@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "screen": "list-3",
+  "files": [
+    "calibration/screens/list-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/list-3"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "グラデ・影",
+      "title": "記事サムネイルが中身のない6色のパステルグラデーション塗りで、カテゴリ名ラベルだけが載っている",
+      "reason": "画像の代わりに装飾的なグラデを敷いただけで、記事固有の情報がなく量産感が強い",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            165,
+            171
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            173,
+            180
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            182,
+            187
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            400,
+            402
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "角丸カード",
+      "title": "全記事を同じ角丸+枠+影の白カードにして均一グリッドに並べている",
+      "reason": "情報の重要度にかかわらずすべて同一のカード表現で、ニュース一覧の既定的な見せ方になっている",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            17,
+            18
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            142,
+            158
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            238,
+            242
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            396,
+            413
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "文言",
+      "title": "フッターが定型の「© Daily News. All rights reserved.」で、サイト名も「Daily News」と汎用的",
+      "reason": "テンプレートそのままの定型句で、この画面固有の言い回しになっていない",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            286,
+            293
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            307,
+            307
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            330,
+            332
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "均一な余白と中央寄せ",
+      "title": "ページ送りボタン列の中央寄せ",
+      "reason": "ページ番号は一覧の下で中央に置くのが一般的で、操作しやすさのための妥当な配置",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            258,
+            263
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "飾りアイコン",
+      "title": "検索欄の虫眼鏡を CSS で描いた小さな丸",
+      "reason": "入力欄であることを示す機能的な目印で、見出しに添えた飾りではない",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            105,
+            115
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            88,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "コントラスト",
+      "title": "メタ情報や抜粋に使う薄いグレー(#6b7280)",
+      "reason": "白背景に対して十分な比(約4.8:1)があり、主従を分けるための妥当な使い分け",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            12,
+            12
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            137,
+            140
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            205,
+            212
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            214,
+            222
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "均一な余白と中央寄せ",
+      "title": "検索結果ゼロ時の空状態メッセージの中央寄せ",
+      "reason": "単独の短いメッセージを点線枠内に示す場面で、中央寄せが自然",
+      "locations": [
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            246,
+            256
+          ]
+        },
+        {
+          "file": "calibration/screens/list-3/index.html",
+          "lines": [
+            325,
+            325
+          ]
+        }
+      ]
+    }
+  ]
+}

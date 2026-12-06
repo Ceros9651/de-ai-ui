@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "screen": "lp-3",
+  "files": [
+    "calibration/screens/lp-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/lp-3"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "角丸カード",
+      "title": "特徴・手順・利用者の声・料金が、同じ角丸の枠を3列で並べた同じ作りになっている",
+      "reason": "4つのセクションがすべて、枠線つきの角丸ボックスを3列に並べる見せ方で、内容による変化がない。量産されたLPの典型的な構成。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            261,
+            273
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            291,
+            303
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            337,
+            351
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            398,
+            408
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            625,
+            656
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            668,
+            684
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            695,
+            708
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            726,
+            767
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "均一な余白と中央寄せ",
+      "title": "全セクションが同じ「ラベル、中央寄せ見出し、リード文」の頭で始まり、上下の余白も一律",
+      "reason": "ピル型ラベル、中央寄せタイトル、中央寄せリードが毎セクション同じ形で繰り返される。余白も88pxで揃っていて、セクションごとの強弱がない。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            45,
+            69
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            620,
+            624
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            663,
+            667
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            691,
+            694
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            715,
+            719
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            774,
+            777
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "グラデ・影",
+      "title": "ヒーローの淡い放射グラデ、ロゴの青緑グラデ、CTAの青グラデが使われている",
+      "reason": "目的の薄い装飾的なグラデが、ヒーロー、ロゴ、CTA帯の3か所に使われている。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            118,
+            123
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            150,
+            156
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            449,
+            454
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "category": "文言",
+      "title": "「もっとシンプルに」「ひと目でわかる」「必要な機能だけ」など、どの SaaS にも当てはまる定型のコピー",
+      "reason": "見出しやリード文が一般的な SaaS の決まり文句で、この製品ならではの具体性がない。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            6,
+            7
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            571,
+            572
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            622,
+            623
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            822,
+            823
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "アニメーション",
+      "title": "スクロール時のフェードイン表示と、ホバー時の浮き上がり",
+      "reason": "動きは0.2〜0.6秒と控えめで、prefers-reduced-motion では無効になる。IntersectionObserver が使えない環境への代替もあり、配慮された実装。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            83,
+            83
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            273,
+            273
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            487,
+            502
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            919,
+            933
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "飾りアイコン",
+      "title": "料金プランの✓、FAQの＋、機能カードの 01〜06 の番号",
+      "reason": "✓ は含まれる機能の印、＋ は開閉の状態表示、番号は並び順を示す。どれも機能を持っていて、絵文字による飾りではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            274,
+            285
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            389,
+            394
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            433,
+            439
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            627,
+            627
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            782,
+            782
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "グラデ・影",
+      "title": "おすすめプラン（チーム）だけに付けた枠線と影",
+      "reason": "3プランの中で推奨を示すための強調で、他のカードには付けていないため目的がある。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            352,
+            355
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            356,
+            368
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            740,
+            741
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "角丸カード",
+      "title": "ヒーローのタスクボードのモック（列とカード）",
+      "reason": "製品の見た目を示す図で、実際のカンバン画面が角丸カードで構成されることに合っている。",
+      "locations": [
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            185,
+            240
+          ]
+        },
+        {
+          "file": "calibration/screens/lp-3/index.html",
+          "lines": [
+            580,
+            602
+          ]
+        }
+      ]
+    }
+  ]
+}

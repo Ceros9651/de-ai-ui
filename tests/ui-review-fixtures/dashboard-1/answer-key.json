@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "screen": "dashboard-1",
+  "files": [
+    "calibration/screens/dashboard-1/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/dashboard-1"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "サマリーとパネルを 4px の控えめな角丸カードで囲んでいる",
+      "reason": "角丸は 4px と小さく、影もなく枠線のみ。数値や一覧をまとめる管理画面の標準的な区切りで、目的に沿っている",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            26,
+            26
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            70,
+            73
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            77,
+            77
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            86,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "ライブラリ既定値",
+      "title": "system-ui を先頭にした OS 標準のフォント指定",
+      "reason": "日本語の業務ダッシュボードでは OS 標準フォントが読みやすく、日本語フォントも明示的に並べている。手抜きではなく妥当な選択",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            13,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "均一な余白と中央寄せ",
+      "title": "統計カードの 4 列等幅グリッドと一定の gap",
+      "reason": "同じ種類の数値を比較するため等幅で並べるのが目的に合う。主要な面は左揃えで、中央寄せの量産レイアウトではない",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            70,
+            73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "タイポグラフィ",
+      "title": "ラベル 12px・数値 26px/600 の大小差",
+      "reason": "数値を主役にする指標カードの階層づけとして必要な差で、サイズも抑制的",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-1/index.html",
+          "lines": [
+            27,
+            28
+          ]
+        }
+      ]
+    }
+  ]
+}

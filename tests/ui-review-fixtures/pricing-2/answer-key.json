@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "screen": "pricing-2",
+  "files": [
+    "calibration/screens/pricing-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/pricing-2"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "料金プランを枠付きの面で3つ並べている",
+      "reason": "プラン比較という目的に合った並べ方で、角丸も4pxと控えめで装飾過多ではない",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            25,
+            27
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            63,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "均一な余白と中央寄せ",
+      "title": "CTAボタンの文字を中央寄せにしている",
+      "reason": "幅いっぱいのボタンのラベルを中央に置くのは妥当で、本文は左寄せのまま",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            33,
+            34
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            69,
+            69
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            78,
+            78
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            86,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "ライブラリ既定値",
+      "title": "システム標準の日本語フォントを使っている",
+      "reason": "日本語UIで読みやすさのために選ばれた標準フォント指定で、手抜きではない",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-2/index.html",
+          "lines": [
+            13,
+            13
+          ]
+        }
+      ]
+    }
+  ]
+}

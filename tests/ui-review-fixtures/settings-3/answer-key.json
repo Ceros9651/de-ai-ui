@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "screen": "settings-3",
+  "files": [
+    "calibration/screens/settings-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/settings-3"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "飾りアイコン",
+      "title": "削除警告の「!」円形アイコン",
+      "reason": "取り返しのつかない操作への警告を示す機能的な記号で、装飾ではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            93,
+            94
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            234,
+            234
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "グラデ・影",
+      "title": "ボタン下端の単色ソリッド影",
+      "reason": "ぼかしのない影でボタンの押下面を表す操作の手がかりで、装飾目的ではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            74,
+            82
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            173,
+            173
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            190,
+            190
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            212,
+            212
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            229,
+            229
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-3/index.html",
+          "lines": [
+            235,
+            235
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "screen": "pricing-1",
+  "files": [
+    "calibration/screens/pricing-1/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/pricing-1"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "グラデ・影",
+      "title": "CTA バナーとロゴマークに indigo から sky へのグラデーションを使っている",
+      "reason": "紫青系の斜めグラデーションは量産された画面で典型的な装飾で、CTA の塗りにもロゴにも意味のある根拠なく使われている。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            69,
+            69
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            382,
+            389
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            686,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "角丸カード",
+      "title": "プラン・比較表・FAQ のすべてを同じ角丸の白カードに入れて並べている",
+      "reason": "radius 12px と薄い影を共通の変数にして、プランカード、表、FAQ の各項目を同じ角丸の枠に入れており、内容による区別がなく均質。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            19,
+            20
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            199,
+            208
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            296,
+            302
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            344,
+            349
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            479,
+            537
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            546,
+            546
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            632,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "コントラスト",
+      "title": "比較表の「—」（利用不可）が薄いグレーで背景との差が小さい",
+      "reason": "#aab1c0 を白背景に置くと約 2.2:1 で、文字として読むには差が足りない。意味のある情報（その機能が使えないこと）が読み取りにくい。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            334,
+            334
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            583,
+            611
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "category": "コントラスト",
+      "title": "「2か月分お得」バッジが淡い緑地に緑の小さい文字で差が小さい",
+      "reason": "#059669 を #d1fae5 の上に 0.72rem で置いており、約 3.3:1 前後で小さい文字には足りない。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            178,
+            185
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            469,
+            469
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "category": "文言",
+      "title": "見出し・バッジ・CTA の文言が一般的な SaaS の定型句になっている",
+      "reason": "「シンプルな料金体系」「人気No.1」「まずは無料で試してみませんか？」など、どの製品にも当てはまる言い回しで、TaskFlow 固有の内容がない。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            461,
+            462
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            500,
+            500
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            687,
+            688
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "飾りアイコン",
+      "title": "機能リストの先頭のチェック記号と、比較表の ✓",
+      "reason": "各機能が含まれるか否かを示す記号で、装飾ではなく情報の伝達に使っている（除外項目は別記号に切り替えている）。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            268,
+            280
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            333,
+            334
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            488,
+            536
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            572,
+            611
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "角丸カード",
+      "title": "人気プランだけ太い枠線とバッジで強調している",
+      "reason": "推奨プランを他と区別する目的のある強調で、プラン比較の判断を助けている。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            209,
+            224
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            499,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "均一な余白と中央寄せ",
+      "title": "比較表の値セルの中央寄せ（先頭列のみ左寄せ）",
+      "reason": "短い記号や値を列ごとに比べる表なので中央寄せが妥当で、ラベル列は左寄せにして使い分けている。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            309,
+            318
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            558,
+            619
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "タイポグラフィ",
+      "title": "価格だけを大きく太くしている",
+      "reason": "料金プランの比較で最も重要な数字を目立たせる階層付けで、目的がある。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            240,
+            248
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            482,
+            485
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            503,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "category": "アニメーション",
+      "title": "FAQ の + アイコンの回転と、ボタンの短い色の遷移、reduced-motion への配慮",
+      "reason": "開閉状態の変化を伝える短い動きで、0.15〜0.2 秒と控えめ。動きを減らす設定にも対応している。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            97,
+            97
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            366,
+            372
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-1/index.html",
+          "lines": [
+            433,
+            436
+          ]
+        }
+      ]
+    }
+  ]
+}
