@@ -27,6 +27,6 @@
 
 ## 5. 【ユーザー】変更後の測定と記録
 
-- [ ] 5.1 （ユーザーが実行。費用がかかる）Claude Code を再起動し、3.1 と同じ見本・同じ固定日時で `/ui-review home` → 推奨案で起票 → `/ui-review --verify <change名>` を通しで実行する。review の `ui-reviewer` のトークン数・ツール呼び出し回数・時間、指摘の件数、起票と `--verify` まで通ったかを控える。実行中のブラウザ操作に撮影用スクリプトの本文が出ていないかも見る。実装担当はこのタスクにチェックを付けない
-- [ ] 5.2 3.1 と 5.1 の成果物を比べて `evaluation.md` に記録する: `node plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs diff` で計測の差分が無いこと、注入前の信号と崩れ判定の結果に食い違いがないこと、Before 画像に日付・フォント・動きの差が無いこと、review の消費の前後と差、起票と `--verify` まで通ったこと。差や失敗があれば原因を書いて利用者に報告する
-- [ ] 5.3 測定で作られた change（`ui-refine-home` など）と退避した成果物を削除し、コミットに含めないことを `git status` で確認する
+- [x] 5.1 （費用がかかる。利用者の判断で review のみとする）Claude Code を再起動し、3.1 と同じ見本・同じ固定日時で `ui-reviewer` を `mode: review` で実行し、home の review の分析まで行う。`ui-reviewer` のトークン数・ツール呼び出し回数・時間、指摘の件数を控える。起票と `--verify` は行わない（利用者の判断。`evaluation.md` の「未確認」に記録する）
+- [x] 5.2 3.1 と 5.1 の成果物を比べて `evaluation.md` に記録する: `node plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs diff` で計測の差分が無いこと、注入前の信号と崩れ判定の結果に食い違いがないこと、Before 画像に日付・フォント・動きの差が無いこと、review の消費の前後と差。起票と `--verify` は 5.1 で行わないので対象外。差や失敗があれば原因を書いて利用者に報告する
+- [x] 5.3 退避した成果物と `.ui-review-tmp/` を削除し、コミットに含めないことを `git status` で確認する（起票を行わないので、削除する change は無い）
