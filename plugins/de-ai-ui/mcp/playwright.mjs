@@ -41,8 +41,12 @@ const initScript = join(workDir, "ui-review-init.js");
 writeFileSync(initScript, buildUiReviewInitScript(fixtures, iso));
 process.on("exit", () => rmSync(workDir, { recursive: true, force: true }));
 
+// スクショの filename を「プロジェクト直下基準」とする ui-reviewer.md の前提はこのバージョンで確認済み。
+// 更新するときは README の「Playwright MCP のバージョンを更新する」の手順で確認する。
+const PLAYWRIGHT_MCP_VERSION = "0.0.86";
+
 const args = [
-  "@playwright/mcp@latest",
+  `@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}`,
   "--isolated",
   "--output-dir", join(projectDir, ".ui-review-tmp"),
   "--init-script", initScript,
