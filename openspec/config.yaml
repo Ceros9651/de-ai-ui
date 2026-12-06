@@ -18,3 +18,8 @@ schema: spec-driven
 #       - Always include a "Non-goals" section
 #     tasks:
 #       - Break tasks into chunks of max 2 hours
+
+rules:
+  tasks:
+    - "確認は `node --test`・`claude plugin validate`・途中で打ち切る小さな確認（関数を1回呼ぶ、1幅だけ撮るなど）を基本にする。"
+    - "`/ui-review` の通しの実行（review → 起票 → `--verify`）をエージェントのタスクにしない（AI クレジットの消費が大きい）。必要なら【ユーザー】と明記したユーザー実行のタスクにするか、実行前に費用の目安を伝えて承認を得ると書いたタスクにする。"

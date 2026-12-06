@@ -62,6 +62,8 @@ claude plugin marketplace update de-ai-ui
 claude plugin update de-ai-ui@de-ai-ui --scope project
 ```
 
+After updating the plugin, restart Claude Code. The capture helper functions (`window.__uiReview`) are loaded at startup, so without a restart the old ones keep running. If you start a capture without restarting, the capture stops and asks you to restart.
+
 Optionally, make new screens follow the same rules by adding this to `CLAUDE.md`:
 
 ```markdown
@@ -143,7 +145,7 @@ Before choosing fixes or filing a change plan, run `/de-ai-ui:grill-me` to work 
 plugins/de-ai-ui/                    The distributed plugin (only this is copied to users)
   .claude-plugin/plugin.json
   .mcp.json                          Playwright MCP for screenshots
-  mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md and freezes the clock; parsing is in clock.mjs)
+  mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md, freezes the clock, and loads the capture helper window.__uiReview; assembly is in clock.mjs)
   agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
     SKILL.md                         The /de-ai-ui:ui-review workflow (setup, consultation, filing, verification)
@@ -171,7 +173,7 @@ plugins/de-ai-ui/                    The distributed plugin (only this is copied
 
 - Subagents cannot ask the user questions, so analysis (`ui-reviewer`) and consultation (AskUserQuestion in the main conversation) are separated.
 - Issues are grouped by root cause, and the fixes for one cause are offered as a single either-or question. Contradictions between fixes for different causes are checked in the main conversation after all answers are collected and before filing (nothing is filed while a contradiction remains).
-- `ui-reviewer` challenges its own issues before submitting them and keeps the ones that did not survive in the report as "dropped issues" (落とした指摘) with reasons (the questions and the drop rule are in the "反証" section of [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md)). The effect is checked against a sample with deliberate AI-looking UI (`tests/ui-review-fixtures/sample-app/`) and a carefully built evaluation sample (`tests/ui-review-fixtures/careful-app/`; its README lists the elements that look suspicious but are legitimate).
+- `ui-reviewer` challenges its own issues before submitting them and keeps the ones that did not survive in the report as "dropped issues" (落とした指摘) with reasons (the questions and the drop rule are in the "反証" section of [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md)). The effect is checked against a lightweight sample with just two deliberately AI-looking traits (`tests/ui-review-fixtures/sample-app/`) and a carefully built evaluation sample (`tests/ui-review-fixtures/careful-app/`; its README lists the elements that look suspicious but are legitimate).
 - Each review captures the main viewport twice and checks pixel-for-pixel that the two captures match. If they do not match, changes within that area are not used as grounds for issues. The stabilization (fonts, animations, date) exists to prevent false Before/After differences.
 - There is no cap on the number of issues. A single review consults you on all of them, and the adopted fixes go into one change (nothing is deferred to a later review). When 8 or more fixes are adopted and they include both shared-level fixes (theme, tokens, shared components) and screen-specific ones, you are asked before filing whether to split them into two changes or keep one. If split, the shared-level change is implemented and verified first, and the screen-specific change comes after it.
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases. When a fix names an app as its reference, it always cites a source that describes the technique (`references.md`, or a URL whose text was checked during the review). Techniques that no source backs up are written as "一般的な手法（出典なし）" (a common technique, no source) without an app name.

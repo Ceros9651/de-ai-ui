@@ -62,6 +62,8 @@ claude plugin marketplace update de-ai-ui
 claude plugin update de-ai-ui@de-ai-ui --scope project
 ```
 
+プラグインを更新したあとは、Claude Code を再起動してください。撮影用の関数（`window.__uiReview`）は起動時に読み込むため、再起動しないと古いものが動きます。再起動しないまま撮影を始めると、撮影は止まり、再起動を案内します。
+
 新しい画面を作るときにも方針を守らせたい場合は、`CLAUDE.md` に追記します。
 
 ```markdown
@@ -143,7 +145,7 @@ Tailwind や shadcn では、同じクラスが共通コンポーネントにも
 plugins/de-ai-ui/                    配布するプラグイン（利用者にコピーされるのはここだけ）
   .claude-plugin/plugin.json
   .mcp.json                          撮影用の Playwright MCP
-  mcp/playwright.mjs                 起動スクリプト（.ui-review/project.md の固定日時を読んで時計を止める。読み取りは clock.mjs）
+  mcp/playwright.mjs                 起動スクリプト（.ui-review/project.md の固定日時を読んで時計を止め、撮影用の関数 window.__uiReview を読み込む。組み立ては clock.mjs）
   agents/ui-reviewer.md              分析担当のサブエージェント（コード読解・スクショ・計測・案作成。編集しない）
   skills/ui-review/
     SKILL.md                         /de-ai-ui:ui-review の流れ（設定・相談・起票・検証）
@@ -171,7 +173,7 @@ plugins/de-ai-ui/                    配布するプラグイン（利用者に�
 
 - サブエージェントはユーザーに直接質問できないため、分析（`ui-reviewer`）と相談（メインの会話の AskUserQuestion）を分けています。
 - 指摘は根本原因ごとにまとめ、1つの原因に対する案は1問の択一で出します。原因の違う案どうしの矛盾は、全回答を集めたあと起票の前にメインの会話で確認します（矛盾が残ったままでは起票しません）。
-- 指摘は提出前に `ui-reviewer` 自身が反証し、反証に耐えなかったものを「落とした指摘」としてレポートに理由付きで残します（問いと落とす基準は [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md) の「反証」）。効果は、AIっぽさをわざと入れた見本（`tests/ui-review-fixtures/sample-app/`）と、丁寧に作った評価用見本（`tests/ui-review-fixtures/careful-app/`。紛らわしいが正当な要素の一覧は同ディレクトリの README）で確かめています。
+- 指摘は提出前に `ui-reviewer` 自身が反証し、反証に耐えなかったものを「落とした指摘」としてレポートに理由付きで残します（問いと落とす基準は [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md) の「反証」）。効果は、AIっぽさを2つだけ入れた軽量版の見本（`tests/ui-review-fixtures/sample-app/`）と、丁寧に作った評価用見本（`tests/ui-review-fixtures/careful-app/`。紛らわしいが正当な要素の一覧は同ディレクトリの README）で確かめています。
 - 撮影は、同じ画面を続けて2回撮って画素が一致することを毎回確かめます。一致しなければ、その範囲の変化は指摘の根拠に使いません。撮影の安定化（フォント・アニメーション・日付）は、Before と After の偽の差分を防ぐためのものです。
 - 指摘の件数に上限はありません。1回のレビューで全件を相談し、採用したものは1つの change でまとめて直します（次回に先送りしません）。採用が8件以上で、共通部品・トークン・テーマの案と画面固有の案の両方があるときは、起票の前に「2つの change に分ける／1つにまとめる」を聞きます。分けた場合は、共通層の change を先に実装・verify し、画面固有の change はその後に行います。
 - 参考にするのは実在するアプリだけです。テンプレート配布サイト、コンセプト作品、AI生成のショーケースは参考にしません。案の参考にアプリ名を出すときは、その手法が書かれた出典（`references.md` か、レビュー中に本文を確かめた URL）を必ず添えます。出典で裏付けられない手法は、アプリ名を出さず「一般的な手法（出典なし）」と書きます。
