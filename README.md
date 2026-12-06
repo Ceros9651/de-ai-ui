@@ -138,6 +138,17 @@ Tailwind や shadcn では、同じクラスが共通コンポーネントにも
 - 本体の `grilling` スキルは、`/de-ai-ui:grill-me` を使わなくても "grill" 系の依頼で自動で起動することがあります（上流の設定のまま）。
 - `/de-ai-ui:grill-me` は、あなたが同じ名前のスキルを持っていても、このプラグインの `grilling` を呼びます。
 
+## Playwright MCP のバージョンを更新する
+
+同梱の撮影用 Playwright MCP（`@playwright/mcp`）は、動作確認済みのバージョンに固定しています（現在 0.0.86）。`@latest` にしないのは、`ui-reviewer.md` が前提にしている「`browser_take_screenshot` の `filename` はプロジェクト直下からの相対パスで、`.ui-review-tmp/` に保存される」という挙動がバージョン依存で、更新で黙って壊れうるためです。
+
+バージョンは [`plugins/de-ai-ui/mcp/playwright.mjs`](plugins/de-ai-ui/mcp/playwright.mjs) の `PLAYWRIGHT_MCP_VERSION` の1か所だけです。上げるときは次の順で確認します。
+
+1. `PLAYWRIGHT_MCP_VERSION` を新しいバージョンに書き換える。
+2. 適当なディレクトリで `node plugins/de-ai-ui/mcp/playwright.mjs <そのディレクトリ>` を起動し、MCP クライアントから `browser_take_screenshot` を `filename: ".ui-review-tmp/check.png"` で1枚撮る。
+3. そのディレクトリ直下の `.ui-review-tmp/check.png` にファイルができていることを確認する（フルの `/ui-review` を走らせる必要はありません）。
+4. 別の場所にできる、または失敗する場合は、`plugins/de-ai-ui/agents/ui-reviewer.md` の「スクショの保存」の前提を見直してから上げる。
+
 ## 構成
 
 ```

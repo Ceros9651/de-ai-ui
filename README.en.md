@@ -138,6 +138,17 @@ Before choosing fixes or filing a change plan, run `/de-ai-ui:grill-me` to work 
 - The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/de-ai-ui:grill-me` (as configured upstream).
 - `/de-ai-ui:grill-me` calls this plugin's `grilling` even if you have a skill with the same name.
 
+## Updating the Playwright MCP version
+
+The bundled Playwright MCP for screenshots (`@playwright/mcp`) is pinned to a version that has been checked to work (currently 0.0.86). It is not `@latest` because `ui-reviewer.md` relies on behavior that depends on the version: the `filename` of `browser_take_screenshot` is a path relative to the project root, and the file is saved under `.ui-review-tmp/`. An update could break that silently.
+
+The version lives in one place, `PLAYWRIGHT_MCP_VERSION` in [`plugins/de-ai-ui/mcp/playwright.mjs`](plugins/de-ai-ui/mcp/playwright.mjs). To bump it, check in this order:
+
+1. Change `PLAYWRIGHT_MCP_VERSION` to the new version.
+2. In any directory, start `node plugins/de-ai-ui/mcp/playwright.mjs <that directory>` and, from an MCP client, take one screenshot with `browser_take_screenshot` and `filename: ".ui-review-tmp/check.png"`.
+3. Confirm that `.ui-review-tmp/check.png` exists directly under that directory (you do not need to run a full `/ui-review`).
+4. If it lands somewhere else or fails, revisit the screenshot-saving assumption in `plugins/de-ai-ui/agents/ui-reviewer.md` before bumping.
+
 ## Layout
 
 ```
