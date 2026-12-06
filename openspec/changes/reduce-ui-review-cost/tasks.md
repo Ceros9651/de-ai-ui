@@ -6,14 +6,14 @@
 
 ## 2. B: 確認用の見本を軽量版にする
 
-- [x] 2.1 `tests/ui-review-fixtures/sample-app/index.html` と `styles.css` を軽量版に書き換える: 兆候は先頭の結論エリアの紫青のグラデーション背景と、全体の均一な余白・中央寄せの2つだけ。ほかは `careful-app` と同じ丁寧な組み方（カードなし・絵文字なし・コントラストは基準以上・アニメーションなし）。「今月（<n>月）」の見出しと集計の script は残す（design B）。`node --test "tests/ui-review-metrics/*.test.mjs"` が通る（`serve-source-attr.test.mjs` の「属性の数が20を超える」を含む）ことを確認する
+- [x] 2.1 `tests/ui-review-fixtures/sample-app/index.html` と `styles.css` を軽量版に書き換える: 兆候は先頭の結論エリアの紫青のグラデーション背景と、全体の中央寄せの2つだけ（余白は段階を付ける）。ほかは `careful-app` と同じ丁寧な組み方（カードなし・絵文字なし・コントラストは基準以上・アニメーションなし）。「今月（<n>月）」の見出しと集計の script は残す（design B）。`node --test "tests/ui-review-metrics/*.test.mjs"` が通る（`serve-source-attr.test.mjs` の「属性の数が20を超える」を含む）ことを確認する
 - [x] 2.2 `node tests/ui-review-fixtures/sample-app/serve.mjs 5173 --source-attr` で起動し、`curl` で 200 が返り、配信された HTML に `data-insp-path` が付くことを確かめる（ブラウザでの撮影はしない）
 - [x] 2.3 `.ui-review/project.md` の冒頭の説明と「アプリの概要」「技術スタック」（兆候の列挙・トークン・アイコン）を軽量版に合わせ、`README.md`・`README.en.md` の見本の説明（指摘の件数や兆候の列挙があれば）も直す。日英で内容が一致することを読み比べて確認する
 
 ## 3. 【ユーザー】変更前の測定
 
-- [ ] 3.1 （ユーザーが実行。費用がかかる）C を入れる前の状態で Claude Code を再起動し、軽量版の home で `/ui-review home` → 推奨案で起票 → `/ui-review --verify <change名>` を通しで実行する。CLI 表示の費用（取れればトークン数）、指摘の件数、相談の回数を控え、`.ui-review-tmp/` の計測 JSON・breakage の出力・Before 画像と、起票された change の `screenshots/` を比較用に退避する。実装担当はこのタスクにチェックを付けない
-- [ ] 3.2 3.1 の結果を `openspec/changes/reduce-ui-review-cost/evaluation.md` に記録する（費用・指摘の件数・相談の回数・起票と `--verify` まで通ったか。参考に PBI-18 の通しの確認の約1.9ドル・起票前に停止も書く）。指摘が3件以上、または起票・verify まで通らなかった場合は、出た指摘と原因を書いて利用者に報告し、見本の修正と再測定の要否を決めてもらう（design B）
+- [ ] 3.1 （ユーザーが実行。費用がかかる）C を入れる前の状態で、新しいセッションから軽量版の home の `/ui-review home` を実行し（参考リスト初期化は飛ばす）、`ui-reviewer` のレポートが返ったところで止める（相談・起票・`--verify` はしない）。`ui-reviewer` のトークン数・ツール呼び出し回数・時間、指摘の件数と案の数を控え、`.ui-review-tmp/` を比較用にリポジトリの外へ退避する。実装担当はこのタスクにチェックを付けない
+- [ ] 3.2 3.1 の結果を `openspec/changes/reduce-ui-review-cost/evaluation.md` に記録する（消費・指摘の件数と案の数）。指摘が3件以上なら、出た指摘と原因を書いて利用者に報告し、見本の修正と再測定の要否を決めてもらう（design B）
 
 ## 4. C: 撮影用の固定関数を起動時に読み込む
 
@@ -27,6 +27,6 @@
 
 ## 5. 【ユーザー】変更後の測定と記録
 
-- [ ] 5.1 （ユーザーが実行。費用がかかる）Claude Code を再起動し、3.1 と同じ見本・同じ固定日時・同じ選択で `/ui-review home` → 起票 → `/ui-review --verify <change名>` を通しで実行し、CLI 表示の費用（取れればトークン数）、指摘の件数、相談の回数を控える。実行中のブラウザ操作に撮影用スクリプトの本文が出ていないかも見ておく。実装担当はこのタスクにチェックを付けない
-- [ ] 5.2 3.1 と 5.1 の成果物を比べて `evaluation.md` に記録する: `node plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs diff` で計測の差分が無いこと、breakage の出力が同じこと、Before 画像に日付・フォント・動きの差が無いこと、費用の前後と差。差があれば原因を書いて利用者に報告する
+- [ ] 5.1 （ユーザーが実行。費用がかかる）Claude Code を再起動し、3.1 と同じ見本・同じ固定日時で `/ui-review home` → 推奨案で起票 → `/ui-review --verify <change名>` を通しで実行する。review の `ui-reviewer` のトークン数・ツール呼び出し回数・時間、指摘の件数、起票と `--verify` まで通ったかを控える。実行中のブラウザ操作に撮影用スクリプトの本文が出ていないかも見る。実装担当はこのタスクにチェックを付けない
+- [ ] 5.2 3.1 と 5.1 の成果物を比べて `evaluation.md` に記録する: `node plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs diff` で計測の差分が無いこと、注入前の信号と崩れ判定の結果に食い違いがないこと、Before 画像に日付・フォント・動きの差が無いこと、review の消費の前後と差、起票と `--verify` まで通ったこと。差や失敗があれば原因を書いて利用者に報告する
 - [ ] 5.3 測定で作られた change（`ui-refine-home` など）と退避した成果物を削除し、コミットに含めないことを `git status` で確認する

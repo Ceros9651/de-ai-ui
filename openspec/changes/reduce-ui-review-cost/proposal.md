@@ -7,9 +7,9 @@
 ## What Changes
 
 - **A. 通しの確認を標準にしない**: `openspec/config.yaml` の `rules.tasks` に、確認は `node --test`・`claude plugin validate`・途中で打ち切る小さな確認を基本とし、`/ui-review` の通しの実行は「費用を伝えて承認を得た場合」か「ユーザーが実行するタスク」にする、というルールを加える。
-- **B. 確認用の見本を軽量版にする**: `tests/ui-review-fixtures/sample-app/` を同じ場所で、指摘が1〜2件（紫青のグラデーション、均一な余白と中央寄せ）だけ出る小さな画面に書き換える。月の見出し（日付固定の確認用）とソース位置の属性付与は残す。配信用の `serve.mjs`・フォント・丁寧版の見本（`careful-app/`）・ビューポート（2幅）は変えない。指摘約14件の旧見本は削除する（評価の経緯は archive の記録に残る）。
+- **B. 確認用の見本を軽量版にする**: `tests/ui-review-fixtures/sample-app/` を同じ場所で、指摘が1〜2件（紫青のグラデーション、一律の中央寄せ）だけ出る小さな画面に書き換える。月の見出し（日付固定の確認用）とソース位置の属性付与は残す。配信用の `serve.mjs`・フォント・丁寧版の見本（`careful-app/`）・ビューポート（2幅）は変えない。指摘約14件の旧見本は削除する（評価の経緯は archive の記録に残る）。
 - **C. 撮影用スクリプトを AI が書き出さない**: プラグインの Playwright 起動スクリプト（`mcp/playwright.mjs`）が作る init script に、安定化・計測・プレビュー注入・ソース位置の読み取りの関数を入れ、ページに `window.__uiReview` として事前に定義する。`ui-reviewer` は `() => window.__uiReview.measure()` のような短い呼び出しだけを書く。関数が無ければ撮影を止め、Claude Code（MCP）の再起動を案内する。全文を渡す手順は指示ファイルから消す。`fixtures/*.js` は唯一の原本として残す。
-- **測定と記録**: 軽量版の見本で、C を入れる前と後に利用者が `/ui-review` を通しで実行し（review → 起票 → `--verify`）、CLI 表示の費用を change の `evaluation.md` に記録する。計測 JSON の差分・崩れ判定の出力・画像を前後で比べ、結果が変わらないことも記録する。
+- **測定と記録**: 軽量版の見本で、利用者が C を入れる前は review の分析まで、入れた後は通し（review → 起票 → `--verify`）で実行し、review の消費（`ui-reviewer` のトークン数など）の前後を change の `evaluation.md` に記録する。計測 JSON の差分・崩れ判定の出力・画像を前後で比べ、結果が変わらないことも記録する。
 
 ## Capabilities
 

@@ -11,22 +11,22 @@
     <section class="summary" data-test="summary">
       <h1 id="month-label">今月</h1>
       <p class="label">予算の残り</p>
-      <p class="remaining" data-test="remaining">¥21,600</p>
-      <p class="sub" id="days-left">月末まであと 9 日</p>
+      <p class="remaining" data-test="remaining" id="remaining">¥94,400</p>
+      <p class="sub" id="days-left">月末まであと 16 日</p>
     </section>
 
     <section class="block" data-test="figures">
       <h2>今月の支出</h2>
-      <p class="figure" id="month-sum">¥128,400</p>
-      <p class="sub">予算 ¥150,000・先月より 4% 少ない</p>
+      <p class="figure" id="month-sum">¥55,600</p>
+      <p class="sub">予算 ¥150,000</p>
     </section>
 
     <section class="block" data-test="history">
       <h2>最近の明細</h2>
       <ul class="rows">
-        <li><span class="name">ラーメン一蘭 渋谷スクランブルスクエア店<span class="meta">12/01・食費</span></span><span class="amount">¥1,280</span></li>
-        <li><span class="name">定期券<span class="meta">11/30・交通</span></span><span class="amount">¥8,700</span></li>
-        <li><span class="name">映画<span class="meta">11/28・娯楽</span></span><span class="amount">¥1,900</span></li>
+        <li><span class="name">ラーメン一蘭 渋谷スクランブルスクエア店<span class="meta">1/14・食費</span></span><span class="amount">¥3,200</span></li>
+        <li><span class="name">定期券<span class="meta">1/12・交通</span></span><span class="amount">¥9,800</span></li>
+        <li><span class="name">家賃<span class="meta">1/3・住居</span></span><span class="amount">¥42,600</span></li>
       </ul>
     </section>
 
@@ -56,6 +56,7 @@
       var lastDay = new Date(y, m + 1, 0).getDate();
       document.getElementById("month-label").textContent = "今月（" + (m + 1) + "月）";
       document.getElementById("month-sum").textContent = "¥" + sum.toLocaleString("en-US");
+      document.getElementById("remaining").textContent = "¥" + (150000 - sum).toLocaleString("en-US");
       document.getElementById("days-left").textContent = "月末まであと " + (lastDay - now.getDate()) + " 日";
     })();
   </script>
