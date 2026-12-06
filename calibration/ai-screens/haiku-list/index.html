@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース一覧</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --border: #e3e6eb;
+    --accent: #2563eb;
+    --accent-soft: #e8efff;
+    --tag-bg: #eef1f5;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  header.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  nav.categories {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  nav.categories button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  nav.categories button:hover { background: var(--tag-bg); color: var(--text); }
+
+  nav.categories button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .search {
+    margin-left: auto;
+    position: relative;
+  }
+
+  .search input {
+    width: 240px;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+
+  .search input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .search::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    transform: translateY(-60%);
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .page-head h1 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .result-count {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.1);
+  }
+
+  .thumb {
+    height: 150px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .thumb .label {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .thumb.c-tech     { background: linear-gradient(135deg, #7c9cf5, #4f6fd8); }
+  .thumb.c-business { background: linear-gradient(135deg, #f7b98b, #e67e4c); }
+  .thumb.c-world    { background: linear-gradient(135deg, #8fd3b6, #3fa37c); }
+  .thumb.c-sports   { background: linear-gradient(135deg, #f5a3b5, #d9587a); }
+  .thumb.c-culture  { background: linear-gradient(135deg, #c3a8f0, #8a62d6); }
+  .thumb.c-science  { background: linear-gradient(135deg, #9fd7ea, #3a9bc1); }
+
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-body h2 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .featured .card-body h2 { font-size: 20px; }
+
+  .excerpt {
+    color: var(--muted);
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--text);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .list-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .article-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .article-list .card-body h2 { font-size: 16px; }
+
+  .empty {
+    display: none;
+    text-align: center;
+    padding: 48px 0;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+
+  .empty.show { display: block; }
+
+  .pagination {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .pagination button {
+    min-width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .pagination button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pagination button[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .pagination button:disabled { opacity: 0.4; cursor: default; }
+
+  footer.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  @media (max-width: 800px) {
+    .featured { grid-template-columns: 1fr; }
+    .article-list { grid-template-columns: 1fr; }
+    .search { margin-left: 0; width: 100%; }
+    .search input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Daily News</div>
+    <nav class="categories" id="categories" aria-label="カテゴリ"></nav>
+    <div class="search">
+      <input type="search" id="search" placeholder="記事を検索" aria-label="記事を検索">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="featured" id="featured" aria-label="注目記事"></section>
+
+  <div class="page-head">
+    <h1 id="list-heading">新着記事</h1>
+    <span class="result-count" id="result-count"></span>
+  </div>
+
+  <section class="article-list" id="article-list" aria-live="polite"></section>
+
+  <div class="empty" id="empty">該当する記事が見つかりませんでした。</div>
+
+  <nav class="pagination" id="pagination" aria-label="ページ送り"></nav>
+</main>
+
+<footer class="site-footer">
+  &copy; Daily News. All rights reserved.
+</footer>
+
+<script>
+(function () {
+  var CATEGORIES = [
+    { key: "all", label: "すべて" },
+    { key: "world", label: "国際" },
+    { key: "business", label: "経済" },
+    { key: "tech", label: "テクノロジー" },
+    { key: "science", label: "科学" },
+    { key: "sports", label: "スポーツ" },
+    { key: "culture", label: "カルチャー" }
+  ];
+
+  var CATEGORY_LABEL = {};
+  CATEGORIES.forEach(function (c) { CATEGORY_LABEL[c.key] = c.label; });
+
+  var ARTICLES = [
+    { id: 1, category: "tech", title: "国内企業が生成 AI の社内導入を加速、業務効率化の成果が相次ぐ", excerpt: "複数の大手企業が社内向けの生成 AI 基盤を整備し、文書作成や問い合わせ対応での時間短縮効果を公表した。一方でデータ管理の課題も指摘されている。", source: "テック総合", date: "2026-12-05", minutes: 6 },
+    { id: 2, category: "business", title: "日銀が金融政策の据え置きを決定、物価動向を注視する方針を示す", excerpt: "金融政策決定会合では現行の政策維持が全会一致で決まった。今後の賃金と物価の動きを慎重に見極める姿勢を強調した。", source: "経済ニュース", date: "2026-12-05", minutes: 4 },
+    { id: 3, category: "world", title: "欧州各国が気候変動対策の新たな枠組みで合意、産業への影響が焦点に", excerpt: "排出量の削減目標と支援策をめぐり長時間の協議を経て合意に至った。産業界からは負担増への懸念の声も上がっている。", source: "国際報道", date: "2026-12-04", minutes: 7 },
+    { id: 4, category: "science", title: "深海で新種の発光生物を複数確認、研究チームが発表", excerpt: "無人探査機による観測で、これまで知られていなかった発光パターンを持つ生物が見つかった。生態系での役割を解明する研究が進む。", source: "サイエンスラボ", date: "2026-12-04", minutes: 5 },
+    { id: 5, category: "sports", title: "冬季大会の代表選考が終了、若手選手の起用が注目を集める", excerpt: "選考会の結果、十八歳以下の選手が複数選ばれた。監督は世代交代を進める方針を明らかにした。", source: "スポーツ速報", date: "2026-12-03", minutes: 3 },
+    { id: 6, category: "culture", title: "地方美術館の企画展が来場者数で過去最高を記録", excerpt: "地域の作家を紹介する企画展が好評を博し、会期を延長することになった。関連イベントの参加者も増えている。", source: "カルチャー通信", date: "2026-12-03", minutes: 4 },
+    { id: 7, category: "tech", title: "オープンソースのデータベースが大規模アップデート、性能と安全性を改善", excerpt: "新バージョンではクエリの最適化とアクセス制御の強化が中心的に取り入れられた。移行手順のガイドも公開されている。", source: "開発者ニュース", date: "2026-12-02", minutes: 5 },
+    { id: 8, category: "business", title: "中小企業向けの省エネ補助金、申請受付を来年一月まで延長", excerpt: "設備更新を検討する事業者からの要望を受け、申請期間が延長された。対象となる設備や補助率も一部見直された。", source: "経済ニュース", date: "2026-12-02", minutes: 3 },
+    { id: 9, category: "world", title: "アジア諸国の首脳会議が開催、域内の物流網整備で一致", excerpt: "会議では鉄道と港湾を結ぶ新たな輸送ルートの整備計画が示された。環境配慮型の物流の推進も共通の課題となった。", source: "国際報道", date: "2026-12-01", minutes: 5 },
+    { id: 10, category: "science", title: "小型衛星の打ち上げに成功、地球観測データの提供を開始へ", excerpt: "低コストで製造された衛星が予定の軌道に投入された。防災や農業への活用を目指し、データの公開が順次行われる予定だ。", source: "サイエンスラボ", date: "2026-12-01", minutes: 4 },
+    { id: 11, category: "tech", title: "スマートフォンの次世代規格が策定、通信速度と省電力性能が向上", excerpt: "標準化団体が新しい通信規格の仕様を正式に公開した。対応機器は来年から順次市場に登場する見込みである。", source: "テック総合", date: "2026-11-30", minutes: 4 },
+    { id: 12, category: "culture", title: "人気作家の新作小説が発売、初版部数は前作を大きく上回る", excerpt: "長編小説の新作が書店に並び、発売初週で重版が決まった。書店員によるおすすめの声も多く寄せられている。", source: "カルチャー通信", date: "2026-11-30", minutes: 3 },
+    { id: 13, category: "sports", title: "プロリーグで新たな観客動員記録、スタジアムの改修効果が表れる", excerpt: "シーズン途中の時点で、一試合あたりの平均観客数が前年を大きく上回った。ファンサービスの充実も要因と分析されている。", source: "スポーツ速報", date: "2026-11-29", minutes: 3 },
+    { id: 14, category: "business", title: "大手小売の決算が増益、オンライン販売の伸びが牽引", excerpt: "通期決算では売上高と営業利益がともに前年を上回った。店舗の効率化を進めたことで、利益率も改善した。", source: "経済ニュース", date: "2026-11-29", minutes: 4 },
+    { id: 15, category: "world", title: "国際会議で水資源の共同管理に向けた協定案が提示される", excerpt: "複数の国にまたがる河川の管理について、情報共有と共同調査の枠組みが提案された。今後の交渉が注目される。", source: "国際報道", date: "2026-11-28", minutes: 6 },
+    { id: 16, category: "tech", title: "ノートパソコンの修理しやすさを評価する新制度が始まる", excerpt: "部品の入手性や分解のしやすさを点数化し、消費者に公開する制度が導入された。長く使える製品の選択を支援する狙いだ。", source: "テック総合", date: "2026-11-28", minutes: 4 },
+    { id: 17, category: "science", title: "睡眠と記憶の関係を示す研究、新たな仮説を提示", excerpt: "被験者を対象とした実験で、特定の睡眠段階が記憶の定着に寄与する可能性が示された。今後は大規模な追試が計画されている。", source: "サイエンスラボ", date: "2026-11-27", minutes: 5 },
+    { id: 18, category: "culture", title: "伝統工芸の職人を育てる学校が開校、若い世代の入学が相次ぐ", excerpt: "後継者不足の解消を目指して開校した学校には、定員を上回る応募があった。実習を中心としたカリキュラムが特徴だ。", source: "カルチャー通信", date: "2026-11-27", minutes: 4 }
+  ];
+
+  var PAGE_SIZE = 6;
+  var state = { category: "all", query: "", page: 1 };
+
+  var elCategories = document.getElementById("categories");
+  var elFeatured = document.getElementById("featured");
+  var elList = document.getElementById("article-list");
+  var elCount = document.getElementById("result-count");
+  var elEmpty = document.getElementById("empty");
+  var elPagination = document.getElementById("pagination");
+  var elSearch = document.getElementById("search");
+  var elHeading = document.getElementById("list-heading");
+
+  function formatDate(iso) {
+    var parts = iso.split("-");
+    return parts[0] + "年" + parseInt(parts[1], 10) + "月" + parseInt(parts[2], 10) + "日";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function buildCard(article, featured) {
+    var href = "#article-" + article.id;
+    return '' +
+      '<a class="card" href="' + href + '">' +
+        '<div class="thumb c-' + article.category + '">' +
+          '<span class="label">' + escapeHtml(CATEGORY_LABEL[article.category]) + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h2>' + escapeHtml(article.title) + '</h2>' +
+          (featured ? '<p class="excerpt">' + escapeHtml(article.excerpt) + '</p>' : '') +
+          '<div class="meta">' +
+            '<span>' + escapeHtml(article.source) + '</span>' +
+            '<span>' + formatDate(article.date) + '</span>' +
+            '<span>' + article.minutes + ' 分で読めます</span>' +
+          '</div>' +
+        '</div>' +
+      '</a>';
+  }
+
+  function renderCategories() {
+    elCategories.innerHTML = CATEGORIES.map(function (c) {
+      var pressed = c.key === state.category ? "true" : "false";
+      return '<button type="button" data-key="' + c.key + '" aria-pressed="' + pressed + '">' +
+        escapeHtml(c.label) + '</button>';
+    }).join("");
+  }
+
+  function getFiltered() {
+    var q = state.query.trim().toLowerCase();
+    return ARTICLES.filter(function (a) {
+      var inCategory = state.category === "all" || a.category === state.category;
+      if (!inCategory) return false;
+      if (!q) return true;
+      return (a.title + " " + a.excerpt + " " + a.source).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderPagination(totalPages) {
+    if (totalPages <= 1) {
+      elPagination.innerHTML = "";
+      return;
+    }
+    var html = '<button type="button" data-page="' + (state.page - 1) + '"' +
+      (state.page === 1 ? " disabled" : "") + '>&lt;</button>';
+    for (var i = 1; i <= totalPages; i++) {
+      html += '<button type="button" data-page="' + i + '"' +
+        (i === state.page ? ' aria-current="page"' : "") + '>' + i + '</button>';
+    }
+    html += '<button type="button" data-page="' + (state.page + 1) + '"' +
+      (state.page === totalPages ? " disabled" : "") + '>&gt;</button>';
+    elPagination.innerHTML = html;
+  }
+
+  function render() {
+    renderCategories();
+
+    var items = getFiltered();
+    var isAll = state.category === "all" && !state.query.trim();
+
+    elHeading.textContent = isAll ? "新着記事" : (CATEGORY_LABEL[state.category] || "検索結果");
+    elCount.textContent = items.length + " 件";
+
+    if (isAll && state.page === 1) {
+      var top = items.slice(0, 2);
+      elFeatured.innerHTML = top.map(function (a) { return buildCard(a, true); }).join("");
+      elFeatured.style.display = "grid";
+      items = items.slice(2);
+    } else {
+      elFeatured.innerHTML = "";
+      elFeatured.style.display = "none";
+    }
+
+    var totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    var start = (state.page - 1) * PAGE_SIZE;
+    var pageItems = items.slice(start, start + PAGE_SIZE);
+
+    elList.innerHTML = pageItems.map(function (a) { return buildCard(a, false); }).join("");
+    elEmpty.classList.toggle("show", items.length === 0);
+    renderPagination(totalPages);
+  }
+
+  elCategories.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-key]");
+    if (!btn) return;
+    state.category = btn.getAttribute("data-key");
+    state.page = 1;
+    render();
+  });
+
+  elPagination.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-page]");
+    if (!btn || btn.disabled) return;
+    state.page = parseInt(btn.getAttribute("data-page"), 10);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  elSearch.addEventListener("input", function () {
+    state.query = elSearch.value;
+    state.page = 1;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

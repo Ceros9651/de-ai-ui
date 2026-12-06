@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朝凪ニュース - 記事一覧</title>
+<style>
+  :root {
+    --ink: #1f2328;
+    --muted: #5d6670;
+    --line: #dcdfe3;
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --accent: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 2px solid var(--ink);
+  }
+  .bar {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 20px 0;
+  }
+  .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: .05em; margin: 0; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 8px 0 0; }
+  nav button {
+    background: none; border: 0; border-bottom: 3px solid transparent;
+    padding: 8px 2px; font: inherit; color: var(--muted); cursor: pointer;
+  }
+  nav button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+  nav button:focus-visible, .search input:focus-visible, .more:focus-visible, article a:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tools h2 { margin: 0; font-size: 1.15rem; }
+  .search input {
+    font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; min-width: 220px;
+  }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  article { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 18px; }
+  article h3 { margin: 4px 0; font-size: 1.1rem; line-height: 1.5; }
+  article h3 a { color: var(--ink); text-decoration: none; }
+  article h3 a:hover { text-decoration: underline; }
+  article p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+  .meta { font-size: .8rem; color: var(--muted); display: flex; gap: 12px; }
+  .cat { color: var(--accent); font-weight: 700; }
+  .empty { padding: 32px; text-align: center; color: var(--muted); background: var(--card); }
+  .more {
+    display: block; margin: 20px auto 0; padding: 8px 28px; font: inherit;
+    background: var(--card); border: 1px solid var(--ink); border-radius: 4px; cursor: pointer;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 24px 0 32px; }
+  @media (max-width: 480px) { .search input { min-width: 0; width: 100%; } .search { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1 class="logo">朝凪ニュース</h1>
+    <nav aria-label="カテゴリ"><ul id="cats"></ul></nav>
+  </div>
+</header>
+<main>
+  <div class="tools">
+    <h2 id="heading">新着記事</h2>
+    <label class="search"><span hidden>記事を検索</span><input id="q" type="search" placeholder="キーワードで検索"></label>
+  </div>
+  <ul class="list" id="list"></ul>
+  <button class="more" id="more" type="button">さらに表示</button>
+</main>
+<footer>&copy; 2026 朝凪ニュース（架空のサイトです）</footer>
+<script>
+  const cats = ["すべて", "政治", "経済", "国際", "社会", "テクノロジー", "スポーツ"];
+  const articles = [
+    ["経済","新年度予算案、一般会計は過去最大の規模に","与党は来年度予算案の骨格を固めた。社会保障費の増加が全体を押し上げた。","2026-12-06 07:30"],
+    ["テクノロジー","国産の小型衛星、民間ロケットで打ち上げ成功","地球観測用の衛星が予定の軌道に投入された。農業分野での利用が見込まれる。","2026-12-06 06:50"],
+    ["スポーツ","女子マラソン、日本勢が終盤の逆転で優勝","30キロ過ぎから徐々に差を詰め、ラスト2キロで先頭に立った。","2026-12-05 21:10"],
+    ["国際","欧州の主要国、気候対策の新たな基金創設で合意","途上国向けの資金支援を拡充する。拠出額は来年の会合で詰める。","2026-12-05 19:45"],
+    ["社会","地方鉄道、冬のダイヤ改正で本数を維持へ","利用者の減少が続くなか、沿線の自治体が運行費の一部を負担する。","2026-12-05 18:20"],
+    ["政治","臨時国会が閉幕、重要法案の成立は一部にとどまる","会期末の攻防で採決が見送られた法案もあり、来年に持ち越された。","2026-12-05 16:05"],
+    ["テクノロジー","自治体の窓口業務に対話型AIを導入、相談待ち時間が短縮","導入した市では平均待ち時間が約3割減った。個人情報の扱いが課題になる。","2026-12-05 14:30"],
+    ["経済","国内の賃上げ率、3年連続で高水準を維持","中小企業でも前年を上回る回答が目立つ。物価との兼ね合いが焦点だ。","2026-12-05 12:00"],
+    ["スポーツ","プロ野球、契約更改が本格化　若手の大幅アップ相次ぐ","今季の活躍が評価され、複数の選手が年俸の倍増を提示された。","2026-12-05 10:15"],
+    ["国際","中東の停戦協議、仲介国が新たな枠組みを提案","当事者の反応はまだ明らかになっていない。協議は来週も続く見通し。","2026-12-04 22:40"],
+    ["社会","全国で初雪、北日本の山沿いは大雪に警戒","週末にかけて強い寒気が流れ込む。交通への影響に注意が必要だ。","2026-12-04 20:00"],
+    ["政治","地方選挙の投票率、過去最低を更新","若年層の投票率の低さが目立つ。各党は対策の検討を始めた。","2026-12-04 17:25"],
+    ["テクノロジー","次世代の通信規格、国内で実証実験が始まる","工場や港湾など限られた区域で、低遅延の通信を検証する。","2026-12-04 15:10"],
+    ["経済","円相場、小幅な値動きで推移　市場は来週の会合に注目","輸出企業の採算や輸入物価への影響を見極める展開が続く。","2026-12-04 11:45"],
+    ["社会","学校給食の無償化、導入自治体が全体の3割に","財源の確保が課題で、国の支援を求める声が強まっている。","2026-12-04 09:30"],
+    ["スポーツ","サッカー代表、親善試合で3対1の快勝","前半に先制を許したが、後半に3点を奪って逆転した。","2026-12-03 23:15"],
+    ["国際","南米の大統領選、決選投票へ　接戦の見通し","上位2人の得票差は1ポイント未満だった。","2026-12-03 20:05"],
+    ["テクノロジー","スマートフォンの修理しやすさ、表示義務化を検討","部品の入手性や分解のしやすさを指標にする案が出ている。","2026-12-03 16:40"]
+  ];
+  const PAGE = 8;
+  let cat = "すべて", shown = PAGE, query = "";
+  const $ = id => document.getElementById(id);
+
+  function renderNav() {
+    $("cats").innerHTML = "";
+    cats.forEach(c => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = c;
+      b.setAttribute("aria-pressed", c === cat);
+      b.onclick = () => { cat = c; shown = PAGE; renderNav(); render(); };
+      li.appendChild(b); $("cats").appendChild(li);
+    });
+  }
+  function render() {
+    const rows = articles.filter(a => (cat === "すべて" || a[0] === cat) &&
+      (!query || (a[1] + a[2]).includes(query)));
+    $("heading").textContent = cat === "すべて" ? "新着記事" : cat + "の記事";
+    const list = $("list");
+    list.innerHTML = "";
+    if (!rows.length) {
+      list.innerHTML = '<li class="empty">該当する記事はありません。</li>';
+    }
+    rows.slice(0, shown).forEach(a => {
+      const li = document.createElement("li");
+      li.innerHTML = '<article><div class="meta"><span class="cat"></span><time></time></div>' +
+        '<h3><a href="#"></a></h3><p></p></article>';
+      li.querySelector(".cat").textContent = a[0];
+      li.querySelector("time").textContent = a[3];
+      li.querySelector("a").textContent = a[1];
+      li.querySelector("p").textContent = a[2];
+      li.querySelector("a").onclick = e => e.preventDefault();
+      list.appendChild(li);
+    });
+    $("more").hidden = rows.length <= shown;
+  }
+  $("more").onclick = () => { shown += PAGE; render(); };
+  $("q").oninput = e => { query = e.target.value.trim(); shown = PAGE; render(); };
+  renderNav(); render();
+</script>
+</body>
+</html>

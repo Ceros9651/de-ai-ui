@@ -1,0 +1,911 @@
+{
+  "source": {
+    "url": "https://www.apple.com/"
+  },
+  "measuredAt": "2026-12-06T09:08:41.710Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://www.apple.com/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 5955
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 463,
+    "area": 61939510,
+    "areaRatio": 7.223
+  },
+  "borderRadius": {
+    "any": {
+      "count": 20,
+      "area": 79950,
+      "areaRatio": 0.009
+    },
+    "ge8": {
+      "count": 20,
+      "area": 79950,
+      "areaRatio": 0.009
+    },
+    "distribution": {
+      "kinds": 5,
+      "values": {
+        "8": {
+          "count": 1,
+          "area": 2435,
+          "areaRatio": 0
+        },
+        "11": {
+          "count": 1,
+          "area": 14658,
+          "areaRatio": 0.002
+        },
+        "12": {
+          "count": 1,
+          "area": 576,
+          "areaRatio": 0
+        },
+        "18": {
+          "count": 12,
+          "area": 36004,
+          "areaRatio": 0.004
+        },
+        "22": {
+          "count": 5,
+          "area": 26277,
+          "areaRatio": 0.003
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 2,
+    "area": 962478,
+    "areaRatio": 0.112
+  },
+  "backdropFilter": {
+    "count": 1,
+    "area": 63360,
+    "areaRatio": 0.007
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 26,
+      "values": {
+        "4": {
+          "count": 71,
+          "area": 170156,
+          "areaRatio": 0.02
+        },
+        "8": {
+          "count": 33,
+          "area": 73211,
+          "areaRatio": 0.009
+        },
+        "9": {
+          "count": 5,
+          "area": 10109,
+          "areaRatio": 0.001
+        },
+        "11": {
+          "count": 7,
+          "area": 551312,
+          "areaRatio": 0.064
+        },
+        "12": {
+          "count": 1,
+          "area": 2540160,
+          "areaRatio": 0.296
+        },
+        "13": {
+          "count": 1,
+          "area": 355680,
+          "areaRatio": 0.041
+        },
+        "14": {
+          "count": 1,
+          "area": 14658,
+          "areaRatio": 0.002
+        },
+        "15": {
+          "count": 14,
+          "area": 73422,
+          "areaRatio": 0.009
+        },
+        "16": {
+          "count": 1,
+          "area": 12544,
+          "areaRatio": 0.001
+        },
+        "17": {
+          "count": 2,
+          "area": 545799,
+          "areaRatio": 0.064
+        },
+        "19": {
+          "count": 2,
+          "area": 56547,
+          "areaRatio": 0.007
+        },
+        "20": {
+          "count": 65,
+          "area": 606651,
+          "areaRatio": 0.071
+        },
+        "21": {
+          "count": 5,
+          "area": 26277,
+          "areaRatio": 0.003
+        },
+        "22": {
+          "count": 3,
+          "area": 1136288,
+          "areaRatio": 0.133
+        },
+        "24": {
+          "count": 6,
+          "area": 190635,
+          "areaRatio": 0.022
+        },
+        "29": {
+          "count": 2,
+          "area": 32933,
+          "areaRatio": 0.004
+        },
+        "37": {
+          "count": 1,
+          "area": 123480,
+          "areaRatio": 0.014
+        },
+        "40": {
+          "count": 1,
+          "area": 78120,
+          "areaRatio": 0.009
+        },
+        "48": {
+          "count": 1,
+          "area": 78120,
+          "areaRatio": 0.009
+        },
+        "53": {
+          "count": 7,
+          "area": 3821040,
+          "areaRatio": 0.446
+        },
+        "56": {
+          "count": 3,
+          "area": 2989440,
+          "areaRatio": 0.349
+        },
+        "60": {
+          "count": 6,
+          "area": 2442960,
+          "areaRatio": 0.285
+        },
+        "63": {
+          "count": 3,
+          "area": 2989440,
+          "areaRatio": 0.349
+        },
+        "114": {
+          "count": 1,
+          "area": 7140960,
+          "areaRatio": 0.833
+        },
+        "9.6": {
+          "count": 8,
+          "area": 465336,
+          "areaRatio": 0.054
+        },
+        "19.6": {
+          "count": 1,
+          "area": 15286,
+          "areaRatio": 0.002
+        }
+      }
+    },
+    "margin": {
+      "kinds": 23,
+      "values": {
+        "3": {
+          "count": 3,
+          "area": 35902,
+          "areaRatio": 0.004
+        },
+        "4": {
+          "count": 3,
+          "area": 38041,
+          "areaRatio": 0.004
+        },
+        "5": {
+          "count": 8,
+          "area": 23044,
+          "areaRatio": 0.003
+        },
+        "6": {
+          "count": 8,
+          "area": 63434,
+          "areaRatio": 0.007
+        },
+        "12": {
+          "count": 10,
+          "area": 5636272,
+          "areaRatio": 0.657
+        },
+        "13": {
+          "count": 1,
+          "area": 2435,
+          "areaRatio": 0
+        },
+        "14": {
+          "count": 2,
+          "area": 1372,
+          "areaRatio": 0
+        },
+        "16": {
+          "count": 3,
+          "area": 37152,
+          "areaRatio": 0.004
+        },
+        "17": {
+          "count": 3,
+          "area": 27772,
+          "areaRatio": 0.003
+        },
+        "19": {
+          "count": 1,
+          "area": 2363,
+          "areaRatio": 0
+        },
+        "20": {
+          "count": 22,
+          "area": 303508,
+          "areaRatio": 0.035
+        },
+        "26": {
+          "count": 1,
+          "area": 86400,
+          "areaRatio": 0.01
+        },
+        "30": {
+          "count": 2,
+          "area": 13071,
+          "areaRatio": 0.002
+        },
+        "208": {
+          "count": 3,
+          "area": 1136288,
+          "areaRatio": 0.133
+        },
+        "365": {
+          "count": 1,
+          "area": 246390,
+          "areaRatio": 0.029
+        },
+        "-20": {
+          "count": 64,
+          "area": 155943,
+          "areaRatio": 0.018
+        },
+        "-9": {
+          "count": 5,
+          "area": 10109,
+          "areaRatio": 0.001
+        },
+        "-8": {
+          "count": 1,
+          "area": 43824,
+          "areaRatio": 0.005
+        },
+        "-5": {
+          "count": 3,
+          "area": 38041,
+          "areaRatio": 0.004
+        },
+        "-4": {
+          "count": 71,
+          "area": 170156,
+          "areaRatio": 0.02
+        },
+        "-2": {
+          "count": 1,
+          "area": 324,
+          "areaRatio": 0
+        },
+        "-1": {
+          "count": 1,
+          "area": 8574705,
+          "areaRatio": 1
+        },
+        "9.6": {
+          "count": 64,
+          "area": 183040,
+          "areaRatio": 0.021
+        }
+      }
+    },
+    "gap": {
+      "kinds": 3,
+      "values": {
+        "12": {
+          "count": 2,
+          "area": 5564160,
+          "areaRatio": 0.649
+        },
+        "14": {
+          "count": 6,
+          "area": 37228,
+          "areaRatio": 0.004
+        },
+        "17": {
+          "count": 3,
+          "area": 27772,
+          "areaRatio": 0.003
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 141,
+      "area": 1001641,
+      "areaRatio": 0.117
+    },
+    "center": {
+      "count": 34,
+      "area": 375089,
+      "areaRatio": 0.044
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 7,
+      "values": {
+        "12": {
+          "count": 105,
+          "area": 613533,
+          "areaRatio": 0.072
+        },
+        "14": {
+          "count": 13,
+          "area": 39506,
+          "areaRatio": 0.005
+        },
+        "17": {
+          "count": 6,
+          "area": 36933,
+          "areaRatio": 0.004
+        },
+        "21": {
+          "count": 8,
+          "area": 62856,
+          "areaRatio": 0.007
+        },
+        "28": {
+          "count": 3,
+          "area": 57414,
+          "areaRatio": 0.007
+        },
+        "40": {
+          "count": 2,
+          "area": 23147,
+          "areaRatio": 0.003
+        },
+        "56": {
+          "count": 4,
+          "area": 168252,
+          "areaRatio": 0.02
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 2,
+      "values": {
+        "400": {
+          "count": 123,
+          "area": 776903,
+          "areaRatio": 0.091
+        },
+        "600": {
+          "count": 18,
+          "area": 224738,
+          "areaRatio": 0.026
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 3,
+      "values": {
+        "sf pro display": {
+          "count": 17,
+          "area": 311669,
+          "areaRatio": 0.036
+        },
+        "sf pro jp": {
+          "count": 9,
+          "area": 32511,
+          "areaRatio": 0.004
+        },
+        "sf pro text": {
+          "count": 115,
+          "area": 657461,
+          "areaRatio": 0.077
+        }
+      }
+    },
+    "heavy": {
+      "count": 18,
+      "area": 224738,
+      "areaRatio": 0.026
+    },
+    "headingLetterSpacing": {
+      "kinds": 2,
+      "values": {
+        "0": {
+          "count": 2,
+          "area": 23147,
+          "areaRatio": 0.003
+        },
+        "-0.005": {
+          "count": 4,
+          "area": 168252,
+          "areaRatio": 0.02
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 3,
+      "area": 1721,
+      "areaRatio": 0
+    },
+    "svgList": [
+      {
+        "selector": "button#ac-ls-close > svg",
+        "top": 26,
+        "width": 18,
+        "height": 18
+      },
+      {
+        "selector": "div.media-gallery-dotnav.dotnav:nth-of-type(2) > button.media-gallery-dotnav-iconcontrol.dotnav-iconcontrol > span.media-gallery-dotnav-iconcontrol-icon.dotnav-iconcontrol-icon > svg.media-gallery-dotnav-iconcontrol-play.dotnav-iconcontrol-play:nth-of-type(2)",
+        "top": 4923,
+        "width": 24,
+        "height": 24
+      },
+      {
+        "selector": "div.media-gallery-contents:nth-of-type(2) > div.media-gallery-top-content:nth-of-type(1) > div.media-gallery-logo.media-gallery-logo-music > svg",
+        "top": 4696,
+        "width": 59,
+        "height": 14
+      }
+    ],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 29,
+      "area": 254429,
+      "areaRatio": 0.03
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "aside#ac-localeswitcher",
+        "tag": "aside",
+        "top": 0,
+        "inFirstView": true,
+        "text": "お住まいの場所に合ったコンテンツを表示させ、オンラインで購入できるようにするには"
+      },
+      {
+        "selector": "nav#globalnav",
+        "tag": "nav",
+        "top": 70,
+        "inFirstView": true,
+        "text": "AppleStoreShopShop GiftsMaciPadiPhoneApp"
+      },
+      {
+        "selector": "body.ac-nav-overlap.globalheader-light > main.main",
+        "tag": "main",
+        "top": 0,
+        "inFirstView": true,
+        "text": "iPhone Meet the most powerful iPhone lin"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(1) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h2.tile-headline.typography-tile-headline",
+        "tag": "h2",
+        "top": 170,
+        "inFirstView": true,
+        "text": "iPhone"
+      },
+      {
+        "selector": "div.tile-wrapper.theme-dark:nth-of-type(2) > div.tile-content.content-bottom:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h2.tile-headline.typography-tile-headline",
+        "tag": "h2",
+        "top": 1288,
+        "inFirstView": false,
+        "text": "Gifts they’ll love."
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(3) > div.tile-content.content-center-medium-up:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h2.tile-headline.typography-tile-headline",
+        "tag": "h2",
+        "top": 1769,
+        "inFirstView": false,
+        "text": "iPad"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(1) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h3.tile-headline.typography-tile-headline",
+        "tag": "h3",
+        "top": 2279,
+        "inFirstView": false,
+        "text": "AirPods Pro 3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(3) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h3.tile-headline.typography-tile-headline",
+        "tag": "h3",
+        "top": 2871,
+        "inFirstView": false,
+        "text": "MacBook Neo"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(4) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h3.tile-headline.logo-image",
+        "tag": "h3",
+        "top": 2875,
+        "inFirstView": false,
+        "text": "<picture class=\"headline\" aria-hidden=\"t"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(5) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h3.tile-headline.logo-image",
+        "tag": "h3",
+        "top": 3467,
+        "inFirstView": false,
+        "text": "<picture class=\"headline\" aria-hidden=\"t"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(6) > div.tile-content:nth-of-type(1) > div.tile-copy-wrapper:nth-of-type(1) > h3.tile-headline.logo-image",
+        "tag": "h3",
+        "top": 3467,
+        "inFirstView": false,
+        "text": "<picture class=\"headline\" aria-hidden=\"t"
+      },
+      {
+        "selector": "section.section-endless-entertainment-gallery:nth-of-type(3) > div.endless-entertainment > div.media-gallery-headline-container:nth-of-type(1) > h2.media-gallery-headline",
+        "tag": "h2",
+        "top": 4055,
+        "inFirstView": false,
+        "text": "Endless entertainment."
+      },
+      {
+        "selector": "footer#ac-globalfooter",
+        "tag": "footer",
+        "top": 4959,
+        "inFirstView": false,
+        "text": "Apple Footer Based on data from an Apple"
+      },
+      {
+        "selector": "footer#ac-globalfooter > div.ac-gf-content > nav.ac-gf-directory.with-5-columns",
+        "tag": "nav",
+        "top": 5369,
+        "inFirstView": false,
+        "text": "Shop and Learn Shop and Learn Store Mac "
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(1) > div.ac-gf-directory-column-section:nth-of-type(1) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5389,
+        "inFirstView": false,
+        "text": "Shop and Learn Shop and Learn"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(1) > div.ac-gf-directory-column-section:nth-of-type(2) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5710,
+        "inFirstView": false,
+        "text": "Apple Wallet Apple Wallet"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(2) > div.ac-gf-directory-column-section:nth-of-type(1) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5389,
+        "inFirstView": false,
+        "text": "Account Account"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(2) > div.ac-gf-directory-column-section:nth-of-type(2) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5506,
+        "inFirstView": false,
+        "text": "Entertainment Entertainment"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(3) > div.ac-gf-directory-column-section > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5389,
+        "inFirstView": false,
+        "text": "Apple Store Apple Store"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(4) > div.ac-gf-directory-column-section:nth-of-type(1) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5389,
+        "inFirstView": false,
+        "text": "For Business For Business"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(4) > div.ac-gf-directory-column-section:nth-of-type(2) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5480,
+        "inFirstView": false,
+        "text": "For Education For Education"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(4) > div.ac-gf-directory-column-section:nth-of-type(3) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5597,
+        "inFirstView": false,
+        "text": "For Healthcare For Healthcare"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(4) > div.ac-gf-directory-column-section:nth-of-type(4) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5662,
+        "inFirstView": false,
+        "text": "For Government For Government"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(5) > div.ac-gf-directory-column-section:nth-of-type(1) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5389,
+        "inFirstView": false,
+        "text": "Apple Values Apple Values"
+      },
+      {
+        "selector": "nav.ac-gf-directory.with-5-columns > div.ac-gf-directory-column:nth-of-type(5) > div.ac-gf-directory-column-section:nth-of-type(2) > h3.ac-gf-directory-column-section-title",
+        "tag": "h3",
+        "top": 5608,
+        "inFirstView": false,
+        "text": "About Apple About Apple"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 141,
+      "area": 1001641,
+      "areaRatio": 0.117
+    },
+    "failing": {
+      "count": 1,
+      "area": 2363,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 1.88,
+    "worst": [
+      {
+        "selector": "a#media-gallery-item-1 > div.media-gallery-bg-wrapper.media-gallery-bg-wrapper-music:nth-of-type(1) > p.media-gallery-longnote.media-gallery-longnote-music",
+        "ratio": 1.88,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#f5f5f7",
+        "background": "#a5b8c3"
+      },
+      {
+        "selector": "div.tile-content.tile-content-split:nth-of-type(1) > div.tile-split-group:nth-of-type(2) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper.theme-dark:nth-of-type(2) > div.tile-content.content-bottom:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 17,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(1) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 17,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(1) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(3) > div.tile-content.content-center-medium-up:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 17,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(3) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(4) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(5) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.tile-wrapper:nth-of-type(6) > div.tile-content:nth-of-type(1) > div.tile-ctas:nth-of-type(2) > a.button:nth-of-type(1)",
+        "ratio": 4.7,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#ffffff",
+        "background": "#0071e3"
+      },
+      {
+        "selector": "div.ac-gf-content > section.ac-gf-footer:nth-of-type(2) > div.ac-gf-footer-shop:nth-of-type(1) > span.nowrap",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "div.ac-gf-content > section.ac-gf-sosumi:nth-of-type(1) > ul > li:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "div.ac-gf-content > section.ac-gf-sosumi:nth-of-type(1) > ul > li:nth-of-type(4)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "footer#ac-globalfooter > div.ac-gf-content > section.ac-gf-footer:nth-of-type(2) > div.ac-gf-footer-shop:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "li#footnote-1",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "li#footnote-2",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "section.ac-gf-footer:nth-of-type(2) > div.ac-gf-footer-end:nth-of-type(2) > div.ac-gf-footer-legal:nth-of-type(2) > div.ac-gf-footer-legal-copyright",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "section.ac-gf-sosumi:nth-of-type(1) > ul > li:nth-of-type(2) > span.footnote-apple-card",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "ul > li:nth-of-type(1) > span.footnote-apple-card > p:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      },
+      {
+        "selector": "ul > li:nth-of-type(1) > span.footnote-apple-card > p:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6c6c6d",
+        "background": "#f5f5f7"
+      }
+    ]
+  }
+}

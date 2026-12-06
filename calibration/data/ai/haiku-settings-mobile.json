@@ -1,0 +1,540 @@
+{
+  "source": {
+    "file": "ai-screens/haiku-settings/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:10.989Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/haiku-settings/index.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 611,
+      "height": 1000
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 54,
+    "area": 2998914,
+    "areaRatio": 4.908
+  },
+  "borderRadius": {
+    "any": {
+      "count": 16,
+      "area": 529999,
+      "areaRatio": 0.867
+    },
+    "ge8": {
+      "count": 2,
+      "area": 404944,
+      "areaRatio": 0.663
+    },
+    "distribution": {
+      "kinds": 3,
+      "values": {
+        "6": {
+          "count": 14,
+          "area": 125055,
+          "areaRatio": 0.205
+        },
+        "8": {
+          "count": 1,
+          "area": 400848,
+          "areaRatio": 0.656
+        },
+        "32": {
+          "count": 1,
+          "area": 4096,
+          "areaRatio": 0.007
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 1,
+    "area": 400848,
+    "areaRatio": 0.656
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 7,
+      "values": {
+        "8": {
+          "count": 7,
+          "area": 101550,
+          "areaRatio": 0.166
+        },
+        "10": {
+          "count": 10,
+          "area": 108480,
+          "areaRatio": 0.178
+        },
+        "12": {
+          "count": 9,
+          "area": 90150,
+          "areaRatio": 0.148
+        },
+        "14": {
+          "count": 4,
+          "area": 272772,
+          "areaRatio": 0.446
+        },
+        "16": {
+          "count": 7,
+          "area": 652507,
+          "areaRatio": 1.068
+        },
+        "24": {
+          "count": 2,
+          "area": 970135,
+          "areaRatio": 1.588
+        },
+        "110": {
+          "count": 1,
+          "area": 569287,
+          "areaRatio": 0.932
+        }
+      }
+    },
+    "margin": {
+      "kinds": 5,
+      "values": {
+        "4": {
+          "count": 4,
+          "area": 46427,
+          "areaRatio": 0.076
+        },
+        "16": {
+          "count": 1,
+          "area": 21347,
+          "areaRatio": 0.035
+        },
+        "20": {
+          "count": 2,
+          "area": 411839,
+          "areaRatio": 0.674
+        },
+        "24": {
+          "count": 1,
+          "area": 12953,
+          "areaRatio": 0.021
+        },
+        "35.1": {
+          "count": 1,
+          "area": 3047,
+          "areaRatio": 0.005
+        }
+      }
+    },
+    "gap": {
+      "kinds": 4,
+      "values": {
+        "4": {
+          "count": 1,
+          "area": 24524,
+          "areaRatio": 0.04
+        },
+        "8": {
+          "count": 1,
+          "area": 21347,
+          "areaRatio": 0.035
+        },
+        "12": {
+          "count": 5,
+          "area": 298274,
+          "areaRatio": 0.488
+        },
+        "16": {
+          "count": 1,
+          "area": 33825,
+          "areaRatio": 0.055
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 26,
+      "area": 227700,
+      "areaRatio": 0.373
+    },
+    "center": {
+      "count": 4,
+      "area": 16575,
+      "areaRatio": 0.027
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 6,
+      "values": {
+        "12": {
+          "count": 4,
+          "area": 22891,
+          "areaRatio": 0.037
+        },
+        "13": {
+          "count": 1,
+          "area": 10991,
+          "areaRatio": 0.018
+        },
+        "14": {
+          "count": 18,
+          "area": 155838,
+          "areaRatio": 0.255
+        },
+        "16": {
+          "count": 1,
+          "area": 13527,
+          "areaRatio": 0.022
+        },
+        "22": {
+          "count": 1,
+          "area": 20357,
+          "areaRatio": 0.033
+        },
+        "24": {
+          "count": 1,
+          "area": 4096,
+          "areaRatio": 0.007
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 14,
+          "area": 112094,
+          "areaRatio": 0.183
+        },
+        "600": {
+          "count": 9,
+          "area": 77626,
+          "areaRatio": 0.127
+        },
+        "700": {
+          "count": 3,
+          "area": 37980,
+          "areaRatio": 0.062
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 1,
+      "values": {
+        "hiragino kaku gothic pron": {
+          "count": 26,
+          "area": 227700,
+          "areaRatio": 0.373
+        }
+      }
+    },
+    "heavy": {
+      "count": 12,
+      "area": 115606,
+      "areaRatio": 0.189
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 2,
+          "area": 33884,
+          "areaRatio": 0.055
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 1,
+      "area": 25502,
+      "areaRatio": 0.042
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body > div.app:nth-of-type(1) > aside.sidebar",
+        "tag": "aside",
+        "top": 0,
+        "inFirstView": true,
+        "text": "タスク管理 プロフィール アカウント 通知 セキュリティ 表示・言語 外部連携 "
+      },
+      {
+        "selector": "body > div.app:nth-of-type(1) > main.main",
+        "tag": "main",
+        "top": 67,
+        "inFirstView": true,
+        "text": "プロフィール 他のメンバーに表示される情報を編集します。 基本情報 表示名とアバ"
+      },
+      {
+        "selector": "section#section-profile > div.page-header > h1",
+        "tag": "h1",
+        "top": 91,
+        "inFirstView": true,
+        "text": "プロフィール"
+      },
+      {
+        "selector": "section#section-profile > form.card > h2",
+        "tag": "h2",
+        "top": 202,
+        "inFirstView": true,
+        "text": "基本情報"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 26,
+      "area": 227700,
+      "areaRatio": 0.373
+    },
+    "failing": {
+      "count": 2,
+      "area": 7473,
+      "areaRatio": 0.012
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 3.68,
+    "worst": [
+      {
+        "selector": "div#avatarPreview",
+        "ratio": 3.68,
+        "threshold": 3,
+        "fontSize": 24,
+        "fontWeight": "700",
+        "color": "#2f6feb",
+        "background": "#dbe7ff"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(1) > button",
+        "ratio": 3.99,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#2f6feb",
+        "background": "#e8f0fe"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(7) > button.danger-nav",
+        "ratio": 4.38,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#d64545",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "button#saveAllBtn",
+        "ratio": 4.57,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#ffffff",
+        "background": "#2f6feb"
+      },
+      {
+        "selector": "section#section-profile > div.page-header > p",
+        "ratio": 5.47,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#f4f5f7"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(2) > button",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(3) > button",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(4) > button",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(5) > button",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "aside.sidebar > ul.nav > li:nth-of-type(6) > button",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div#saveBar > span.unsaved-text",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.field:nth-of-type(1) > div.avatar-row:nth-of-type(2) > div:nth-of-type(2) > div.hint",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "form.card > div.field:nth-of-type(2) > label.field-label > small",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "form.card > div.field:nth-of-type(4) > div > div.hint",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section#section-profile > form.card > p.card-desc",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "span#bioCount",
+        "ratio": 5.97,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#5b6474",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section#section-profile > div.page-header > h1",
+        "ratio": 14.23,
+        "threshold": 3,
+        "fontSize": 22,
+        "fontWeight": "700",
+        "color": "#1f2430",
+        "background": "#f4f5f7"
+      },
+      {
+        "selector": "button#discardAllBtn",
+        "ratio": 15.52,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#1f2430",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "button#resetAvatarBtn",
+        "ratio": 15.52,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#1f2430",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section#section-profile > form.card > div.btn-row:nth-of-type(5) > button.btn",
+        "ratio": 15.52,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#1f2430",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

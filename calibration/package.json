@@ -1,0 +1,9 @@
+{
+  "name": "de-ai-ui-calibration",
+  "private": true,
+  "type": "module",
+  "description": "閾値の較正用の計測スクリプト。計測するときだけ npm install する（集計の rates.mjs は依存なし）",
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

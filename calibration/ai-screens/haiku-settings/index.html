@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アカウント設定 - タスク管理</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --border: #e2e5ea;
+    --text: #1f2430;
+    --text-sub: #5b6474;
+    --primary: #2f6feb;
+    --primary-hover: #2459c7;
+    --danger: #d64545;
+    --danger-hover: #b93636;
+    --success: #1f9d55;
+    --radius: 8px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  /* ---------- レイアウト ---------- */
+  .app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 16px;
+    padding: 0 8px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--text-sub);
+    cursor: pointer;
+  }
+
+  .nav button:hover { background: var(--bg); color: var(--text); }
+
+  .nav button[aria-current="page"] {
+    background: #e8f0fe;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .nav button.danger-nav { color: var(--danger); }
+
+  .main {
+    padding: 32px 40px 96px;
+    max-width: 880px;
+    width: 100%;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+
+  .page-header p {
+    margin: 0 0 24px;
+    color: var(--text-sub);
+  }
+
+  /* ---------- セクション / カード ---------- */
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+    margin: 0 0 4px;
+  }
+
+  .card .card-desc {
+    color: var(--text-sub);
+    margin: 0 0 20px;
+    font-size: 13px;
+  }
+
+  .card-danger {
+    border-color: #f1c4c4;
+  }
+
+  /* ---------- フォーム ---------- */
+  .field {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .field:first-of-type { border-top: none; padding-top: 0; }
+
+  .field-label {
+    padding-top: 8px;
+    font-weight: 600;
+  }
+
+  .field-label small {
+    display: block;
+    font-weight: 400;
+    color: var(--text-sub);
+    font-size: 12px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cfd4dc;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus,
+  button:focus-visible {
+    outline: 2px solid #9ec0ff;
+    outline-offset: 1px;
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .input-invalid {
+    border-color: var(--danger) !important;
+  }
+
+  .error-text {
+    color: var(--danger);
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 0;
+  }
+
+  .hint {
+    color: var(--text-sub);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #dbe7ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ---------- ボタン ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--text);
+    border-color: #cfd4dc;
+  }
+
+  .btn:hover { background: var(--bg); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .btn-danger:hover { background: var(--danger-hover); }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  /* ---------- トグル ---------- */
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .toggle-row:first-of-type { border-top: none; padding-top: 0; }
+
+  .toggle-text strong { display: block; }
+  .toggle-text span { color: var(--text-sub); font-size: 12px; }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #c4cad4;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+  .switch input:focus-visible + .slider { outline: 2px solid #9ec0ff; outline-offset: 2px; }
+
+  /* ---------- 連携 / セッション一覧 ---------- */
+  .list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .list-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .list-item-main strong { display: block; }
+  .list-item-main span { color: var(--text-sub); font-size: 12px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e6f6ec;
+    color: var(--success);
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 4px 6px;
+    font-weight: 600;
+  }
+
+  .link-btn.danger { color: var(--danger); }
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ---------- 保存バー ---------- */
+  .save-bar {
+    position: fixed;
+    left: 240px;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(100%);
+    transition: transform 0.2s ease;
+  }
+
+  .save-bar.visible { transform: translateY(0); }
+
+  .save-bar .unsaved-text {
+    margin-right: auto;
+    color: var(--text-sub);
+  }
+
+  /* ---------- トースト ---------- */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1f2430;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 100;
+  }
+
+  .toast.visible { opacity: 1; }
+
+  /* ---------- モーダル ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 24, 40, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal p { margin: 0 0 16px; color: var(--text-sub); }
+
+  /* ---------- レスポンシブ ---------- */
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    .brand { display: none; }
+    .nav { flex-direction: row; overflow-x: auto; }
+    .nav button { white-space: nowrap; }
+    .main { padding: 24px 16px 110px; }
+    .field { grid-template-columns: 1fr; }
+    .field-label { padding-top: 0; }
+    .save-bar { left: 0; padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- サイドナビゲーション -->
+  <aside class="sidebar">
+    <div class="brand">タスク管理</div>
+    <ul class="nav" role="tablist">
+      <li><button type="button" data-target="profile" aria-current="page">プロフィール</button></li>
+      <li><button type="button" data-target="account">アカウント</button></li>
+      <li><button type="button" data-target="notifications">通知</button></li>
+      <li><button type="button" data-target="security">セキュリティ</button></li>
+      <li><button type="button" data-target="preferences">表示・言語</button></li>
+      <li><button type="button" data-target="integrations">外部連携</button></li>
+      <li><button type="button" data-target="danger" class="danger-nav">危険な操作</button></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <!-- プロフィール -->
+    <section class="section active" id="section-profile">
+      <div class="page-header">
+        <h1>プロフィール</h1>
+        <p>他のメンバーに表示される情報を編集します。</p>
+      </div>
+
+      <form class="card" data-dirty-form novalidate>
+        <h2>基本情報</h2>
+        <p class="card-desc">表示名とアバターは、タスクのコメントやアサイン欄に表示されます。</p>
+
+        <div class="field">
+          <div class="field-label">アバター</div>
+          <div class="avatar-row">
+            <div class="avatar" id="avatarPreview">YT</div>
+            <div>
+              <button type="button" class="btn" id="resetAvatarBtn">イニシャルに戻す</button>
+              <div class="hint">JPEG / PNG、2MB 以下</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="displayName">
+            表示名 <small>必須・最大 30 文字</small>
+          </label>
+          <div>
+            <input type="text" id="displayName" name="displayName" value="山田 太郎" maxlength="40" data-validate="displayName">
+            <div class="error-text" id="displayNameError"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="jobTitle">役職・肩書き</label>
+          <div>
+            <input type="text" id="jobTitle" name="jobTitle" value="プロダクトマネージャー" maxlength="60">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="bio">自己紹介</label>
+          <div>
+            <textarea id="bio" name="bio" maxlength="200" placeholder="担当領域や得意なことなど">チームの進捗管理と優先度調整を担当しています。</textarea>
+            <div class="hint"><span id="bioCount">0</span> / 200</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" data-reset>変更を取り消す</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- アカウント -->
+    <section class="section" id="section-account">
+      <div class="page-header">
+        <h1>アカウント</h1>
+        <p>ログインに使うメールアドレスとパスワードを管理します。</p>
+      </div>
+
+      <form class="card" data-dirty-form novalidate>
+        <h2>メールアドレス</h2>
+        <p class="card-desc">変更後、新しいアドレスに確認メールを送信します。</p>
+
+        <div class="field">
+          <label class="field-label" for="email">現在のメール</label>
+          <div>
+            <input type="email" id="email" name="email" value="yamada@example.com" data-validate="email">
+            <div class="error-text" id="emailError"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="emailConfirm">確認用</label>
+          <div>
+            <input type="email" id="emailConfirm" name="emailConfirm" placeholder="もう一度入力してください" data-validate="emailConfirm">
+            <div class="error-text" id="emailConfirmError"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" data-reset>変更を取り消す</button>
+        </div>
+      </form>
+
+      <form class="card" id="passwordForm" novalidate>
+        <h2>パスワード変更</h2>
+        <p class="card-desc">8 文字以上で、英字と数字を両方含めてください。</p>
+
+        <div class="field">
+          <label class="field-label" for="currentPassword">現在のパスワード</label>
+          <div>
+            <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password">
+            <div class="error-text" id="currentPasswordError"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="newPassword">新しいパスワード</label>
+          <div>
+            <input type="password" id="newPassword" name="newPassword" autocomplete="new-password">
+            <div class="hint" id="strengthText">強度: 未入力</div>
+            <div class="error-text" id="newPasswordError"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="newPasswordConfirm">確認用</label>
+          <div>
+            <input type="password" id="newPasswordConfirm" name="newPasswordConfirm" autocomplete="new-password">
+            <div class="error-text" id="newPasswordConfirmError"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">パスワードを変更</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 通知 -->
+    <section class="section" id="section-notifications">
+      <div class="page-header">
+        <h1>通知</h1>
+        <p>通知を受け取るタイミングと方法を選べます。</p>
+      </div>
+
+      <form class="card" data-dirty-form>
+        <h2>メール通知</h2>
+        <p class="card-desc">重要な更新のみ、メールで受け取れます。</p>
+
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <strong>自分にアサインされたタスク</strong>
+            <span>タスクを担当者に設定・変更されたときに通知します。</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="notifAssigned" checked>
+            <span class="slider" role="presentation"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <strong>コメントへの返信・メンション</strong>
+            <span>あなたがメンションされた場合や、参加中のスレッドに返信があった場合。</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="notifMention" checked>
+            <span class="slider" role="presentation"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <strong>期限が近いタスク</strong>
+            <span>期限の 24 時間前にまとめて通知します。</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="notifDue">
+            <span class="slider" role="presentation"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <strong>週次サマリー</strong>
+            <span>毎週月曜日に、今週の完了数と残タスクをメールで送ります。</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="notifWeekly" checked>
+            <span class="slider" role="presentation"></span>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" data-reset>変更を取り消す</button>
+        </div>
+      </form>
+
+      <form class="card" data-dirty-form>
+        <h2>通知時間帯</h2>
+        <p class="card-desc">この時間帯は、メール通知を一時停止します。</p>
+
+        <div class="field">
+          <label class="field-label" for="quietStart">停止開始</label>
+          <div>
+            <select id="quietStart" name="quietStart">
+              <option value="">設定しない</option>
+              <option value="20:00">20:00</option>
+              <option value="21:00" selected>21:00</option>
+              <option value="22:00">22:00</option>
+              <option value="23:00">23:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="quietEnd">停止終了</label>
+          <div>
+            <select id="quietEnd" name="quietEnd">
+              <option value="06:00">06:00</option>
+              <option value="07:00" selected>07:00</option>
+              <option value="08:00">08:00</option>
+              <option value="09:00">09:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" data-reset>変更を取り消す</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- セキュリティ -->
+    <section class="section" id="section-security">
+      <div class="page-header">
+        <h1>セキュリティ</h1>
+        <p>二段階認証と、ログイン中の端末を確認できます。</p>
+      </div>
+
+      <div class="card">
+        <h2>二段階認証</h2>
+        <p class="card-desc">ログイン時に、認証アプリで生成したコードの入力を求めます。</p>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <strong>二段階認証を有効にする</strong>
+            <span id="twoFactorStatus">現在: 無効</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="twoFactorToggle">
+            <span class="slider" role="presentation"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ログイン中の端末</h2>
+        <p class="card-desc">心当たりのない端末があれば、すぐにログアウトしてください。</p>
+        <div id="sessionList"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="signOutOthersBtn">他のすべての端末からログアウト</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 表示・言語 -->
+    <section class="section" id="section-preferences">
+      <div class="page-header">
+        <h1>表示・言語</h1>
+        <p>画面の見た目と、日付や時刻の表示形式を変更できます。</p>
+      </div>
+
+      <form class="card" data-dirty-form>
+        <h2>表示設定</h2>
+        <p class="card-desc">この端末の設定は、すべての画面に即時反映されます。</p>
+
+        <div class="field">
+          <label class="field-label" for="language">言語</label>
+          <div>
+            <select id="language" name="language">
+              <option value="ja" selected>日本語</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="timezone">タイムゾーン</label>
+          <div>
+            <select id="timezone" name="timezone">
+              <option value="Asia/Tokyo" selected>(UTC+09:00) 東京</option>
+              <option value="Asia/Seoul">(UTC+09:00) ソウル</option>
+              <option value="America/New_York">(UTC-05:00) ニューヨーク</option>
+              <option value="Europe/London">(UTC+00:00) ロンドン</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="weekStart">週の始まり</label>
+          <div>
+            <select id="weekStart" name="weekStart">
+              <option value="mon">月曜日</option>
+              <option value="sun" selected>日曜日</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="theme">テーマ</label>
+          <div>
+            <select id="theme" name="theme">
+              <option value="system" selected>端末の設定に従う</option>
+              <option value="light">ライト</option>
+              <option value="dark">ダーク</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" data-reset>変更を取り消す</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 外部連携 -->
+    <section class="section" id="section-integrations">
+      <div class="page-header">
+        <h1>外部連携</h1>
+        <p>カレンダーやチャットツールとの連携を管理します。</p>
+      </div>
+
+      <div class="card">
+        <h2>連携サービス</h2>
+        <p class="card-desc">連携を解除すると、そのサービスへの同期は停止されます。</p>
+        <div id="integrationList"></div>
+      </div>
+    </section>
+
+    <!-- 危険な操作 -->
+    <section class="section" id="section-danger">
+      <div class="page-header">
+        <h1>危険な操作</h1>
+        <p>これらの操作は取り消せません。実行前に内容をよく確認してください。</p>
+      </div>
+
+      <div class="card card-danger">
+        <h2>データのエクスポート</h2>
+        <p class="card-desc">タスク、コメント、添付ファイルの一覧を CSV 形式でダウンロードします。</p>
+        <div class="btn-row" style="margin-top:0;justify-content:flex-start;">
+          <button type="button" class="btn" id="exportBtn">データをエクスポート</button>
+        </div>
+      </div>
+
+      <div class="card card-danger">
+        <h2>アカウントの削除</h2>
+        <p class="card-desc">アカウントと関連するすべてのデータを削除します。この操作は元に戻せません。</p>
+        <div class="btn-row" style="margin-top:0;justify-content:flex-start;">
+          <button type="button" class="btn btn-danger" id="openDeleteModal">アカウントを削除</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 保存バー（未保存の変更があるときだけ表示） -->
+<div class="save-bar" id="saveBar" role="region" aria-label="未保存の変更">
+  <span class="unsaved-text">未保存の変更があります</span>
+  <button type="button" class="btn" id="discardAllBtn">破棄</button>
+  <button type="button" class="btn btn-primary" id="saveAllBtn">変更を保存</button>
+</div>
+
+<!-- 削除確認モーダル -->
+<div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+  <div class="modal">
+    <h3 id="deleteModalTitle">アカウントを削除しますか？</h3>
+    <p>確認のため、下の入力欄に <strong>DELETE</strong> と入力してください。</p>
+    <input type="text" id="deleteConfirmInput" placeholder="DELETE" autocomplete="off">
+    <div class="btn-row">
+      <button type="button" class="btn" id="cancelDeleteBtn">キャンセル</button>
+      <button type="button" class="btn btn-danger" id="confirmDeleteBtn" disabled>削除する</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- ユーティリティ ----------
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("visible"); }, 2400);
+  }
+
+  // ---------- セクション切り替え ----------
+  var navButtons = $$(".nav button");
+  function showSection(name) {
+    $$(".section").forEach(function (sec) {
+      sec.classList.toggle("active", sec.id === "section-" + name);
+    });
+    navButtons.forEach(function (btn) {
+      if (btn.getAttribute("data-target") === name) {
+        btn.setAttribute("aria-current", "page");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+  navButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showSection(btn.getAttribute("data-target"));
+    });
+  });
+
+  // ---------- 変更検知（保存バー） ----------
+  var initialValues = new Map();
+  var dirtyForms = $$("form[data-dirty-form]");
+
+  function snapshotForm(form) {
+    var data = {};
+    $$("input, select, textarea", form).forEach(function (el) {
+      var key = el.id || el.name;
+      if (!key) return;
+      data[key] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    return data;
+  }
+
+  dirtyForms.forEach(function (form) {
+    initialValues.set(form, snapshotForm(form));
+  });
+
+  function isFormDirty(form) {
+    var current = snapshotForm(form);
+    var initial = initialValues.get(form);
+    return Object.keys(current).some(function (k) { return current[k] !== initial[k]; });
+  }
+
+  function refreshSaveBar() {
+    var dirty = dirtyForms.some(isFormDirty);
+    $("#saveBar").classList.toggle("visible", dirty);
+  }
+
+  dirtyForms.forEach(function (form) {
+    form.addEventListener("input", refreshSaveBar);
+    form.addEventListener("change", refreshSaveBar);
+  });
+
+  function resetForm(form) {
+    var initial = initialValues.get(form);
+    $$("input, select, textarea", form).forEach(function (el) {
+      var key = el.id || el.name;
+      if (!key || !(key in initial)) return;
+      if (el.type === "checkbox") {
+        el.checked = initial[key];
+      } else {
+        el.value = initial[key];
+      }
+      clearFieldError(el);
+    });
+    if (form.querySelector("#bio")) updateBioCount();
+    refreshSaveBar();
+  }
+
+  $$("[data-reset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      resetForm(btn.closest("form"));
+      showToast("変更を取り消しました");
+    });
+  });
+
+  $("#discardAllBtn").addEventListener("click", function () {
+    dirtyForms.forEach(resetForm);
+    showToast("未保存の変更を破棄しました");
+  });
+
+  $("#saveAllBtn").addEventListener("click", function () {
+    var invalid = false;
+    dirtyForms.forEach(function (form) {
+      if (form.querySelector("[data-validate]") && !validateForm(form)) invalid = true;
+    });
+    if (invalid) {
+      showToast("入力内容にエラーがあります");
+      return;
+    }
+    dirtyForms.forEach(function (form) {
+      initialValues.set(form, snapshotForm(form));
+    });
+    refreshSaveBar();
+    showToast("変更を保存しました");
+  });
+
+  // ---------- バリデーション ----------
+  function setFieldError(input, message) {
+    var errEl = document.getElementById(input.id + "Error");
+    input.classList.toggle("input-invalid", !!message);
+    if (errEl) errEl.textContent = message || "";
+  }
+
+  function clearFieldError(input) {
+    setFieldError(input, "");
+  }
+
+  var validators = {
+    displayName: function (v) {
+      if (!v.trim()) return "表示名を入力してください";
+      if (v.trim().length > 30) return "表示名は 30 文字以内で入力してください";
+      return "";
+    },
+    email: function (v) {
+      if (!v.trim()) return "メールアドレスを入力してください";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "メールアドレスの形式が正しくありません";
+      return "";
+    },
+    emailConfirm: function (v) {
+      var original = $("#email").value;
+      if (!v) return "確認用のメールアドレスを入力してください";
+      if (v !== original) return "メールアドレスが一致しません";
+      return "";
+    }
+  };
+
+  function validateInput(input) {
+    var key = input.getAttribute("data-validate");
+    var fn = validators[key];
+    if (!fn) return true;
+    // メール欄の変更時に確認欄も再検証する
+    var msg = fn(input.value);
+    setFieldError(input, msg);
+    return !msg;
+  }
+
+  function validateForm(form) {
+    var ok = true;
+    $$("[data-validate]", form).forEach(function (input) {
+      if (!validateInput(input)) ok = false;
+    });
+    return ok;
+  }
+
+  $$("[data-validate]").forEach(function (input) {
+    input.addEventListener("blur", function () { validateInput(input); });
+    input.addEventListener("input", function () {
+      if (input.classList.contains("input-invalid")) validateInput(input);
+    });
+  });
+
+  $("#email").addEventListener("input", function () {
+    var confirm = $("#emailConfirm");
+    if (confirm.value) validateInput(confirm);
+  });
+
+  // ---------- 自己紹介の文字数 ----------
+  function updateBioCount() {
+    $("#bioCount").textContent = $("#bio").value.length;
+  }
+  $("#bio").addEventListener("input", updateBioCount);
+  updateBioCount();
+
+  // ---------- アバター（イニシャル） ----------
+  function updateAvatar() {
+    var name = $("#displayName").value.trim();
+    $("#avatarPreview").textContent = name ? name.charAt(0) : "?";
+  }
+  $("#displayName").addEventListener("input", updateAvatar);
+  $("#resetAvatarBtn").addEventListener("click", function () {
+    updateAvatar();
+    showToast("アバターをイニシャルに戻しました");
+  });
+
+  // ---------- パスワード ----------
+  function evaluateStrength(pw) {
+    if (!pw) return { level: 0, label: "未入力" };
+    var score = 0;
+    if (pw.length >= 8) score++;
+    if (pw.length >= 12) score++;
+    if (/[A-Za-z]/.test(pw) && /[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    if (score <= 1) return { level: 1, label: "弱い" };
+    if (score <= 2) return { level: 2, label: "普通" };
+    return { level: 3, label: "強い" };
+  }
+
+  $("#newPassword").addEventListener("input", function () {
+    var s = evaluateStrength(this.value);
+    $("#strengthText").textContent = "強度: " + s.label;
+  });
+
+  function validatePasswordForm() {
+    var current = $("#currentPassword");
+    var next = $("#newPassword");
+    var confirm = $("#newPasswordConfirm");
+    var ok = true;
+
+    var currentMsg = current.value ? "" : "現在のパスワードを入力してください";
+    setFieldError(current, currentMsg);
+    if (currentMsg) ok = false;
+
+    var nextMsg = "";
+    if (!next.value) {
+      nextMsg = "新しいパスワードを入力してください";
+    } else if (next.value.length < 8) {
+      nextMsg = "8 文字以上で入力してください";
+    } else if (!(/[A-Za-z]/.test(next.value) && /[0-9]/.test(next.value))) {
+      nextMsg = "英字と数字を両方含めてください";
+    } else if (next.value === current.value) {
+      nextMsg = "現在のパスワードと異なるものを設定してください";
+    }
+    setFieldError(next, nextMsg);
+    if (nextMsg) ok = false;
+
+    var confirmMsg = "";
+    if (!confirm.value) {
+      confirmMsg = "確認用のパスワードを入力してください";
+    } else if (confirm.value !== next.value) {
+      confirmMsg = "パスワードが一致しません";
+    }
+    setFieldError(confirm, confirmMsg);
+    if (confirmMsg) ok = false;
+
+    return ok;
+  }
+
+  $("#passwordForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validatePasswordForm()) return;
+    this.reset();
+    $("#strengthText").textContent = "強度: 未入力";
+    showToast("パスワードを変更しました");
+  });
+
+  // ---------- 二段階認証 ----------
+  $("#twoFactorToggle").addEventListener("change", function () {
+    var enabled = this.checked;
+    $("#twoFactorStatus").textContent = "現在: " + (enabled ? "有効" : "無効");
+    showToast(enabled ? "二段階認証を有効にしました" : "二段階認証を無効にしました");
+  });
+
+  // ---------- ログイン中の端末 ----------
+  var sessions = [
+    { id: "s1", name: "Windows PC · Chrome", meta: "東京 · 今すぐ使用中", current: true },
+    { id: "s2", name: "iPhone 15 · Safari", meta: "東京 · 2 時間前", current: false },
+    { id: "s3", name: "MacBook Air · Firefox", meta: "大阪 · 3 日前", current: false }
+  ];
+
+  function renderSessions() {
+    var list = $("#sessionList");
+    list.innerHTML = "";
+    sessions.forEach(function (s) {
+      var row = document.createElement("div");
+      row.className = "list-item";
+
+      var main = document.createElement("div");
+      main.className = "list-item-main";
+      var title = document.createElement("strong");
+      title.textContent = s.name;
+      if (s.current) {
+        var badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "この端末";
+        title.appendChild(badge);
+      }
+      var meta = document.createElement("span");
+      meta.textContent = s.meta;
+      main.appendChild(title);
+      main.appendChild(meta);
+      row.appendChild(main);
+
+      if (!s.current) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "link-btn danger";
+        btn.textContent = "ログアウト";
+        btn.addEventListener("click", function () {
+          sessions = sessions.filter(function (x) { return x.id !== s.id; });
+          renderSessions();
+          showToast("端末からログアウトしました");
+        });
+        row.appendChild(btn);
+      }
+      list.appendChild(row);
+    });
+  }
+
+  $("#signOutOthersBtn").addEventListener("click", function () {
+    var before = sessions.length;
+    sessions = sessions.filter(function (s) { return s.current; });
+    renderSessions();
+    var removed = before - sessions.length;
+    showToast(removed > 0 ? removed + " 件の端末からログアウトしました" : "ほかにログイン中の端末はありません");
+  });
+
+  renderSessions();
+
+  // ---------- 外部連携 ----------
+  var integrations = [
+    { id: "gcal", name: "Google カレンダー", connected: true },
+    { id: "slack", name: "Slack", connected: true },
+    { id: "github", name: "GitHub", connected: false }
+  ];
+
+  function renderIntegrations() {
+    var list = $("#integrationList");
+    list.innerHTML = "";
+    integrations.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "list-item";
+
+      var main = document.createElement("div");
+      main.className = "list-item-main";
+      var title = document.createElement("strong");
+      title.textContent = item.name;
+      var status = document.createElement("span");
+      status.textContent = item.connected ? "連携済み" : "未連携";
+      main.appendChild(title);
+      main.appendChild(status);
+      row.appendChild(main);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = item.connected ? "btn" : "btn btn-primary";
+      btn.textContent = item.connected ? "連携を解除" : "連携する";
+      btn.addEventListener("click", function () {
+        item.connected = !item.connected;
+        renderIntegrations();
+        showToast(item.name + (item.connected ? " を連携しました" : " の連携を解除しました"));
+      });
+      row.appendChild(btn);
+
+      list.appendChild(row);
+    });
+  }
+
+  renderIntegrations();
+
+  // ---------- データエクスポート ----------
+  $("#exportBtn").addEventListener("click", function () {
+    var csv = "id,title,status,due_date\n" +
+      "1,資料作成,進行中,2026-12-10\n" +
+      "2,レビュー依頼,未着手,2026-12-12\n" +
+      "3,リリース準備,完了,2026-12-01\n";
+    var blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "tasks-export.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("エクスポートを開始しました");
+  });
+
+  // ---------- アカウント削除モーダル ----------
+  var deleteModal = $("#deleteModal");
+  var deleteInput = $("#deleteConfirmInput");
+  var confirmDeleteBtn = $("#confirmDeleteBtn");
+  var lastFocused = null;
+
+  function openDeleteModal() {
+    lastFocused = document.activeElement;
+    deleteInput.value = "";
+    confirmDeleteBtn.disabled = true;
+    deleteModal.classList.add("open");
+    deleteInput.focus();
+  }
+
+  function closeDeleteModal() {
+    deleteModal.classList.remove("open");
+    if (lastFocused) lastFocused.focus();
+  }
+
+  $("#openDeleteModal").addEventListener("click", openDeleteModal);
+  $("#cancelDeleteBtn").addEventListener("click", closeDeleteModal);
+
+  deleteModal.addEventListener("click", function (e) {
+    if (e.target === deleteModal) closeDeleteModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && deleteModal.classList.contains("open")) {
+      closeDeleteModal();
+    }
+  });
+
+  deleteInput.addEventListener("input", function () {
+    confirmDeleteBtn.disabled = deleteInput.value !== "DELETE";
+  });
+
+  confirmDeleteBtn.addEventListener("click", function () {
+    if (deleteInput.value !== "DELETE") return;
+    closeDeleteModal();
+    showToast("削除リクエストを受け付けました（デモ）");
+  });
+
+  // ---------- 離脱時の未保存警告 ----------
+  window.addEventListener("beforeunload", function (e) {
+    if (dirtyForms.some(isFormDirty)) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  // 初期表示
+  updateAvatar();
+  refreshSaveBar();
+})();
+</script>
+</body>
+</html>

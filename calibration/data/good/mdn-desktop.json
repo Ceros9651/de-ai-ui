@@ -1,0 +1,848 @@
+{
+  "source": {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex"
+  },
+  "measuredAt": "2026-12-06T09:07:12.524Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 10593
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 3750,
+    "area": 109479876,
+    "areaRatio": 7.177
+  },
+  "borderRadius": {
+    "any": {
+      "count": 109,
+      "area": 5025428,
+      "areaRatio": 0.329
+    },
+    "ge8": {
+      "count": 3,
+      "area": 7632,
+      "areaRatio": 0.001
+    },
+    "distribution": {
+      "kinds": 2,
+      "values": {
+        "4": {
+          "count": 106,
+          "area": 5017796,
+          "areaRatio": 0.329
+        },
+        "18": {
+          "count": 3,
+          "area": 7632,
+          "areaRatio": 0.001
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 1,
+    "area": 19995,
+    "areaRatio": 0.001
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 18,
+      "values": {
+        "2": {
+          "count": 93,
+          "area": 373598,
+          "areaRatio": 0.024
+        },
+        "4": {
+          "count": 1193,
+          "area": 4367415,
+          "areaRatio": 0.286
+        },
+        "5": {
+          "count": 1,
+          "area": 3866,
+          "areaRatio": 0
+        },
+        "6": {
+          "count": 1,
+          "area": 2293,
+          "areaRatio": 0
+        },
+        "8": {
+          "count": 720,
+          "area": 6472843,
+          "areaRatio": 0.424
+        },
+        "10": {
+          "count": 3,
+          "area": 7632,
+          "areaRatio": 0.001
+        },
+        "12": {
+          "count": 13,
+          "area": 653036,
+          "areaRatio": 0.043
+        },
+        "16": {
+          "count": 289,
+          "area": 23159262,
+          "areaRatio": 1.518
+        },
+        "18": {
+          "count": 18,
+          "area": 149157,
+          "areaRatio": 0.01
+        },
+        "24": {
+          "count": 2,
+          "area": 602686,
+          "areaRatio": 0.04
+        },
+        "32": {
+          "count": 2,
+          "area": 450345,
+          "areaRatio": 0.03
+        },
+        "40": {
+          "count": 12,
+          "area": 1538123,
+          "areaRatio": 0.101
+        },
+        "44": {
+          "count": 1,
+          "area": 52088,
+          "areaRatio": 0.003
+        },
+        "48": {
+          "count": 2,
+          "area": 8953816,
+          "areaRatio": 0.587
+        },
+        "2.4": {
+          "count": 1,
+          "area": 3114,
+          "areaRatio": 0
+        },
+        "2.5": {
+          "count": 1,
+          "area": 3866,
+          "areaRatio": 0
+        },
+        "6.4": {
+          "count": 1,
+          "area": 3114,
+          "areaRatio": 0
+        },
+        "11.2": {
+          "count": 9,
+          "area": 30242,
+          "areaRatio": 0.002
+        }
+      }
+    },
+    "margin": {
+      "kinds": 13,
+      "values": {
+        "2": {
+          "count": 10,
+          "area": 36453,
+          "areaRatio": 0.002
+        },
+        "4": {
+          "count": 1,
+          "area": 3573,
+          "areaRatio": 0
+        },
+        "5": {
+          "count": 152,
+          "area": 39558,
+          "areaRatio": 0.003
+        },
+        "8": {
+          "count": 881,
+          "area": 8567473,
+          "areaRatio": 0.562
+        },
+        "16": {
+          "count": 61,
+          "area": 7336899,
+          "areaRatio": 0.481
+        },
+        "24": {
+          "count": 2,
+          "area": 759696,
+          "areaRatio": 0.05
+        },
+        "32": {
+          "count": 2,
+          "area": 232136,
+          "areaRatio": 0.015
+        },
+        "-16": {
+          "count": 61,
+          "area": 948850,
+          "areaRatio": 0.062
+        },
+        "-10": {
+          "count": 1,
+          "area": 7760,
+          "areaRatio": 0.001
+        },
+        "-6": {
+          "count": 1,
+          "area": 3960,
+          "areaRatio": 0
+        },
+        "-1.6": {
+          "count": 17,
+          "area": 4998,
+          "areaRatio": 0
+        },
+        "213.6": {
+          "count": 1,
+          "area": 3114,
+          "areaRatio": 0
+        },
+        "757.4": {
+          "count": 1,
+          "area": 10163,
+          "areaRatio": 0.001
+        }
+      }
+    },
+    "gap": {
+      "kinds": 6,
+      "values": {
+        "2": {
+          "count": 8,
+          "area": 28220,
+          "areaRatio": 0.002
+        },
+        "8": {
+          "count": 6,
+          "area": 305721,
+          "areaRatio": 0.02
+        },
+        "12": {
+          "count": 4,
+          "area": 201750,
+          "areaRatio": 0.013
+        },
+        "16": {
+          "count": 7,
+          "area": 814630,
+          "areaRatio": 0.053
+        },
+        "24": {
+          "count": 2,
+          "area": 186420,
+          "areaRatio": 0.012
+        },
+        "32": {
+          "count": 1,
+          "area": 430350,
+          "areaRatio": 0.028
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 1332,
+      "area": 8647746,
+      "areaRatio": 0.567
+    },
+    "center": {
+      "count": 8,
+      "area": 6075,
+      "areaRatio": 0
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 7,
+      "values": {
+        "12": {
+          "count": 1,
+          "area": 3114,
+          "areaRatio": 0
+        },
+        "16": {
+          "count": 1306,
+          "area": 8377649,
+          "areaRatio": 0.549
+        },
+        "20": {
+          "count": 7,
+          "area": 101010,
+          "areaRatio": 0.007
+        },
+        "24": {
+          "count": 3,
+          "area": 20721,
+          "areaRatio": 0.001
+        },
+        "32": {
+          "count": 11,
+          "area": 99999,
+          "areaRatio": 0.007
+        },
+        "40": {
+          "count": 2,
+          "area": 42266,
+          "areaRatio": 0.003
+        },
+        "12.8": {
+          "count": 2,
+          "area": 2987,
+          "areaRatio": 0
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 4,
+      "values": {
+        "400": {
+          "count": 1319,
+          "area": 8581172,
+          "areaRatio": 0.563
+        },
+        "500": {
+          "count": 3,
+          "area": 6101,
+          "areaRatio": 0
+        },
+        "600": {
+          "count": 6,
+          "area": 50450,
+          "areaRatio": 0.003
+        },
+        "700": {
+          "count": 4,
+          "area": 10023,
+          "areaRatio": 0.001
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "inter": {
+          "count": 227,
+          "area": 2759929,
+          "areaRatio": 0.181
+        },
+        "jetbrains mono": {
+          "count": 1105,
+          "area": 5887817,
+          "areaRatio": 0.386
+        }
+      }
+    },
+    "heavy": {
+      "count": 10,
+      "area": 60473,
+      "areaRatio": 0.004
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 3,
+          "area": 81112,
+          "areaRatio": 0.005
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 4,
+      "area": 29373,
+      "areaRatio": 0.002
+    },
+    "svgList": [
+      {
+        "selector": "nav.navigation > div.navigation__logo:nth-of-type(1) > a.logo > svg.logo__image",
+        "top": 112,
+        "width": 83,
+        "height": 24
+      },
+      {
+        "selector": "section.content-section.article-footer:nth-of-type(13) > div.article-footer__inner > div.article-footer__svg-container:nth-of-type(1) > svg",
+        "top": 9831,
+        "width": 147,
+        "height": 147
+      },
+      {
+        "selector": "div.footer__mdn:nth-of-type(1) > div.footer__intro > a.footer__logo > svg",
+        "top": 10202,
+        "width": 83,
+        "height": 24
+      },
+      {
+        "selector": "footer.footer > div.footer__mozilla:nth-of-type(2) > a.footer__logo > svg",
+        "top": 10497,
+        "width": 128,
+        "height": 30
+      }
+    ],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "body.page-layout > header.page-layout__header",
+        "tag": "header",
+        "top": 91,
+        "inFirstView": true,
+        "text": "MDN HTML HTML: Markup language HTML refe"
+      },
+      {
+        "selector": "body.page-layout > header.page-layout__header > nav.navigation",
+        "tag": "nav",
+        "top": 91,
+        "inFirstView": true,
+        "text": "MDN HTML HTML: Markup language HTML refe"
+      },
+      {
+        "selector": "div#navigation__popup > div.navigation__menu:nth-of-type(1) > nav.menu",
+        "tag": "nav",
+        "top": 106,
+        "inFirstView": true,
+        "text": "HTML HTML: Markup language HTML referenc"
+      },
+      {
+        "selector": "main#content > div.layout__header.reference-layout__header:nth-of-type(1) > h1",
+        "tag": "h1",
+        "top": 205,
+        "inFirstView": true,
+        "text": "flex CSS property"
+      },
+      {
+        "selector": "main#content > aside.layout__right-sidebar.reference-layout__toc",
+        "tag": "aside",
+        "top": 189,
+        "inFirstView": true,
+        "text": "In this article Try it Constituent prope"
+      },
+      {
+        "selector": "main#content > aside.layout__right-sidebar.reference-layout__toc > nav.reference-toc",
+        "tag": "nav",
+        "top": 189,
+        "inFirstView": true,
+        "text": "In this article Try it Constituent prope"
+      },
+      {
+        "selector": "main#content > aside.layout__right-sidebar.reference-layout__toc > nav.reference-toc > h2",
+        "tag": "h2",
+        "top": 189,
+        "inFirstView": true,
+        "text": "In this article"
+      },
+      {
+        "selector": "h2#try_it",
+        "tag": "h2",
+        "top": 446,
+        "inFirstView": true,
+        "text": "Try it"
+      },
+      {
+        "selector": "h2#constituent_properties",
+        "tag": "h2",
+        "top": 893,
+        "inFirstView": true,
+        "text": "Constituent properties"
+      },
+      {
+        "selector": "h2#syntax",
+        "tag": "h2",
+        "top": 1096,
+        "inFirstView": false,
+        "text": "Syntax"
+      },
+      {
+        "selector": "h3#values",
+        "tag": "h3",
+        "top": 2640,
+        "inFirstView": false,
+        "text": "Values"
+      },
+      {
+        "selector": "h2#description",
+        "tag": "h2",
+        "top": 3647,
+        "inFirstView": false,
+        "text": "Description"
+      },
+      {
+        "selector": "h2#formal_definition",
+        "tag": "h2",
+        "top": 4359,
+        "inFirstView": false,
+        "text": "Formal definition"
+      },
+      {
+        "selector": "h2#formal_syntax",
+        "tag": "h2",
+        "top": 5042,
+        "inFirstView": false,
+        "text": "Formal syntax"
+      },
+      {
+        "selector": "main#content > div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > footer",
+        "tag": "footer",
+        "top": 7260,
+        "inFirstView": false,
+        "text": "This syntax reflects the latest standard"
+      },
+      {
+        "selector": "h2#examples",
+        "tag": "h2",
+        "top": 7405,
+        "inFirstView": false,
+        "text": "Examples"
+      },
+      {
+        "selector": "h3#setting_flex_auto",
+        "tag": "h3",
+        "top": 7461,
+        "inFirstView": false,
+        "text": "Setting flex: auto"
+      },
+      {
+        "selector": "h4#html",
+        "tag": "h4",
+        "top": 7580,
+        "inFirstView": false,
+        "text": "HTML"
+      },
+      {
+        "selector": "h4#css",
+        "tag": "h4",
+        "top": 7889,
+        "inFirstView": false,
+        "text": "CSS"
+      },
+      {
+        "selector": "h4#javascript",
+        "tag": "h4",
+        "top": 8457,
+        "inFirstView": false,
+        "text": "JavaScript"
+      },
+      {
+        "selector": "h4#result",
+        "tag": "h4",
+        "top": 8766,
+        "inFirstView": false,
+        "text": "Result"
+      },
+      {
+        "selector": "h2#specifications",
+        "tag": "h2",
+        "top": 9411,
+        "inFirstView": false,
+        "text": "Specifications"
+      },
+      {
+        "selector": "h2#browser_compatibility",
+        "tag": "h2",
+        "top": 9586,
+        "inFirstView": false,
+        "text": "Browser compatibility"
+      },
+      {
+        "selector": "h2#see_also",
+        "tag": "h2",
+        "top": 9642,
+        "inFirstView": false,
+        "text": "See also"
+      },
+      {
+        "selector": "h2#feedback",
+        "tag": "h2",
+        "top": 9831,
+        "inFirstView": false,
+        "text": "Help improve MDN"
+      },
+      {
+        "selector": "aside#main-sidebar",
+        "tag": "aside",
+        "top": 189,
+        "inFirstView": true,
+        "text": "CSSGuidesModulesAnchor positioningAnimat"
+      },
+      {
+        "selector": "aside#main-sidebar > nav.left-sidebar",
+        "tag": "nav",
+        "top": -4438,
+        "inFirstView": true,
+        "text": "CSSGuidesModulesAnchor positioningAnimat"
+      },
+      {
+        "selector": "body.page-layout > div.page-layout__footer:nth-of-type(3) > footer.footer",
+        "tag": "footer",
+        "top": 10169,
+        "inFirstView": false,
+        "text": "MDN Your blueprint for a better internet"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 1332,
+      "area": 8647746,
+      "areaRatio": 0.567
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 4.73,
+    "worst": [
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(18)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(20)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(21)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(23)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(26)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(30)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(33)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(36)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.function:nth-of-type(59)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(10)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(12)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(19)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(22)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(24)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(27)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(28)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(29)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(34)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(35)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      },
+      {
+        "selector": "div.layout__body.reference-layout__body:nth-of-type(2) > section.content-section:nth-of-type(7) > pre.notranslate.css-formal-syntax > span.token.property:nth-of-type(46)",
+        "ratio": 4.73,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#d30038",
+        "background": "#edeef0"
+      }
+    ]
+  }
+}

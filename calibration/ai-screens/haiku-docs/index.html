@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>認証 - Example API ドキュメント</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #59636e;
+    --accent: #0a5cad;
+    --accent-soft: #e7f1fb;
+    --border: #d0d7de;
+    --code-bg: #f6f8fa;
+    --warn-bg: #fff8e5;
+    --warn-border: #d4a72c;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .brand { font-weight: 700; font-size: 1.05rem; }
+  header.site .crumb { color: var(--muted); font-size: 0.9rem; }
+  #menu-toggle {
+    display: none;
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  nav.toc {
+    position: sticky;
+    top: 60px;
+    align-self: start;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding: 32px 20px 32px 24px;
+    border-right: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  nav.toc h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  nav.toc ol { list-style: none; margin: 0 0 24px; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a {
+    display: block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  nav.toc a:hover { background: var(--code-bg); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav.toc li.sub a { padding-left: 22px; color: var(--muted); font-size: 0.88rem; }
+  main.article {
+    padding: 40px 48px 96px;
+    min-width: 0;
+  }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 48px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 72px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 32px 0 8px;
+    scroll-margin-top: 72px;
+  }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 1.5em; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  code {
+    font-family: "Cascadia Code", "Consolas", "Menlo", "Courier New", monospace;
+    font-size: 0.9em;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .code-block {
+    position: relative;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--code-bg);
+    overflow: hidden;
+  }
+  .code-block .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: #eef1f4;
+  }
+  .code-block button.copy {
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .code-block button.copy:hover { background: var(--accent-soft); }
+  .code-block pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .code-block pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .note, .warning {
+    margin: 20px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+  }
+  .warning {
+    border-left-color: var(--warn-border);
+    background: var(--warn-bg);
+  }
+  .note strong, .warning strong { display: block; margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--code-bg); font-weight: 600; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin: 14px 0;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .pager a { text-decoration: none; }
+  footer.site {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 860px) {
+    #menu-toggle { display: inline-block; }
+    .layout { grid-template-columns: 1fr; }
+    nav.toc {
+      display: none;
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    nav.toc.open { display: block; }
+    main.article { padding: 24px 18px 72px; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <span class="brand">Example API</span>
+  <span class="crumb">開発者ガイド / 認証</span>
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="toc">目次</button>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="目次">
+    <h2>このページ</h2>
+    <ol>
+      <li><a href="#overview">概要</a></li>
+      <li><a href="#api-key">API キーによる認証</a>
+        <ol>
+          <li class="sub"><a href="#api-key-issue">キーの発行</a></li>
+          <li class="sub"><a href="#api-key-use">リクエストへの付与</a></li>
+        </ol>
+      </li>
+      <li><a href="#oauth">アクセストークン（OAuth 2.0）</a>
+        <ol>
+          <li class="sub"><a href="#oauth-flow">トークン取得の流れ</a></li>
+          <li class="sub"><a href="#oauth-refresh">トークンの更新</a></li>
+        </ol>
+      </li>
+      <li><a href="#errors">認証エラー</a></li>
+      <li><a href="#best-practices">セキュリティのベストプラクティス</a></li>
+    </ol>
+    <h2>関連ページ</h2>
+    <ol>
+      <li><a href="#">レート制限</a></li>
+      <li><a href="#">エラーコード一覧</a></li>
+    </ol>
+  </nav>
+
+  <main class="article">
+    <div class="meta">最終更新: 2026-12-06 ／ 対象バージョン: v1</div>
+    <h1>認証</h1>
+
+    <p>
+      Example API へのすべてのリクエストは、認証情報を付与して送信する必要があります。
+      このページでは、利用できる認証方式、それぞれの使い分け、認証に失敗したときの対処方法を説明します。
+    </p>
+
+    <h2 id="overview">概要</h2>
+    <p>Example API は次の 2 つの認証方式を提供しています。</p>
+    <table>
+      <thead>
+        <tr><th>方式</th><th>向いている用途</th><th>資格情報の種類</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>API キー</td><td>サーバー間の処理、バッチ、スクリプト</td><td>長期間有効なキー（<code>ex_live_</code> で始まる文字列）</td></tr>
+        <tr><td>OAuth 2.0 アクセストークン</td><td>ユーザーの代わりに操作するアプリ</td><td>有効期限付きのアクセストークンと更新トークン</td></tr>
+      </tbody>
+    </table>
+    <p>
+      どちらの方式でも、認証情報は HTTP ヘッダー <code>Authorization</code> に <code>Bearer</code> スキームで指定します。
+      API は HTTPS でのみ提供されるため、認証情報を含むリクエストは必ず HTTPS で送信してください。
+    </p>
+
+    <div class="warning">
+      <strong>注意</strong>
+      認証情報をクエリパラメータ（例: <code>?api_key=...</code>）に含めないでください。URL はサーバーのアクセスログやブラウザの履歴に残るため、漏えいの原因になります。
+    </div>
+
+    <h2 id="api-key">API キーによる認証</h2>
+    <p>
+      API キーは、開発者ダッシュボードで発行する長期間有効な認証情報です。
+      サーバー側のコードや CI など、利用者が直接操作しない環境で使用します。
+    </p>
+
+    <h3 id="api-key-issue">キーの発行</h3>
+    <ol class="steps">
+      <li>開発者ダッシュボードにログインします。</li>
+      <li>「設定」→「API キー」を開き、「新しいキーを作成」を選択します。</li>
+      <li>キーの用途がわかる名前を入力します（例: <code>batch-importer</code>）。</li>
+      <li>表示されたキーを安全な場所に保存します。キーは作成時の 1 回だけ全文が表示されます。</li>
+    </ol>
+
+    <div class="note">
+      <strong>補足</strong>
+      キーを紛失した場合は、元のキーを復元することはできません。新しいキーを作成し、古いキーを無効化してください。
+    </div>
+
+    <h3 id="api-key-use">リクエストへの付与</h3>
+    <p>取得したキーを <code>Authorization</code> ヘッダーに設定します。</p>
+
+    <div class="code-block">
+      <div class="code-head"><span>curl</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>curl https://api.example.com/v1/projects \
+  -H "Authorization: Bearer ex_live_XXXXXXXXXXXXXXXXXXXXXXXX" \
+  -H "Accept: application/json"</code></pre>
+    </div>
+
+    <p>環境変数からキーを読み込む方法は、実装時に次のように書くと安全です。</p>
+
+    <div class="code-block">
+      <div class="code-head"><span>JavaScript (Node.js)</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>const apiKey = process.env.EXAMPLE_API_KEY;
+
+const res = await fetch("https://api.example.com/v1/projects", {
+  headers: {
+    Authorization: `Bearer ${apiKey}`,
+    Accept: "application/json",
+  },
+});
+
+if (!res.ok) {
+  throw new Error(`Request failed: ${res.status}`);
+}
+const data = await res.json();</code></pre>
+    </div>
+
+    <h2 id="oauth">アクセストークン（OAuth 2.0）</h2>
+    <p>
+      ユーザーの代わりに API を呼び出すアプリケーションでは、OAuth 2.0 の認可コードフローを使用します。
+      ユーザーの ID やパスワードをアプリケーションが直接扱う必要はありません。
+    </p>
+
+    <h3 id="oauth-flow">トークン取得の流れ</h3>
+    <ol class="steps">
+      <li>
+        ユーザーを認可画面にリダイレクトします。クエリには <code>client_id</code>、<code>redirect_uri</code>、
+        <code>response_type=code</code>、<code>scope</code>、<code>state</code> を含めます。
+      </li>
+      <li>
+        ユーザーが承認すると、<code>redirect_uri</code> に認可コード（<code>code</code>）が付いて戻ります。
+        戻ってきた <code>state</code> が、リダイレクト時に送ったものと一致するか必ず確認してください。
+      </li>
+      <li>
+        サーバー側で、認可コードと <code>client_secret</code> を <code>POST /v1/oauth/token</code> に送信し、アクセストークンを受け取ります。
+      </li>
+      <li>
+        取得したアクセストークンを、API キーと同じく <code>Authorization: Bearer</code> ヘッダーで送信します。
+      </li>
+    </ol>
+
+    <div class="code-block">
+      <div class="code-head"><span>トークン交換のリクエスト</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>POST /v1/oauth/token HTTP/1.1
+Host: api.example.com
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code
+&amp;code=AUTHORIZATION_CODE
+&amp;redirect_uri=https%3A%2F%2Fapp.example.jp%2Fcallback
+&amp;client_id=YOUR_CLIENT_ID
+&amp;client_secret=YOUR_CLIENT_SECRET</code></pre>
+    </div>
+
+    <p>成功すると、次のような JSON が返ります。</p>
+
+    <div class="code-block">
+      <div class="code-head"><span>レスポンス (200 OK)</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>{
+  "access_token": "at_XXXXXXXXXXXXXXXXXXXX",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "rt_XXXXXXXXXXXXXXXXXXXX",
+  "scope": "projects:read"
+}</code></pre>
+    </div>
+
+    <h3 id="oauth-refresh">トークンの更新</h3>
+    <p>
+      アクセストークンは <code>expires_in</code>（秒）で示される期間が過ぎると無効になります。
+      有効期限が切れる前に、更新トークンを使って新しいアクセストークンを取得してください。
+    </p>
+
+    <div class="code-block">
+      <div class="code-head"><span>更新リクエスト</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>POST /v1/oauth/token HTTP/1.1
+Host: api.example.com
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=refresh_token
+&amp;refresh_token=REFRESH_TOKEN
+&amp;client_id=YOUR_CLIENT_ID
+&amp;client_secret=YOUR_CLIENT_SECRET</code></pre>
+    </div>
+
+    <div class="warning">
+      <strong>注意</strong>
+      更新トークンは、使用するたびに新しいものに置き換わります。新しい更新トークンが返された場合は、必ず古いものを破棄して新しいものを保存してください。
+    </div>
+
+    <h2 id="errors">認証エラー</h2>
+    <p>認証に関するエラーは、次の HTTP ステータスで返されます。レスポンスボディの <code>error</code> フィールドで原因を判断できます。</p>
+    <table>
+      <thead>
+        <tr><th>ステータス</th><th><code>error</code></th><th>原因</th><th>対処</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>401 Unauthorized</td>
+          <td><code>invalid_token</code></td>
+          <td>キーやトークンが存在しない、誤っている、または無効化されている</td>
+          <td>ヘッダーの形式（<code>Bearer </code> の後に空白が 1 つ）と値を確認する</td>
+        </tr>
+        <tr>
+          <td>401 Unauthorized</td>
+          <td><code>token_expired</code></td>
+          <td>アクセストークンの有効期限が切れている</td>
+          <td>更新トークンで新しいアクセストークンを取得して再試行する</td>
+        </tr>
+        <tr>
+          <td>403 Forbidden</td>
+          <td><code>insufficient_scope</code></td>
+          <td>認証は通ったが、その操作に必要なスコープがない</td>
+          <td>必要なスコープを付けて認可をやり直す</td>
+        </tr>
+        <tr>
+          <td>429 Too Many Requests</td>
+          <td><code>rate_limited</code></td>
+          <td>認証の試行回数が上限を超えた</td>
+          <td><code>Retry-After</code> ヘッダーの秒数だけ待ってから再試行する</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-block">
+      <div class="code-head"><span>エラーレスポンスの例</span><button class="copy" type="button">コピー</button></div>
+      <pre><code>HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+WWW-Authenticate: Bearer error="token_expired"
+
+{
+  "error": "token_expired",
+  "message": "The access token has expired."
+}</code></pre>
+    </div>
+
+    <div class="note">
+      <strong>補足</strong>
+      エラーメッセージの文面は変更されることがあります。プログラムで判断する場合は、文字列ではなく <code>error</code> の値を使用してください。
+    </div>
+
+    <h2 id="best-practices">セキュリティのベストプラクティス</h2>
+    <ul>
+      <li>API キーやクライアントシークレットをソースコードや公開リポジトリに含めないでください。環境変数やシークレット管理サービスを使用してください。</li>
+      <li>ブラウザやモバイルアプリに API キーを埋め込まないでください。これらの環境では OAuth 2.0 を使用してください。</li>
+      <li>キーには必要最小限のスコープだけを付与してください。</li>
+      <li>キーは定期的にローテーションし、使われていないキーは速やかに無効化してください。</li>
+      <li>OAuth の <code>state</code> パラメータを必ず検証し、CSRF を防いでください。</li>
+      <li>キーが漏えいしたと思われる場合は、直ちに開発者ダッシュボードで無効化してください。</li>
+    </ul>
+
+    <div class="pager">
+      <span>前: <a href="#">はじめに</a></span>
+      <span>次: <a href="#">レート制限</a></span>
+    </div>
+  </main>
+</div>
+
+<footer class="site">
+  &copy; Example API Developer Documentation
+</footer>
+
+<script>
+  (function () {
+    // コードブロックのコピーボタン
+    document.querySelectorAll('.code-block button.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.closest('.code-block').querySelector('code');
+        var text = code.textContent;
+        var done = function () {
+          var original = btn.textContent;
+          btn.textContent = 'コピーしました';
+          setTimeout(function () { btn.textContent = original; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    });
+
+    // 目次のスクロール連動ハイライト
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]')).filter(function (a) {
+      return a.getAttribute('href').length > 1;
+    });
+    var targets = links.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    function updateActive() {
+      var current = -1;
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i] && targets[i].getBoundingClientRect().top <= 100) current = i;
+      }
+      links.forEach(function (a, idx) {
+        a.classList.toggle('active', idx === current);
+      });
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    // モバイル時の目次の開閉
+    var toggle = document.getElementById('menu-toggle');
+    var toc = document.getElementById('toc');
+    toggle.addEventListener('click', function () {
+      var open = toc.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        toc.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

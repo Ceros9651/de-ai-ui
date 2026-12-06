@@ -1,0 +1,729 @@
+{
+  "source": {
+    "file": "ai-screens/haiku-docs/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:11.590Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/haiku-docs/index.html",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 5232
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 194,
+    "area": 26436749,
+    "areaRatio": 3.509
+  },
+  "borderRadius": {
+    "any": {
+      "count": 44,
+      "area": 1914352,
+      "areaRatio": 0.254
+    },
+    "ge8": {
+      "count": 10,
+      "area": 1850682,
+      "areaRatio": 0.246
+    },
+    "distribution": {
+      "kinds": 3,
+      "values": {
+        "4": {
+          "count": 28,
+          "area": 55450,
+          "areaRatio": 0.007
+        },
+        "6": {
+          "count": 6,
+          "area": 8220,
+          "areaRatio": 0.001
+        },
+        "8": {
+          "count": 10,
+          "area": 1850682,
+          "areaRatio": 0.246
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 15,
+      "values": {
+        "2": {
+          "count": 34,
+          "area": 63670,
+          "areaRatio": 0.008
+        },
+        "4": {
+          "count": 11,
+          "area": 78848,
+          "areaRatio": 0.01
+        },
+        "6": {
+          "count": 41,
+          "area": 478039,
+          "areaRatio": 0.063
+        },
+        "8": {
+          "count": 40,
+          "area": 460990,
+          "areaRatio": 0.061
+        },
+        "10": {
+          "count": 6,
+          "area": 8220,
+          "areaRatio": 0.001
+        },
+        "12": {
+          "count": 41,
+          "area": 1070470,
+          "areaRatio": 0.142
+        },
+        "14": {
+          "count": 6,
+          "area": 1273104,
+          "areaRatio": 0.169
+        },
+        "16": {
+          "count": 10,
+          "area": 1627926,
+          "areaRatio": 0.216
+        },
+        "20": {
+          "count": 2,
+          "area": 258569,
+          "areaRatio": 0.034
+        },
+        "22": {
+          "count": 4,
+          "area": 28056,
+          "areaRatio": 0.004
+        },
+        "24": {
+          "count": 4,
+          "area": 584003,
+          "areaRatio": 0.078
+        },
+        "32": {
+          "count": 1,
+          "area": 218400,
+          "areaRatio": 0.029
+        },
+        "40": {
+          "count": 9,
+          "area": 5035548,
+          "areaRatio": 0.668
+        },
+        "48": {
+          "count": 1,
+          "area": 4798201,
+          "areaRatio": 0.637
+        },
+        "96": {
+          "count": 1,
+          "area": 4798201,
+          "areaRatio": 0.637
+        }
+      }
+    },
+    "margin": {
+      "kinds": 11,
+      "values": {
+        "4": {
+          "count": 10,
+          "area": 251383,
+          "areaRatio": 0.033
+        },
+        "8": {
+          "count": 7,
+          "area": 142625,
+          "areaRatio": 0.019
+        },
+        "12": {
+          "count": 15,
+          "area": 556009,
+          "areaRatio": 0.074
+        },
+        "14": {
+          "count": 8,
+          "area": 237347,
+          "areaRatio": 0.032
+        },
+        "16": {
+          "count": 12,
+          "area": 2416940,
+          "areaRatio": 0.321
+        },
+        "20": {
+          "count": 4,
+          "area": 354822,
+          "areaRatio": 0.047
+        },
+        "24": {
+          "count": 4,
+          "area": 117230,
+          "areaRatio": 0.016
+        },
+        "32": {
+          "count": 4,
+          "area": 108716,
+          "areaRatio": 0.014
+        },
+        "48": {
+          "count": 5,
+          "area": 200845,
+          "areaRatio": 0.027
+        },
+        "56": {
+          "count": 1,
+          "area": 40169,
+          "areaRatio": 0.005
+        },
+        "120": {
+          "count": 1,
+          "area": 6125363,
+          "areaRatio": 0.813
+        }
+      }
+    },
+    "gap": {
+      "kinds": 1,
+      "values": {
+        "16": {
+          "count": 2,
+          "area": 118492,
+          "areaRatio": 0.016
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 133,
+      "area": 2743197,
+      "areaRatio": 0.364
+    },
+    "center": {
+      "count": 7,
+      "area": 113025,
+      "areaRatio": 0.015
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 14,
+      "values": {
+        "15": {
+          "count": 24,
+          "area": 324102,
+          "areaRatio": 0.043
+        },
+        "16": {
+          "count": 32,
+          "area": 1198716,
+          "areaRatio": 0.159
+        },
+        "32": {
+          "count": 1,
+          "area": 46077,
+          "areaRatio": 0.006
+        },
+        "12.8": {
+          "count": 8,
+          "area": 20858,
+          "areaRatio": 0.003
+        },
+        "13.1": {
+          "count": 6,
+          "area": 12292,
+          "areaRatio": 0.002
+        },
+        "13.5": {
+          "count": 8,
+          "area": 15714,
+          "areaRatio": 0.002
+        },
+        "13.6": {
+          "count": 1,
+          "area": 104805,
+          "areaRatio": 0.014
+        },
+        "14.1": {
+          "count": 10,
+          "area": 587241,
+          "areaRatio": 0.078
+        },
+        "14.4": {
+          "count": 22,
+          "area": 63941,
+          "areaRatio": 0.008
+        },
+        "14.7": {
+          "count": 7,
+          "area": 50792,
+          "areaRatio": 0.007
+        },
+        "15.2": {
+          "count": 4,
+          "area": 6313,
+          "areaRatio": 0.001
+        },
+        "16.8": {
+          "count": 1,
+          "area": 2785,
+          "areaRatio": 0
+        },
+        "18.4": {
+          "count": 4,
+          "area": 108716,
+          "areaRatio": 0.014
+        },
+        "23.2": {
+          "count": 5,
+          "area": 200845,
+          "areaRatio": 0.027
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 109,
+          "area": 2215114,
+          "areaRatio": 0.294
+        },
+        "600": {
+          "count": 7,
+          "area": 66526,
+          "areaRatio": 0.009
+        },
+        "700": {
+          "count": 17,
+          "area": 461557,
+          "areaRatio": 0.061
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "cascadia code": {
+          "count": 34,
+          "area": 614635,
+          "areaRatio": 0.082
+        },
+        "hiragino sans": {
+          "count": 99,
+          "area": 2128562,
+          "areaRatio": 0.283
+        }
+      }
+    },
+    "heavy": {
+      "count": 24,
+      "area": 528083,
+      "areaRatio": 0.07
+    },
+    "headingLetterSpacing": {
+      "kinds": 2,
+      "values": {
+        "0": {
+          "count": 10,
+          "area": 355638,
+          "areaRatio": 0.047
+        },
+        "0.08": {
+          "count": 2,
+          "area": 12638,
+          "areaRatio": 0.002
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "body > header.site",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Example API 開発者ガイド / 認証 目次"
+      },
+      {
+        "selector": "nav#toc",
+        "tag": "nav",
+        "top": 60,
+        "inFirstView": true,
+        "text": "このページ 概要 API キーによる認証 キーの発行 リクエストへの付与 アクセ"
+      },
+      {
+        "selector": "nav#toc > h2:nth-of-type(1)",
+        "tag": "h2",
+        "top": 92,
+        "inFirstView": true,
+        "text": "このページ"
+      },
+      {
+        "selector": "nav#toc > h2:nth-of-type(2)",
+        "tag": "h2",
+        "top": 501,
+        "inFirstView": true,
+        "text": "関連ページ"
+      },
+      {
+        "selector": "body > div.layout > main.article",
+        "tag": "main",
+        "top": 54,
+        "inFirstView": true,
+        "text": "最終更新: 2026-12-06 ／ 対象バージョン: v1 認証 Exampl"
+      },
+      {
+        "selector": "body > div.layout > main.article > h1",
+        "tag": "h1",
+        "top": 128,
+        "inFirstView": true,
+        "text": "認証"
+      },
+      {
+        "selector": "h2#overview",
+        "tag": "h2",
+        "top": 302,
+        "inFirstView": true,
+        "text": "概要"
+      },
+      {
+        "selector": "h2#api-key",
+        "tag": "h2",
+        "top": 790,
+        "inFirstView": true,
+        "text": "API キーによる認証"
+      },
+      {
+        "selector": "h3#api-key-issue",
+        "tag": "h3",
+        "top": 937,
+        "inFirstView": false,
+        "text": "キーの発行"
+      },
+      {
+        "selector": "h3#api-key-use",
+        "tag": "h3",
+        "top": 1276,
+        "inFirstView": false,
+        "text": "リクエストへの付与"
+      },
+      {
+        "selector": "h2#oauth",
+        "tag": "h2",
+        "top": 2063,
+        "inFirstView": false,
+        "text": "アクセストークン（OAuth 2.0）"
+      },
+      {
+        "selector": "h3#oauth-flow",
+        "tag": "h3",
+        "top": 2210,
+        "inFirstView": false,
+        "text": "トークン取得の流れ"
+      },
+      {
+        "selector": "h3#oauth-refresh",
+        "tag": "h3",
+        "top": 3168,
+        "inFirstView": false,
+        "text": "トークンの更新"
+      },
+      {
+        "selector": "h2#errors",
+        "tag": "h2",
+        "top": 3760,
+        "inFirstView": false,
+        "text": "認証エラー"
+      },
+      {
+        "selector": "h2#best-practices",
+        "tag": "h2",
+        "top": 4679,
+        "inFirstView": false,
+        "text": "セキュリティのベストプラクティス"
+      },
+      {
+        "selector": "body > footer.site",
+        "tag": "footer",
+        "top": 5159,
+        "inFirstView": false,
+        "text": "© Example API Developer Documentation"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 133,
+      "area": 2743197,
+      "areaRatio": 0.364
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 5.39,
+    "worst": [
+      {
+        "selector": "main.article > div.code-block:nth-of-type(10) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "main.article > div.code-block:nth-of-type(4) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "main.article > div.code-block:nth-of-type(5) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "main.article > div.code-block:nth-of-type(6) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "main.article > div.code-block:nth-of-type(7) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "main.article > div.code-block:nth-of-type(8) > div.code-head > span",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#eef1f4"
+      },
+      {
+        "selector": "body > div.layout > main.article > div.meta:nth-of-type(1)",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "body > footer.site",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 13.6,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "body > header.site > span.crumb:nth-of-type(2)",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.4,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li:nth-of-type(2) > ol > li.sub:nth-of-type(1) > a",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li:nth-of-type(2) > ol > li.sub:nth-of-type(2) > a",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li:nth-of-type(3) > ol > li.sub:nth-of-type(1) > a",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li:nth-of-type(3) > ol > li.sub:nth-of-type(2) > a",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 14.1,
+        "fontWeight": "400",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "nav#toc > h2:nth-of-type(1)",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 12.8,
+        "fontWeight": "700",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "nav#toc > h2:nth-of-type(2)",
+        "ratio": 6.11,
+        "threshold": 4.5,
+        "fontSize": 12.8,
+        "fontWeight": "700",
+        "color": "#59636e",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "main.article > div.pager:nth-of-type(12) > span:nth-of-type(1) > a",
+        "ratio": 6.67,
+        "threshold": 4.5,
+        "fontSize": 15.2,
+        "fontWeight": "400",
+        "color": "#0a5cad",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "main.article > div.pager:nth-of-type(12) > span:nth-of-type(2) > a",
+        "ratio": 6.67,
+        "threshold": 4.5,
+        "fontSize": 15.2,
+        "fontWeight": "400",
+        "color": "#0a5cad",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "body > div.layout > main.article > div.note:nth-of-type(11)",
+        "ratio": 13.82,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#1f2328",
+        "background": "#e7f1fb"
+      },
+      {
+        "selector": "body > div.layout > main.article > div.note:nth-of-type(3)",
+        "ratio": 13.82,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#1f2328",
+        "background": "#e7f1fb"
+      },
+      {
+        "selector": "div.layout > main.article > div.note:nth-of-type(11) > strong",
+        "ratio": 13.82,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "700",
+        "color": "#1f2328",
+        "background": "#e7f1fb"
+      }
+    ]
+  }
+}

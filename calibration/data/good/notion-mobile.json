@@ -1,0 +1,742 @@
+{
+  "source": {
+    "url": "https://www.notion.com/"
+  },
+  "measuredAt": "2026-12-06T09:08:42.757Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://www.notion.com/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 4708
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 218,
+    "area": 14023239,
+    "areaRatio": 7.637
+  },
+  "borderRadius": {
+    "any": {
+      "count": 22,
+      "area": 524279,
+      "areaRatio": 0.286
+    },
+    "ge8": {
+      "count": 16,
+      "area": 147815,
+      "areaRatio": 0.081
+    },
+    "distribution": {
+      "kinds": 8,
+      "values": {
+        "6": {
+          "count": 6,
+          "area": 376464,
+          "areaRatio": 0.205
+        },
+        "16": {
+          "count": 4,
+          "area": 5989,
+          "areaRatio": 0.003
+        },
+        "19": {
+          "count": 1,
+          "area": 6226,
+          "areaRatio": 0.003
+        },
+        "20": {
+          "count": 2,
+          "area": 3200,
+          "areaRatio": 0.002
+        },
+        "22": {
+          "count": 3,
+          "area": 38187,
+          "areaRatio": 0.021
+        },
+        "24": {
+          "count": 4,
+          "area": 68736,
+          "areaRatio": 0.037
+        },
+        "38": {
+          "count": 1,
+          "area": 24804,
+          "areaRatio": 0.014
+        },
+        "8.2": {
+          "count": 1,
+          "area": 673,
+          "areaRatio": 0
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 4,
+    "area": 213036,
+    "areaRatio": 0.116
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 1,
+    "area": 24804,
+    "areaRatio": 0.014
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 15,
+      "values": {
+        "2": {
+          "count": 1,
+          "area": 1955,
+          "areaRatio": 0.001
+        },
+        "3": {
+          "count": 24,
+          "area": 61845,
+          "areaRatio": 0.034
+        },
+        "4": {
+          "count": 1,
+          "area": 673,
+          "areaRatio": 0
+        },
+        "6": {
+          "count": 4,
+          "area": 40142,
+          "areaRatio": 0.022
+        },
+        "8": {
+          "count": 30,
+          "area": 85926,
+          "areaRatio": 0.047
+        },
+        "9": {
+          "count": 1,
+          "area": 22196,
+          "areaRatio": 0.012
+        },
+        "11": {
+          "count": 1,
+          "area": 2917,
+          "areaRatio": 0.002
+        },
+        "12": {
+          "count": 5,
+          "area": 348736,
+          "areaRatio": 0.19
+        },
+        "16": {
+          "count": 27,
+          "area": 414389,
+          "areaRatio": 0.226
+        },
+        "20": {
+          "count": 4,
+          "area": 46628,
+          "areaRatio": 0.025
+        },
+        "23": {
+          "count": 3,
+          "area": 38187,
+          "areaRatio": 0.021
+        },
+        "24": {
+          "count": 4,
+          "area": 188549,
+          "areaRatio": 0.103
+        },
+        "40": {
+          "count": 2,
+          "area": 312432,
+          "areaRatio": 0.17
+        },
+        "48": {
+          "count": 1,
+          "area": 175868,
+          "areaRatio": 0.096
+        },
+        "120": {
+          "count": 1,
+          "area": 1138703,
+          "areaRatio": 0.62
+        }
+      }
+    },
+    "margin": {
+      "kinds": 6,
+      "values": {
+        "4": {
+          "count": 1,
+          "area": 673,
+          "areaRatio": 0
+        },
+        "26": {
+          "count": 1,
+          "area": 3307,
+          "areaRatio": 0.002
+        },
+        "32": {
+          "count": 3,
+          "area": 204468,
+          "areaRatio": 0.111
+        },
+        "-100": {
+          "count": 3,
+          "area": 188232,
+          "areaRatio": 0.103
+        },
+        "-24": {
+          "count": 2,
+          "area": 175317,
+          "areaRatio": 0.095
+        },
+        "-8": {
+          "count": 31,
+          "area": 85995,
+          "areaRatio": 0.047
+        }
+      }
+    },
+    "gap": {
+      "kinds": 9,
+      "values": {
+        "4": {
+          "count": 5,
+          "area": 85634,
+          "areaRatio": 0.047
+        },
+        "6": {
+          "count": 2,
+          "area": 2048,
+          "areaRatio": 0.001
+        },
+        "8": {
+          "count": 31,
+          "area": 91140,
+          "areaRatio": 0.05
+        },
+        "12": {
+          "count": 11,
+          "area": 691537,
+          "areaRatio": 0.377
+        },
+        "16": {
+          "count": 12,
+          "area": 423182,
+          "areaRatio": 0.23
+        },
+        "24": {
+          "count": 4,
+          "area": 890201,
+          "areaRatio": 0.485
+        },
+        "32": {
+          "count": 1,
+          "area": 72316,
+          "areaRatio": 0.039
+        },
+        "40": {
+          "count": 2,
+          "area": 378406,
+          "areaRatio": 0.206
+        },
+        "120": {
+          "count": 1,
+          "area": 1138703,
+          "areaRatio": 0.62
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 55,
+      "area": 399566,
+      "areaRatio": 0.218
+    },
+    "center": {
+      "count": 7,
+      "area": 125592,
+      "areaRatio": 0.068
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 6,
+      "values": {
+        "12": {
+          "count": 5,
+          "area": 18817,
+          "areaRatio": 0.01
+        },
+        "13": {
+          "count": 2,
+          "area": 4835,
+          "areaRatio": 0.003
+        },
+        "14": {
+          "count": 27,
+          "area": 49377,
+          "areaRatio": 0.027
+        },
+        "16": {
+          "count": 16,
+          "area": 210027,
+          "areaRatio": 0.114
+        },
+        "26": {
+          "count": 3,
+          "area": 49206,
+          "areaRatio": 0.027
+        },
+        "40": {
+          "count": 2,
+          "area": 67304,
+          "areaRatio": 0.037
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 4,
+      "values": {
+        "400": {
+          "count": 7,
+          "area": 120288,
+          "areaRatio": 0.066
+        },
+        "420": {
+          "count": 30,
+          "area": 66463,
+          "areaRatio": 0.036
+        },
+        "500": {
+          "count": 12,
+          "area": 95632,
+          "areaRatio": 0.052
+        },
+        "600": {
+          "count": 6,
+          "area": 117183,
+          "areaRatio": 0.064
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "die grotesk": {
+          "count": 54,
+          "area": 398893,
+          "areaRatio": 0.217
+        },
+        "notioninter": {
+          "count": 1,
+          "area": 673,
+          "areaRatio": 0
+        }
+      }
+    },
+    "heavy": {
+      "count": 6,
+      "area": 117183,
+      "areaRatio": 0.064
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 11,
+          "area": 168062,
+          "areaRatio": 0.092
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 1,
+      "values": {
+        "ppgYka_heroDockEntrance": {
+          "count": 1,
+          "area": 40560,
+          "areaRatio": 0.022
+        }
+      }
+    },
+    "transition": {
+      "count": 40,
+      "area": 337408,
+      "areaRatio": 0.184
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 3,
+      "area": 188232,
+      "areaRatio": 0.103
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > header.n7b-xa_header.hYLoNa_sectionBackground",
+        "tag": "header",
+        "top": 92,
+        "inFirstView": true,
+        "text": "ProductHow toEnterpriseResourcesNotion f"
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > header.n7b-xa_header.hYLoNa_sectionBackground > nav.QYbyBq_navigation.hYLoNa_sectionBackground",
+        "tag": "nav",
+        "top": 92,
+        "inFirstView": true,
+        "text": "ProductHow toEnterpriseResourcesNotion f"
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > main._18xgza_main._18xgza_withoutPadding",
+        "tag": "main",
+        "top": 156,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "div#__next > div.Ou2gtG_theme.thoEPa_theme > main._18xgza_main._18xgza_withoutPadding > header.surface._5TkrBW_container",
+        "tag": "header",
+        "top": 156,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "h1#dollywood-hero-heading",
+        "tag": "h1",
+        "top": 196,
+        "inFirstView": true,
+        "text": "A shared brain for your team and agents."
+      },
+      {
+        "selector": "h2#dollywood-agents-heading",
+        "tag": "h2",
+        "top": 1080,
+        "inFirstView": false,
+        "text": "Notion knows what your agents don’t."
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 1593,
+        "inFirstView": false,
+        "text": "Bring all your context together"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 1693,
+        "inFirstView": false,
+        "text": "Make any agent smarter"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 1793,
+        "inFirstView": false,
+        "text": "More control, lower cost"
+      },
+      {
+        "selector": "h2#dollywood-brain-heading",
+        "tag": "h2",
+        "top": 2001,
+        "inFirstView": false,
+        "text": "All your context, in one place."
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2565,
+        "inFirstView": false,
+        "text": "Know what everyone knows"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2665,
+        "inFirstView": false,
+        "text": "Do the work once"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "tag": "h3",
+        "top": 2765,
+        "inFirstView": false,
+        "text": "Have more “aha!” moments"
+      },
+      {
+        "selector": "h2#dollywood-teams-heading",
+        "tag": "h2",
+        "top": 2973,
+        "inFirstView": false,
+        "text": "The smartest teams already work this way"
+      },
+      {
+        "selector": "h2#dollywood-cta-heading",
+        "tag": "h2",
+        "top": 3677,
+        "inFirstView": false,
+        "text": "Join the new way of working."
+      },
+      {
+        "selector": "footer#site-footer",
+        "tag": "footer",
+        "top": 3999,
+        "inFirstView": false,
+        "text": "We shape our tools, and thereafter our t"
+      },
+      {
+        "selector": "footer#site-footer > div.e_tYXa_layout > div.lgnKUW_grid.U-iC1W_grid > nav.U-iC1W_nav",
+        "tag": "nav",
+        "top": 4118,
+        "inFirstView": false,
+        "text": "ProductFeaturesWhat's NewNotion AIPricin"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 55,
+      "area": 399566,
+      "areaRatio": 0.218
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 4.59,
+    "worst": [
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.lgnKUW_grid.U-iC1W_grid > div.Db2fhq_semanticTypography.Db2fhq_variantInteractionMenuListItemLabel:nth-of-type(3) > button.Db2fhq_semanticTypography.Db2fhq_notionNeue > span.z5BaEa_linkContent",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "footer#site-footer > div.e_tYXa_layout > div.lgnKUW_grid.U-iC1W_grid > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalContext",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#company",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#notionFor",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#product",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "li#resources",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "420",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(2) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(3) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 4.59,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#757575",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "ul.flex.flex-col:nth-of-type(4) > li.inline-fit.qf-KyW_menuListItem:nth-of-type(6) > a.inline-full.qf-KyW_menuListItemAnchor > span.Db2fhq_semanticTypography.Db2fhq_variantInteractionMenuListItemLabel",
+        "ratio": 5.53,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "420",
+        "color": "#696969",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.justify-start > div.Db2fhq_semanticTypography.Db2fhq_variantNavigationBody > div.flex.flex-col > span.Db2fhq_semanticTypography.Db2fhq_variantNavigationBody:nth-of-type(2)",
+        "ratio": 16.15,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "420",
+        "color": "#191919",
+        "background": "#f6f5f4"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > div.flex.flex-col:nth-of-type(3) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "header.surface._5TkrBW_container > div.Zc4oCG_heroGrid._5TkrBW_grid > div.Zc4oCG_item.Zc4oCG_regionContent:nth-of-type(1) > p.Db2fhq_semanticTypography.Db2fhq_variantGlobalDeck",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "section.e_tYXa_layout.MTkR5a_sectionLayout:nth-of-type(1) > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col:nth-of-type(2) > h3.Db2fhq_semanticTypography.Db2fhq_variantGlobalBody",
+        "ratio": 17.4,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "500",
+        "color": "#1a1a1a",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

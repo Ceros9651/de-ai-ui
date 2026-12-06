@@ -1,0 +1,630 @@
+{
+  "source": {
+    "file": "ai-screens/haiku-list/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:11.754Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/haiku-list/index.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 2841
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 101,
+    "area": 5037616,
+    "areaRatio": 4.547
+  },
+  "borderRadius": {
+    "any": {
+      "count": 29,
+      "area": 833355,
+      "areaRatio": 0.752
+    },
+    "ge8": {
+      "count": 21,
+      "area": 821413,
+      "areaRatio": 0.741
+    },
+    "distribution": {
+      "kinds": 4,
+      "values": {
+        "4": {
+          "count": 8,
+          "area": 11942,
+          "areaRatio": 0.011
+        },
+        "8": {
+          "count": 6,
+          "area": 20617,
+          "areaRatio": 0.019
+        },
+        "10": {
+          "count": 8,
+          "area": 782010,
+          "areaRatio": 0.706
+        },
+        "18.2": {
+          "count": 7,
+          "area": 18786,
+          "areaRatio": 0.017
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 8,
+    "area": 782010,
+    "areaRatio": 0.706
+  },
+  "gradient": {
+    "count": 8,
+    "area": 417600,
+    "areaRatio": 0.377
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 11,
+      "values": {
+        "3": {
+          "count": 8,
+          "area": 11942,
+          "areaRatio": 0.011
+        },
+        "6": {
+          "count": 7,
+          "area": 18786,
+          "areaRatio": 0.017
+        },
+        "8": {
+          "count": 9,
+          "area": 26079,
+          "areaRatio": 0.024
+        },
+        "12": {
+          "count": 16,
+          "area": 450523,
+          "areaRatio": 0.407
+        },
+        "14": {
+          "count": 1,
+          "area": 82357,
+          "areaRatio": 0.074
+        },
+        "16": {
+          "count": 8,
+          "area": 354374,
+          "areaRatio": 0.32
+        },
+        "18": {
+          "count": 8,
+          "area": 354374,
+          "areaRatio": 0.32
+        },
+        "20": {
+          "count": 3,
+          "area": 1107600,
+          "areaRatio": 1
+        },
+        "28": {
+          "count": 1,
+          "area": 1001325,
+          "areaRatio": 0.904
+        },
+        "34": {
+          "count": 1,
+          "area": 14137,
+          "areaRatio": 0.013
+        },
+        "60": {
+          "count": 1,
+          "area": 1001325,
+          "areaRatio": 0.904
+        }
+      }
+    },
+    "margin": {
+      "kinds": 3,
+      "values": {
+        "18": {
+          "count": 1,
+          "area": 12316,
+          "areaRatio": 0.011
+        },
+        "28": {
+          "count": 1,
+          "area": 242528,
+          "areaRatio": 0.219
+        },
+        "32": {
+          "count": 1,
+          "area": 12600,
+          "areaRatio": 0.011
+        }
+      }
+    },
+    "gap": {
+      "kinds": 5,
+      "values": {
+        "6": {
+          "count": 2,
+          "area": 40173,
+          "areaRatio": 0.036
+        },
+        "8": {
+          "count": 8,
+          "area": 354374,
+          "areaRatio": 0.32
+        },
+        "10": {
+          "count": 8,
+          "area": 47896,
+          "areaRatio": 0.043
+        },
+        "12": {
+          "count": 1,
+          "area": 12316,
+          "areaRatio": 0.011
+        },
+        "16": {
+          "count": 3,
+          "area": 897966,
+          "areaRatio": 0.81
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 58,
+      "area": 264945,
+      "areaRatio": 0.239
+    },
+    "center": {
+      "count": 13,
+      "area": 49184,
+      "areaRatio": 0.044
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 6,
+      "values": {
+        "12": {
+          "count": 32,
+          "area": 48276,
+          "areaRatio": 0.044
+        },
+        "13": {
+          "count": 1,
+          "area": 23918,
+          "areaRatio": 0.022
+        },
+        "14": {
+          "count": 15,
+          "area": 53962,
+          "areaRatio": 0.049
+        },
+        "16": {
+          "count": 6,
+          "area": 86814,
+          "areaRatio": 0.078
+        },
+        "20": {
+          "count": 3,
+          "area": 48878,
+          "areaRatio": 0.044
+        },
+        "22": {
+          "count": 1,
+          "area": 3097,
+          "areaRatio": 0.003
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 38,
+          "area": 110468,
+          "areaRatio": 0.1
+        },
+        "600": {
+          "count": 10,
+          "area": 15688,
+          "areaRatio": 0.014
+        },
+        "700": {
+          "count": 10,
+          "area": 138789,
+          "areaRatio": 0.125
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 1,
+      "values": {
+        "hiragino kaku gothic pron": {
+          "count": 58,
+          "area": 264945,
+          "areaRatio": 0.239
+        }
+      }
+    },
+    "heavy": {
+      "count": 20,
+      "area": 154477,
+      "areaRatio": 0.139
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 9,
+          "area": 135151,
+          "areaRatio": 0.122
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 8,
+      "area": 782010,
+      "areaRatio": 0.706
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 8,
+      "area": 782010,
+      "areaRatio": 0.706
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body > header.site-header",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Daily News すべて国際経済テクノロジー科学スポーツカルチャー"
+      },
+      {
+        "selector": "nav#categories",
+        "tag": "nav",
+        "top": 62,
+        "inFirstView": true,
+        "text": "すべて国際経済テクノロジー科学スポーツカルチャー"
+      },
+      {
+        "selector": "body > main",
+        "tag": "main",
+        "top": 212,
+        "inFirstView": true,
+        "text": "テクノロジー国内企業が生成 AI の社内導入を加速、業務効率化の成果が相次ぐ複数"
+      },
+      {
+        "selector": "section#featured > a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 407,
+        "inFirstView": true,
+        "text": "国内企業が生成 AI の社内導入を加速、業務効率化の成果が相次ぐ"
+      },
+      {
+        "selector": "section#featured > a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 747,
+        "inFirstView": true,
+        "text": "日銀が金融政策の据え置きを決定、物価動向を注視する方針を示す"
+      },
+      {
+        "selector": "h1#list-heading",
+        "tag": "h1",
+        "top": 961,
+        "inFirstView": false,
+        "text": "新着記事"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 1181,
+        "inFirstView": false,
+        "text": "欧州各国が気候変動対策の新たな枠組みで合意、産業への影響が焦点に"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 1457,
+        "inFirstView": false,
+        "text": "深海で新種の発光生物を複数確認、研究チームが発表"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(3) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 1732,
+        "inFirstView": false,
+        "text": "冬季大会の代表選考が終了、若手選手の起用が注目を集める"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(4) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 2008,
+        "inFirstView": false,
+        "text": "地方美術館の企画展が来場者数で過去最高を記録"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(5) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 2284,
+        "inFirstView": false,
+        "text": "オープンソースのデータベースが大規模アップデート、性能と安全性を改善"
+      },
+      {
+        "selector": "section#article-list > a.card:nth-of-type(6) > div.card-body:nth-of-type(2) > h2",
+        "tag": "h2",
+        "top": 2559,
+        "inFirstView": false,
+        "text": "中小企業向けの省エネ補助金、申請受付を来年一月まで延長"
+      },
+      {
+        "selector": "nav#pagination",
+        "tag": "nav",
+        "top": 2684,
+        "inFirstView": false,
+        "text": "<123>"
+      },
+      {
+        "selector": "body > footer.site-footer",
+        "tag": "footer",
+        "top": 2780,
+        "inFirstView": false,
+        "text": "© Daily News. All rights reserved."
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 50,
+      "area": 253003,
+      "areaRatio": 0.228
+    },
+    "failing": {
+      "count": 2,
+      "area": 3202,
+      "areaRatio": 0.003
+    },
+    "undetermined": {
+      "count": 8,
+      "area": 11942,
+      "areaRatio": 0.011
+    },
+    "minRatio": 4.43,
+    "worst": [
+      {
+        "selector": "span#result-count",
+        "ratio": 4.43,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#f4f5f7"
+      },
+      {
+        "selector": "nav#categories > button:nth-of-type(1)",
+        "ratio": 4.48,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "600",
+        "color": "#2563eb",
+        "background": "#e8efff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(1) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(2) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(3) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(3) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(3) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(4) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(1)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(4) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(2)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      },
+      {
+        "selector": "a.card:nth-of-type(4) > div.card-body:nth-of-type(2) > div.meta > span:nth-of-type(3)",
+        "ratio": 4.83,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#6b7280",
+        "background": "#ffffff"
+      }
+    ]
+  }
+}

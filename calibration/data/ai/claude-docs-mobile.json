@@ -1,0 +1,669 @@
+{
+  "source": {
+    "file": "ai-screens/claude-docs/index.html"
+  },
+  "measuredAt": "2026-12-06T09:12:09.106Z",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "meta": {
+    "version": "4",
+    "url": "file:///C:/Users/Oshit/Desktop/Dev/de-ai-ui/calibration/ai-screens/claude-docs/index.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 390,
+      "height": 2568
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 98,
+    "area": 4331861,
+    "areaRatio": 4.325
+  },
+  "borderRadius": {
+    "any": {
+      "count": 18,
+      "area": 127494,
+      "areaRatio": 0.127
+    },
+    "ge8": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "distribution": {
+      "kinds": 2,
+      "values": {
+        "3": {
+          "count": 13,
+          "area": 27469,
+          "areaRatio": 0.027
+        },
+        "4": {
+          "count": 5,
+          "area": 100025,
+          "areaRatio": 0.1
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 11,
+      "values": {
+        "1": {
+          "count": 11,
+          "area": 24953,
+          "areaRatio": 0.025
+        },
+        "2": {
+          "count": 2,
+          "area": 2516,
+          "areaRatio": 0.003
+        },
+        "4": {
+          "count": 6,
+          "area": 66690,
+          "areaRatio": 0.067
+        },
+        "5": {
+          "count": 14,
+          "area": 31975,
+          "areaRatio": 0.032
+        },
+        "8": {
+          "count": 21,
+          "area": 227335,
+          "areaRatio": 0.227
+        },
+        "10": {
+          "count": 27,
+          "area": 292350,
+          "areaRatio": 0.292
+        },
+        "14": {
+          "count": 6,
+          "area": 141073,
+          "areaRatio": 0.141
+        },
+        "16": {
+          "count": 4,
+          "area": 149946,
+          "areaRatio": 0.15
+        },
+        "24": {
+          "count": 2,
+          "area": 1001521,
+          "areaRatio": 1
+        },
+        "32": {
+          "count": 1,
+          "area": 960473,
+          "areaRatio": 0.959
+        },
+        "80": {
+          "count": 1,
+          "area": 960473,
+          "areaRatio": 0.959
+        }
+      }
+    },
+    "margin": {
+      "kinds": 11,
+      "values": {
+        "4": {
+          "count": 1,
+          "area": 9576,
+          "areaRatio": 0.01
+        },
+        "6": {
+          "count": 1,
+          "area": 7781,
+          "areaRatio": 0.008
+        },
+        "8": {
+          "count": 5,
+          "area": 61305,
+          "areaRatio": 0.061
+        },
+        "12": {
+          "count": 3,
+          "area": 194587,
+          "areaRatio": 0.194
+        },
+        "14": {
+          "count": 3,
+          "area": 104546,
+          "areaRatio": 0.104
+        },
+        "16": {
+          "count": 4,
+          "area": 105544,
+          "areaRatio": 0.105
+        },
+        "18": {
+          "count": 1,
+          "area": 42750,
+          "areaRatio": 0.043
+        },
+        "24": {
+          "count": 3,
+          "area": 76266,
+          "areaRatio": 0.076
+        },
+        "28": {
+          "count": 1,
+          "area": 38304,
+          "areaRatio": 0.038
+        },
+        "40": {
+          "count": 3,
+          "area": 46941,
+          "areaRatio": 0.047
+        },
+        "56": {
+          "count": 1,
+          "area": 14193,
+          "areaRatio": 0.014
+        }
+      }
+    },
+    "gap": {
+      "kinds": 4,
+      "values": {
+        "2": {
+          "count": 1,
+          "area": 11543,
+          "areaRatio": 0.012
+        },
+        "18": {
+          "count": 1,
+          "area": 5447,
+          "areaRatio": 0.005
+        },
+        "20": {
+          "count": 1,
+          "area": 41048,
+          "areaRatio": 0.041
+        },
+        "40": {
+          "count": 1,
+          "area": 960473,
+          "areaRatio": 0.959
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 56,
+      "area": 606223,
+      "areaRatio": 0.605
+    },
+    "center": {
+      "count": 5,
+      "area": 9538,
+      "areaRatio": 0.01
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 12,
+      "values": {
+        "12": {
+          "count": 4,
+          "area": 16880,
+          "areaRatio": 0.017
+        },
+        "13": {
+          "count": 8,
+          "area": 49431,
+          "areaRatio": 0.049
+        },
+        "14": {
+          "count": 11,
+          "area": 75551,
+          "areaRatio": 0.075
+        },
+        "15": {
+          "count": 2,
+          "area": 47500,
+          "areaRatio": 0.047
+        },
+        "16": {
+          "count": 6,
+          "area": 153424,
+          "areaRatio": 0.153
+        },
+        "17": {
+          "count": 1,
+          "area": 5330,
+          "areaRatio": 0.005
+        },
+        "21": {
+          "count": 3,
+          "area": 46941,
+          "areaRatio": 0.047
+        },
+        "30": {
+          "count": 1,
+          "area": 13851,
+          "areaRatio": 0.014
+        },
+        "12.2": {
+          "count": 2,
+          "area": 66816,
+          "areaRatio": 0.067
+        },
+        "13.1": {
+          "count": 8,
+          "area": 19568,
+          "areaRatio": 0.02
+        },
+        "14.4": {
+          "count": 3,
+          "area": 5385,
+          "areaRatio": 0.005
+        },
+        "14.5": {
+          "count": 7,
+          "area": 105546,
+          "areaRatio": 0.105
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 42,
+          "area": 465668,
+          "areaRatio": 0.465
+        },
+        "600": {
+          "count": 3,
+          "area": 25479,
+          "areaRatio": 0.025
+        },
+        "700": {
+          "count": 11,
+          "area": 115076,
+          "areaRatio": 0.115
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "consolas": {
+          "count": 13,
+          "area": 91769,
+          "areaRatio": 0.092
+        },
+        "hiragino sans": {
+          "count": 43,
+          "area": 514454,
+          "areaRatio": 0.514
+        }
+      }
+    },
+    "heavy": {
+      "count": 14,
+      "area": 140555,
+      "areaRatio": 0.14
+    },
+    "headingLetterSpacing": {
+      "kinds": 1,
+      "values": {
+        "0": {
+          "count": 7,
+          "area": 84732,
+          "areaRatio": 0.085
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "svgList": [],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "transitionAll": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 844,
+    "items": [
+      {
+        "selector": "body > header",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Ledgerline Developers ガイド API リファレンス 変更履"
+      },
+      {
+        "selector": "body > header > nav",
+        "tag": "nav",
+        "top": 64,
+        "inFirstView": true,
+        "text": "ガイド API リファレンス 変更履歴"
+      },
+      {
+        "selector": "body > div.layout > aside.side",
+        "tag": "aside",
+        "top": 2187,
+        "inFirstView": false,
+        "text": "はじめに 概要 認証 リクエストとレスポンス リソース 請求書 取引先 Webh"
+      },
+      {
+        "selector": "body > div.layout > aside.side > h2:nth-of-type(1)",
+        "tag": "h2",
+        "top": 2187,
+        "inFirstView": false,
+        "text": "はじめに"
+      },
+      {
+        "selector": "body > div.layout > aside.side > h2:nth-of-type(2)",
+        "tag": "h2",
+        "top": 2338,
+        "inFirstView": false,
+        "text": "リソース"
+      },
+      {
+        "selector": "body > div.layout > article > h1",
+        "tag": "h1",
+        "top": 166,
+        "inFirstView": true,
+        "text": "認証"
+      },
+      {
+        "selector": "h2#api-key",
+        "tag": "h2",
+        "top": 371,
+        "inFirstView": true,
+        "text": "API キーを使う"
+      },
+      {
+        "selector": "h2#oauth",
+        "tag": "h2",
+        "top": 821,
+        "inFirstView": true,
+        "text": "OAuth 2.0 を使う"
+      },
+      {
+        "selector": "h3#scopes",
+        "tag": "h3",
+        "top": 1307,
+        "inFirstView": false,
+        "text": "スコープ"
+      },
+      {
+        "selector": "h2#errors",
+        "tag": "h2",
+        "top": 1598,
+        "inFirstView": false,
+        "text": "認証エラー"
+      },
+      {
+        "selector": "body > div.layout > article > nav.pn",
+        "tag": "nav",
+        "top": 2106,
+        "inFirstView": false,
+        "text": "← 概要 リクエストとレスポンス →"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 56,
+      "area": 606223,
+      "areaRatio": 0.605
+    },
+    "failing": {
+      "count": 2,
+      "area": 2516,
+      "areaRatio": 0.003
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 1.14,
+    "worst": [
+      {
+        "selector": "div.layout > article > div.code:nth-of-type(2) > button.copy",
+        "ratio": 1.14,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#e8ece9",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "div.layout > article > div.code:nth-of-type(4) > button.copy",
+        "ratio": 1.14,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "400",
+        "color": "#e8ece9",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "aside.side > ul:nth-of-type(1) > li:nth-of-type(1) > a",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "aside.side > ul:nth-of-type(1) > li:nth-of-type(3) > a",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "aside.side > ul:nth-of-type(2) > li:nth-of-type(1) > a",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "aside.side > ul:nth-of-type(2) > li:nth-of-type(2) > a",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "aside.side > ul:nth-of-type(2) > li:nth-of-type(3) > a",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > div.layout > article > p.crumb:nth-of-type(1)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > div.layout > article > p.lead:nth-of-type(2)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 16,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > div.layout > aside.side > h2:nth-of-type(1)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > div.layout > aside.side > h2:nth-of-type(2)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > header > nav > a:nth-of-type(1)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "body > header > nav > a:nth-of-type(3)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "div.layout > article > div.tabs:nth-of-type(1) > button:nth-of-type(2)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "div.layout > article > div.tabs:nth-of-type(1) > button:nth-of-type(3)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "400",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "table:nth-of-type(1) > thead > tr > th:nth-of-type(1)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "700",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "table:nth-of-type(1) > thead > tr > th:nth-of-type(2)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "700",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "table:nth-of-type(2) > thead > tr > th:nth-of-type(1)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "700",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "table:nth-of-type(2) > thead > tr > th:nth-of-type(2)",
+        "ratio": 5.39,
+        "threshold": 4.5,
+        "fontSize": 13,
+        "fontWeight": "700",
+        "color": "#6b675f",
+        "background": "#fbfaf7"
+      },
+      {
+        "selector": "div.layout > article > nav.pn > a:nth-of-type(1)",
+        "ratio": 7.2,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#1f5f4a",
+        "background": "#fbfaf7"
+      }
+    ]
+  }
+}

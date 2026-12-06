@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskline | チームの仕事が迷わず進むタスク管理</title>
+<style>
+:root{--ink:#1c1b19;--muted:#5d5a54;--bg:#faf8f4;--card:#fff;--line:#e4dfd5;--accent:#c2410c;--accent-d:#9a3412;--green:#2f6b4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:20px;letter-spacing:.02em;text-decoration:none}
+nav a{margin-left:24px;text-decoration:none;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:4px;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn:hover{background:var(--accent-d)}
+.btn.sub{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.sub:hover{background:var(--ink);color:#fff}
+.hero{padding:80px 0 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:40px;line-height:1.4;margin:0 0 20px}
+.hero p{color:var(--muted);margin:0 0 28px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.board{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px}
+.col h4{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;margin-bottom:8px;line-height:1.5}
+.item.done{text-decoration:line-through;color:var(--muted)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 32px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.feat h3{margin:0 0 8px;font-size:17px}
+.feat p{margin:0;font-size:14px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.plan.main{border:2px solid var(--accent)}
+.plan h3{margin:0}
+.price{font-size:30px;font-weight:700;margin:8px 0}
+.price small{font-size:13px;font-weight:400;color:var(--muted)}
+.plan ul{padding-left:18px;margin:0;font-size:14px;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input{flex:1;min-width:220px;padding:12px;border:1px solid var(--ink);border-radius:4px;font-size:15px;font-family:inherit}
+#msg{margin-top:12px;color:var(--green);font-weight:700;min-height:1.8em}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.hero,.feat,.plans{grid-template-columns:1fr}h1{font-size:30px}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#">Taskline</a>
+<nav><a href="#features">機能</a><a href="#pricing">料金</a><a href="#faq">よくある質問</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<h1>チームの「次にやること」が、全員にひと目で伝わる。</h1>
+<p>Taskline は、担当・期限・進み具合を一か所にまとめるタスク管理ツールです。確認のための会議やチャットを減らし、本来の仕事に時間を使えます。</p>
+<div class="btns"><a class="btn" href="#start">14日間無料で試す</a><a class="btn sub" href="#features">機能を見る</a></div>
+</div>
+<div class="board" aria-label="ボードの例">
+<div class="col"><h4>未着手</h4><div class="item">見積書の雛形を更新</div><div class="item">採用ページの文言確認</div></div>
+<div class="col"><h4>進行中</h4><div class="item">月次レポート作成<br>12/10 田中</div></div>
+<div class="col"><h4>完了</h4><div class="item done">請求フロー見直し</div><div class="item done">議事録の共有</div></div>
+</div>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>必要な機能に絞りました</h2>
+<p class="lead">多機能さよりも、毎日迷わず使えることを大切にしています。</p>
+<div class="feat">
+<div><h3>ボードとリストの切り替え</h3><p>流れを見たいときはボード、締め切り順に確認したいときはリスト。同じデータを好きな形で見られます。</p></div>
+<div><h3>期限のリマインド</h3><p>期限の前日と当日にメールでお知らせ。通知の頻度は個人ごとに調整できます。</p></div>
+<div><h3>担当と進捗の見える化</h3><p>誰が何を抱えているかを一覧で確認でき、偏りに早めに気づけます。</p></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>料金</h2>
+<p class="lead">価格は税込です。プランはいつでも変更できます。</p>
+<div class="plans">
+<div class="plan"><h3>フリー</h3><div class="price">0円<small> / 月</small></div><ul><li>3人まで</li><li>プロジェクト 3件</li><li>基本のボード表示</li></ul></div>
+<div class="plan main"><h3>チーム</h3><div class="price">600円<small> / 1人・月</small></div><ul><li>人数無制限</li><li>プロジェクト無制限</li><li>期限リマインド</li></ul></div>
+<div class="plan"><h3>ビジネス</h3><div class="price">1,200円<small> / 1人・月</small></div><ul><li>チームの全機能</li><li>権限管理</li><li>優先サポート</li></ul></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>よくある質問</h2>
+<details><summary>無料期間が終わったらどうなりますか？</summary><p>自動で課金されることはありません。フリープランに切り替わり、データはそのまま残ります。</p></details>
+<details><summary>他のツールからデータを移せますか？</summary><p>CSV ファイルの取り込みに対応しています。</p></details>
+<details><summary>スマートフォンでも使えますか？</summary><p>ブラウザから、スマートフォンでも同じ画面で操作できます。</p></details>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>まずは14日間、無料で。</h2>
+<p class="lead">メールアドレスだけで始められます。クレジットカードは不要です。</p>
+<form id="f"><input type="email" id="email" placeholder="you@example.com" aria-label="メールアドレス" required><button class="btn" type="submit">無料で始める</button></form>
+<div id="msg" role="status"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Taskline</div></footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('msg').textContent=document.getElementById('email').value+' に案内を送りました。';
+});
+</script>
+</body>
+</html>

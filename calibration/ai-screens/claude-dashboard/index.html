@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タスクダッシュボード</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#fff; --text:#1f2430; --muted:#5f6675; --border:#dfe2e8;
+  --accent:#2f5bd8; --accent-soft:#e6ecfb; --ok:#1f8a4c; --warn:#b26a00; --danger:#c0392b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:#1f2430;color:#d7dbe4;padding:20px 12px}
+nav h1{font-size:15px;margin:0 8px 20px;color:#fff}
+nav a{display:block;padding:8px 10px;border-radius:4px;color:inherit;text-decoration:none;margin-bottom:2px}
+nav a.active,nav a:hover{background:#343b4d;color:#fff}
+main{padding:24px 28px;max-width:1100px}
+header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+header.top h2{margin:0;font-size:20px}
+button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:14px 16px}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .value{font-size:26px;font-weight:600}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+h3{margin:0 0 12px;font-size:14px}
+ul.tasks{list-style:none;margin:0;padding:0}
+ul.tasks li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+ul.tasks li:first-child{border-top:0}
+ul.tasks .title{flex:1}
+ul.tasks li.done .title{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:12px;padding:1px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent)}
+.tag.high{background:#fbe6e3;color:var(--danger)}
+.tag.mid{background:#fdf0dc;color:var(--warn)}
+.due{color:var(--muted);font-size:12px;min-width:48px;text-align:right}
+.bar{height:8px;background:#e8eaef;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;font-size:13px}
+.filters{display:flex;gap:6px;margin-bottom:10px}
+.filters button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  nav{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav aria-label="メインメニュー">
+    <h1>タスク管理</h1>
+    <a href="#" class="active">ダッシュボード</a>
+    <a href="#">タスク一覧</a>
+    <a href="#">プロジェクト</a>
+    <a href="#">カレンダー</a>
+    <a href="#">設定</a>
+  </nav>
+  <main>
+    <header class="top">
+      <h2>ダッシュボード</h2>
+      <button class="primary" id="add">タスクを追加</button>
+    </header>
+
+    <section class="stats" aria-label="サマリー">
+      <div class="card stat"><div class="label">全タスク</div><div class="value" id="s-all">0</div></div>
+      <div class="card stat"><div class="label">完了</div><div class="value" id="s-done">0</div></div>
+      <div class="card stat"><div class="label">未完了</div><div class="value" id="s-open">0</div></div>
+      <div class="card stat"><div class="label">期限が近い</div><div class="value" id="s-soon">0</div></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="タスク">
+        <h3>タスク</h3>
+        <div class="filters" role="group" aria-label="絞り込み">
+          <button aria-pressed="true" data-f="all">すべて</button>
+          <button aria-pressed="false" data-f="open">未完了</button>
+          <button aria-pressed="false" data-f="done">完了</button>
+        </div>
+        <ul class="tasks" id="list"></ul>
+      </section>
+      <section class="card" aria-label="プロジェクト進捗">
+        <h3>プロジェクト進捗</h3>
+        <div id="projects"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const tasks=[
+  {t:"週次レポートを作成",p:"高",d:"今日",done:false,soon:true},
+  {t:"デザインレビューの準備",p:"中",d:"明日",done:false,soon:true},
+  {t:"API 仕様書の更新",p:"中",d:"12/10",done:false,soon:false},
+  {t:"顧客ヒアリングの日程調整",p:"低",d:"12/12",done:true,soon:false},
+  {t:"バグ修正 #142",p:"高",d:"12/08",done:true,soon:false},
+  {t:"チームの振り返り会議",p:"低",d:"12/15",done:false,soon:false}
+];
+const projects=[["Web リニューアル",72],["モバイルアプリ",45],["社内ツール改善",90]];
+let filter="all";
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML="";
+  tasks.forEach((k,i)=>{
+    if(filter==="open"&&k.done||filter==="done"&&!k.done)return;
+    const li=document.createElement("li");
+    if(k.done)li.className="done";
+    const id="t"+i;
+    li.innerHTML=`<input type="checkbox" id="${id}" ${k.done?"checked":""}><label class="title" for="${id}">${k.t}</label><span class="tag ${k.p==="高"?"high":k.p==="中"?"mid":""}">${k.p}</span><span class="due">${k.d}</span>`;
+    li.querySelector("input").addEventListener("change",e=>{k.done=e.target.checked;render();stats()});
+    list.appendChild(li);
+  });
+}
+function stats(){
+  const done=tasks.filter(k=>k.done).length;
+  s("s-all",tasks.length);s("s-done",done);s("s-open",tasks.length-done);
+  s("s-soon",tasks.filter(k=>k.soon&&!k.done).length);
+}
+function s(id,v){document.getElementById(id).textContent=v}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+}));
+document.getElementById("add").addEventListener("click",()=>{
+  const n=prompt("タスク名を入力してください");
+  if(n&&n.trim()){tasks.unshift({t:n.trim(),p:"中",d:"未定",done:false,soon:false});render();stats()}
+});
+document.getElementById("projects").innerHTML=projects.map(([n,v])=>`<div class="row"><span>${n}</span><span>${v}%</span></div><div class="bar" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100" aria-label="${n}"><span style="width:${v}%"></span></div>`).join("");
+render();stats();
+</script>
+</body>
+</html>

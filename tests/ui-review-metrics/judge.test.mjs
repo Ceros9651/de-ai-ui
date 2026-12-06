@@ -56,6 +56,8 @@ const vpWith = (overrides) => {
   for (const [path, value] of Object.entries(overrides)) set(vp, path, value);
   return vp;
 };
+// 上限を外した閾値（judge の表示の確認用。較正で付いた上限に左右されない）
+const PLAIN = THRESHOLDS.map((t) => ({ ...t, confidenceCap: undefined }));
 const T = Object.fromEntries(THRESHOLDS.map((t) => [t.id, t]));
 const resultOf = (id, overrides) => T[id].evaluate(vpWith(overrides)).result;
 
@@ -207,12 +209,12 @@ test("judge: ビューポートが列の表と、超えた閾値の行を出す�
       desktop: vpWith({ "borderRadius.ge8.areaRatio": 0.26 }),
     },
   };
-  const out = judge(metrics);
+  const out = judge(metrics, PLAIN);
   assert.match(out, /^\| 閾値 \| カテゴリ \| desktop \| mobile \|$/m);
   assert.match(out, /^\| R1 \| 角丸カード \| 手前（areaRatio 0\.26） \| 超え（areaRatio 0\.42） \|$/m);
   assert.match(out, /^超えた閾値: R1（mobile）, I1（mobile）$/m);
   assert.doesNotMatch(out, /警告/);
-  assert.equal(judge(metrics), out);
+  assert.equal(judge(metrics, PLAIN), out);
 });
 
 test("judge: 超えた閾値が無ければ「なし」、バージョン違いは警告", () => {
@@ -308,4 +310,49 @@ test("judge: 新しいカテゴリの行が表に出る", () => {
   });
   assert.match(md, /^\| Y2 \| タイポグラフィ \| 超え（太字の割合 0\.5） \|$/m);
   assert.match(md, /^\| A2 \| アニメーション \| 超え（hover で動く 3） \|$/m);
+});
+
+// ---- 確信度の上限（confidenceCap） ----
+
+test("judge: 上限を持つ閾値が超えのとき、上限の行と超えた閾値の一覧への併記が出る", () => {
+  const capped = PLAIN.map((t) => (t.id === "R1" ? { ...t, confidenceCap: "中" } : t));
+  const metrics = {
+    viewports: {
+      mobile: vpWith({ "borderRadius.ge8.areaRatio": 0.42, "icons.emoji.chars": 2 }),
+      desktop: vpWith({ "borderRadius.ge8.areaRatio": 0.5 }),
+    },
+  };
+  const out = judge(metrics, capped);
+  assert.match(out, /^超えた閾値: R1（desktop, mobile・上限 中）, I1（mobile）$/m);
+  assert.match(out, /^確信度の上限: R1（中）$/m);
+});
+
+test("judge: 上限を持つ閾値が無ければ上限の行は出ない", () => {
+  const out = judge({ viewports: { mobile: vpWith({ "borderRadius.ge8.areaRatio": 0.42 }) } }, PLAIN);
+  assert.doesNotMatch(out, /確信度の上限/);
+  assert.doesNotMatch(out, /上限 /);
+});
+
+test("anti-patterns.md の確信度の上限の一覧が THRESHOLDS の confidenceCap と一致する", () => {
+  const md = readFileSync(
+    fileURLToPath(new URL("../../plugins/de-ai-ui/skills/ui-review/anti-patterns.md", import.meta.url)),
+    "utf8"
+  );
+  const start = md.indexOf("#### 確信度の上限がある閾値");
+  assert.ok(start >= 0, "anti-patterns.md に「確信度の上限がある閾値」の小見出しが無い");
+  const rest = md.slice(start).split("\n").slice(1);
+  const end = rest.findIndex((l) => /^#{1,4} /.test(l));
+  const section = (end === -1 ? rest : rest.slice(0, end)).join("\n");
+  const listed = {};
+  for (const m of section.matchAll(/^- ([A-Z]\d+): (中|低)/gm)) listed[m[1]] = m[2];
+  const actual = Object.fromEntries(THRESHOLDS.filter((t) => t.confidenceCap).map((t) => [t.id, t.confidenceCap]));
+  assert.deepEqual(listed, actual);
+});
+
+test("較正の結果: 上限を持つ閾値は I1・G1・G3・S2・S3・A2 で、すべて「中」", () => {
+  const caps = Object.fromEntries(THRESHOLDS.filter((t) => t.confidenceCap).map((t) => [t.id, t.confidenceCap]));
+  assert.deepEqual(caps, { I1: "中", G1: "中", G3: "中", S2: "中", S3: "中", A2: "中" });
+  const out = judge({ viewports: { mobile: vpWith({ "icons.emoji.chars": 2 }) } });
+  assert.match(out, /^超えた閾値: I1（mobile・上限 中）$/m);
+  assert.match(out, /^確信度の上限: I1（中）, G1（中）, G3（中）, S2（中）, S3（中）, A2（中）$/m);
 });

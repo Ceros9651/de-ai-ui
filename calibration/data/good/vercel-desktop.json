@@ -1,0 +1,844 @@
+{
+  "source": {
+    "url": "https://vercel.com/"
+  },
+  "measuredAt": "2026-12-06T09:07:21.046Z",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "meta": {
+    "version": "4",
+    "url": "https://vercel.com/",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "colorScheme": "light",
+    "documentSize": {
+      "width": 1440,
+      "height": 5333
+    },
+    "measuredAt": "2026-01-15T03:00:00.000Z"
+  },
+  "elements": {
+    "count": 350,
+    "area": 73365344,
+    "areaRatio": 9.553
+  },
+  "borderRadius": {
+    "any": {
+      "count": 10,
+      "area": 814142,
+      "areaRatio": 0.106
+    },
+    "ge8": {
+      "count": 4,
+      "area": 25572,
+      "areaRatio": 0.003
+    },
+    "distribution": {
+      "kinds": 2,
+      "values": {
+        "6": {
+          "count": 6,
+          "area": 788570,
+          "areaRatio": 0.103
+        },
+        "20": {
+          "count": 4,
+          "area": 25572,
+          "areaRatio": 0.003
+        }
+      }
+    }
+  },
+  "boxShadow": {
+    "count": 1,
+    "area": 10473,
+    "areaRatio": 0.001
+  },
+  "gradient": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "backdropFilter": {
+    "count": 0,
+    "area": 0,
+    "areaRatio": 0
+  },
+  "spacing": {
+    "padding": {
+      "kinds": 10,
+      "values": {
+        "1": {
+          "count": 2,
+          "area": 1479264,
+          "areaRatio": 0.193
+        },
+        "2": {
+          "count": 161,
+          "area": 594400,
+          "areaRatio": 0.077
+        },
+        "6": {
+          "count": 14,
+          "area": 34536,
+          "areaRatio": 0.004
+        },
+        "8": {
+          "count": 10,
+          "area": 77400,
+          "areaRatio": 0.01
+        },
+        "12": {
+          "count": 8,
+          "area": 36969,
+          "areaRatio": 0.005
+        },
+        "16": {
+          "count": 1,
+          "area": 35753,
+          "areaRatio": 0.005
+        },
+        "20": {
+          "count": 3,
+          "area": 780900,
+          "areaRatio": 0.102
+        },
+        "24": {
+          "count": 5,
+          "area": 7922017,
+          "areaRatio": 1.032
+        },
+        "32": {
+          "count": 1,
+          "area": 55328,
+          "areaRatio": 0.007
+        },
+        "40": {
+          "count": 3,
+          "area": 2041640,
+          "areaRatio": 0.266
+        }
+      }
+    },
+    "margin": {
+      "kinds": 13,
+      "values": {
+        "2": {
+          "count": 1,
+          "area": 256,
+          "areaRatio": 0
+        },
+        "3": {
+          "count": 1,
+          "area": 1344,
+          "areaRatio": 0
+        },
+        "4": {
+          "count": 1,
+          "area": 256,
+          "areaRatio": 0
+        },
+        "12": {
+          "count": 12,
+          "area": 50880,
+          "areaRatio": 0.007
+        },
+        "40": {
+          "count": 1,
+          "area": 55680,
+          "areaRatio": 0.007
+        },
+        "80": {
+          "count": 1,
+          "area": 810144,
+          "areaRatio": 0.105
+        },
+        "208": {
+          "count": 2,
+          "area": 4289209,
+          "areaRatio": 0.559
+        },
+        "276": {
+          "count": 1,
+          "area": 189312,
+          "areaRatio": 0.025
+        },
+        "-64": {
+          "count": 1,
+          "area": 92160,
+          "areaRatio": 0.012
+        },
+        "-8": {
+          "count": 1,
+          "area": 1258,
+          "areaRatio": 0
+        },
+        "-2": {
+          "count": 78,
+          "area": 139065,
+          "areaRatio": 0.018
+        },
+        "-1": {
+          "count": 1,
+          "area": 669120,
+          "areaRatio": 0.087
+        },
+        "719.2": {
+          "count": 1,
+          "area": 8438,
+          "areaRatio": 0.001
+        }
+      }
+    },
+    "gap": {
+      "kinds": 12,
+      "values": {
+        "3": {
+          "count": 2,
+          "area": 6356,
+          "areaRatio": 0.001
+        },
+        "4": {
+          "count": 9,
+          "area": 549649,
+          "areaRatio": 0.072
+        },
+        "6": {
+          "count": 83,
+          "area": 348417,
+          "areaRatio": 0.045
+        },
+        "8": {
+          "count": 1,
+          "area": 55328,
+          "areaRatio": 0.007
+        },
+        "12": {
+          "count": 5,
+          "area": 182811,
+          "areaRatio": 0.024
+        },
+        "16": {
+          "count": 1,
+          "area": 77952,
+          "areaRatio": 0.01
+        },
+        "20": {
+          "count": 8,
+          "area": 3275587,
+          "areaRatio": 0.427
+        },
+        "24": {
+          "count": 1,
+          "area": 792983,
+          "areaRatio": 0.103
+        },
+        "32": {
+          "count": 2,
+          "area": 150048,
+          "areaRatio": 0.02
+        },
+        "40": {
+          "count": 3,
+          "area": 238428,
+          "areaRatio": 0.031
+        },
+        "44": {
+          "count": 3,
+          "area": 2575179,
+          "areaRatio": 0.335
+        },
+        "256": {
+          "count": 1,
+          "area": 3289753,
+          "areaRatio": 0.428
+        }
+      }
+    }
+  },
+  "textAlignCenter": {
+    "textElements": {
+      "count": 140,
+      "area": 922892,
+      "areaRatio": 0.12
+    },
+    "center": {
+      "count": 4,
+      "area": 45681,
+      "areaRatio": 0.006
+    }
+  },
+  "typography": {
+    "fontSize": {
+      "kinds": 6,
+      "values": {
+        "11": {
+          "count": 5,
+          "area": 3985,
+          "areaRatio": 0.001
+        },
+        "14": {
+          "count": 114,
+          "area": 322799,
+          "areaRatio": 0.042
+        },
+        "16": {
+          "count": 7,
+          "area": 20362,
+          "areaRatio": 0.003
+        },
+        "24": {
+          "count": 8,
+          "area": 149772,
+          "areaRatio": 0.02
+        },
+        "56": {
+          "count": 5,
+          "area": 369142,
+          "areaRatio": 0.048
+        },
+        "64": {
+          "count": 1,
+          "area": 56832,
+          "areaRatio": 0.007
+        }
+      }
+    },
+    "fontWeight": {
+      "kinds": 3,
+      "values": {
+        "400": {
+          "count": 88,
+          "area": 244554,
+          "areaRatio": 0.032
+        },
+        "450": {
+          "count": 16,
+          "area": 528372,
+          "areaRatio": 0.069
+        },
+        "500": {
+          "count": 36,
+          "area": 149966,
+          "areaRatio": 0.02
+        }
+      }
+    },
+    "fontFamily": {
+      "kinds": 2,
+      "values": {
+        "geist mono": {
+          "count": 1,
+          "area": 500,
+          "areaRatio": 0
+        },
+        "geistsans": {
+          "count": 139,
+          "area": 922392,
+          "areaRatio": 0.12
+        }
+      }
+    },
+    "heavy": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "headingLetterSpacing": {
+      "kinds": 2,
+      "values": {
+        "0": {
+          "count": 12,
+          "area": 50880,
+          "areaRatio": 0.007
+        },
+        "-0.06": {
+          "count": 6,
+          "area": 425974,
+          "areaRatio": 0.055
+        }
+      }
+    }
+  },
+  "icons": {
+    "svg": {
+      "count": 7,
+      "area": 14721,
+      "areaRatio": 0.002
+    },
+    "svgList": [
+      {
+        "selector": "a#marketing-header-logo > svg",
+        "top": 23,
+        "width": 21,
+        "height": 18
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(1) > svg",
+        "top": 829,
+        "width": 88,
+        "height": 18
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(2) > svg",
+        "top": 830,
+        "width": 147,
+        "height": 17
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(3) > svg",
+        "top": 828,
+        "width": 78,
+        "height": 21
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(4) > svg",
+        "top": 830,
+        "width": 132,
+        "height": 16
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(5) > svg",
+        "top": 816,
+        "width": 58,
+        "height": 45
+      },
+      {
+        "selector": "div.w-full.text-gray-1000 > div.hidden.w-full:nth-of-type(2) > div.flex.shrink-0:nth-of-type(6) > svg",
+        "top": 823,
+        "width": 130,
+        "height": 30
+      }
+    ],
+    "emoji": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0,
+      "chars": 0
+    },
+    "emojiList": []
+  },
+  "motion": {
+    "stabilizeStyle": true,
+    "restored": true,
+    "animation": {
+      "kinds": 0,
+      "values": {}
+    },
+    "transition": {
+      "count": 96,
+      "area": 507929,
+      "areaRatio": 0.066
+    },
+    "transitionAll": {
+      "count": 7,
+      "area": 33242,
+      "areaRatio": 0.004
+    },
+    "hoverTransform": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "cssUnreadable": 0
+  },
+  "firstView": {
+    "viewportHeight": 900,
+    "items": [
+      {
+        "selector": "header#marketing-header",
+        "tag": "header",
+        "top": 0,
+        "inFirstView": true,
+        "text": "Copy WordmarkCopy LogoDownload Brand Ass"
+      },
+      {
+        "selector": "header#marketing-header > div.mx-auto.flex > nav.flex.h-full",
+        "tag": "nav",
+        "top": 0,
+        "inFirstView": true,
+        "text": "ProductsAgent StackAI SDKAI GatewaySandb"
+      },
+      {
+        "selector": "body.root.isolate > div.flex.min-w-0:nth-of-type(2) > div.\\@container.flex-1 > main.overflow-x-clip",
+        "tag": "main",
+        "top": 64,
+        "inFirstView": true,
+        "text": "{\"@context\":\"https://schema.org\",\"@type\""
+      },
+      {
+        "selector": "section.relative.flex:nth-of-type(1) > div.relative.flex:nth-of-type(1) > div.group\\/hero.relative > header.relative.z-10",
+        "tag": "header",
+        "top": 328,
+        "inFirstView": true,
+        "text": "Agentic InfrastructureTo ship apps and a"
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.group\\/hero.relative > header.relative.z-10 > h1.mb-0.mt-0",
+        "tag": "h1",
+        "top": 328,
+        "inFirstView": true,
+        "text": "Agentic Infrastructure"
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.group\\/hero.relative > div.hidden.relative:nth-of-type(2) > nav.flex.flex-col",
+        "tag": "nav",
+        "top": 352,
+        "inFirstView": true,
+        "text": "For coding agents to deploy in their nat"
+      },
+      {
+        "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(1) > section.flex.flex-col > h2.row-start-1.m-0",
+        "tag": "h2",
+        "top": 1108,
+        "inFirstView": false,
+        "text": "Build agents on infrastructure that thin"
+      },
+      {
+        "selector": "div:nth-of-type(2) > div.flex.flex-col > section.flex.flex-col > h2.row-start-1.m-0",
+        "tag": "h2",
+        "top": 1981,
+        "inFirstView": false,
+        "text": "Ship apps that scale from zero to millio"
+      },
+      {
+        "selector": "div:nth-of-type(3) > div.flex.flex-col > section.flex.flex-col > h2.row-start-1.m-0",
+        "tag": "h2",
+        "top": 2853,
+        "inFirstView": false,
+        "text": "Host platforms that serve every customer"
+      },
+      {
+        "selector": "div:nth-of-type(1) > section.mt-40.\\@md\\:mt-52 > section.flex.flex-col > h2.row-start-1.m-0",
+        "tag": "h2",
+        "top": 3679,
+        "inFirstView": false,
+        "text": "Recently shipped"
+      },
+      {
+        "selector": "div.\\@container.mt-20 > section.grid.grid-cols-1 > a.cursor-pointer.focus-visible\\:outline-2:nth-of-type(2) > header.absolute.z-10",
+        "tag": "header",
+        "top": 4004,
+        "inFirstView": false,
+        "text": "AgentsBuild agents and run them on Verce"
+      },
+      {
+        "selector": "div.\\@container.mt-20 > section.grid.grid-cols-1 > a.cursor-pointer.focus-visible\\:outline-2:nth-of-type(3) > header.absolute.z-10",
+        "tag": "header",
+        "top": 4324,
+        "inFirstView": false,
+        "text": "SandboxThe safest way to run code you di"
+      },
+      {
+        "selector": "div.px-px.-mx-px:nth-of-type(2) > section.mt-53.mb-53 > section.flex.w-full > h2.m-0.max-w-5xl",
+        "tag": "h2",
+        "top": 4519,
+        "inFirstView": false,
+        "text": "Built by you, or your agents"
+      },
+      {
+        "selector": "div.flex.min-w-0:nth-of-type(2) > div.\\@container.flex-1 > div:nth-of-type(3) > footer.max-w-\\[var\\(--ds-page-width-with-margin\\)\\].mx-auto",
+        "tag": "footer",
+        "top": 4723,
+        "inFirstView": false,
+        "text": "Agent StackAI SDKAI GatewaySandboxWorkfl"
+      },
+      {
+        "selector": "div.\\@container.flex-1 > div:nth-of-type(3) > footer.max-w-\\[var\\(--ds-page-width-with-margin\\)\\].mx-auto > nav",
+        "tag": "nav",
+        "top": 4763,
+        "inFirstView": false,
+        "text": "Agent StackAI SDKAI GatewaySandboxWorkfl"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(1) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "Agent Stack"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(2) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "Core Platform"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(3) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "Security"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(4) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "Tools"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(5) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "Frameworks"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(6) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 4775,
+        "inFirstView": false,
+        "text": "SDKs"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(7) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Build"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(8) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Learn"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(9) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Explore"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(10) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Company"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(11) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Legal & Trust"
+      },
+      {
+        "selector": "nav > div.grid.gap-x-6 > div:nth-of-type(12) > h2.text-gray-1000.text-label-14",
+        "tag": "h2",
+        "top": 5095,
+        "inFirstView": false,
+        "text": "Social"
+      }
+    ]
+  },
+  "contrast": {
+    "checked": {
+      "count": 140,
+      "area": 922892,
+      "areaRatio": 0.12
+    },
+    "failing": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "undetermined": {
+      "count": 0,
+      "area": 0,
+      "areaRatio": 0
+    },
+    "minRatio": 8.1,
+    "worst": [
+      {
+        "selector": "div.flex.flex-col > div.relative.grid > div.flex.min-h-0:nth-of-type(3) > p.m-0.mt-10",
+        "ratio": 8.1,
+        "threshold": 3,
+        "fontSize": 24,
+        "fontWeight": "450",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div.flex.flex-col > div.relative.grid > div.flex.min-h-0:nth-of-type(3) > p.m-0.mt-10",
+        "ratio": 8.1,
+        "threshold": 3,
+        "fontSize": 24,
+        "fontWeight": "450",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div.flex.flex-col:nth-of-type(1) > div.relative.grid > div.flex.min-h-0:nth-of-type(3) > p.m-0.mt-10",
+        "ratio": 8.1,
+        "threshold": 3,
+        "fontSize": 24,
+        "fontWeight": "450",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div.relative.grid > div.flex.min-h-0:nth-of-type(3) > ul.m-0.flex > li.text-gray-900.font-normal:nth-of-type(1)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div.relative.grid > div.flex.min-h-0:nth-of-type(3) > ul.m-0.flex > li.text-gray-900.font-normal:nth-of-type(1)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div.relative.grid > div.flex.min-h-0:nth-of-type(3) > ul.m-0.flex > li.text-gray-900.font-normal:nth-of-type(1)",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(1) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(2) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(3) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(4) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(5) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(6) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(1) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(7) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(1) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(2) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(3) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(4) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(5) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(6) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      },
+      {
+        "selector": "div:nth-of-type(10) > ul.list-none.m-0 > li.text-gray-900.py-0\\.5:nth-of-type(7) > a.cursor-pointer.focus-visible\\:outline-2",
+        "ratio": 8.1,
+        "threshold": 4.5,
+        "fontSize": 14,
+        "fontWeight": "400",
+        "color": "#4d4d4d",
+        "background": "#fafafa"
+      }
+    ]
+  }
+}

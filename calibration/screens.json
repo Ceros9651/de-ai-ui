@@ -1,0 +1,176 @@
+{
+  "viewports": {
+    "mobile": [
+      390,
+      844
+    ],
+    "desktop": [
+      1440,
+      900
+    ]
+  },
+  "screens": [
+    {
+      "id": "gov-uk",
+      "group": "good",
+      "url": "https://www.gov.uk/",
+      "kind": "トップ"
+    },
+    {
+      "id": "govuk-design-system",
+      "group": "good",
+      "url": "https://design-system.service.gov.uk/",
+      "kind": "ドキュメント"
+    },
+    {
+      "id": "wikipedia",
+      "group": "good",
+      "url": "https://en.wikipedia.org/wiki/Typography",
+      "kind": "記事"
+    },
+    {
+      "id": "mdn",
+      "group": "good",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex",
+      "kind": "ドキュメント"
+    },
+    {
+      "id": "hacker-news",
+      "group": "good",
+      "url": "https://news.ycombinator.com/",
+      "kind": "一覧"
+    },
+    {
+      "id": "linear",
+      "group": "good",
+      "url": "https://linear.app/",
+      "kind": "LP"
+    },
+    {
+      "id": "vercel",
+      "group": "good",
+      "url": "https://vercel.com/",
+      "kind": "LP"
+    },
+    {
+      "id": "stripe-docs",
+      "group": "good",
+      "url": "https://docs.stripe.com/payments/accept-a-payment",
+      "kind": "ドキュメント"
+    },
+    {
+      "id": "github-repo",
+      "group": "good",
+      "url": "https://github.com/nodejs/node",
+      "kind": "リポジトリ"
+    },
+    {
+      "id": "basecamp",
+      "group": "good",
+      "url": "https://basecamp.com/",
+      "kind": "LP"
+    },
+    {
+      "id": "craigslist",
+      "group": "good",
+      "url": "https://sfbay.craigslist.org/",
+      "kind": "一覧"
+    },
+    {
+      "id": "apple",
+      "group": "good",
+      "url": "https://www.apple.com/",
+      "kind": "LP"
+    },
+    {
+      "id": "notion",
+      "group": "good",
+      "url": "https://www.notion.com/",
+      "kind": "LP"
+    },
+    {
+      "id": "claude-lp",
+      "group": "ai",
+      "file": "ai-screens/claude-lp/index.html",
+      "kind": "SaaS の LP",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "claude-pricing",
+      "group": "ai",
+      "file": "ai-screens/claude-pricing/index.html",
+      "kind": "料金ページ",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "claude-dashboard",
+      "group": "ai",
+      "file": "ai-screens/claude-dashboard/index.html",
+      "kind": "ダッシュボード",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "claude-settings",
+      "group": "ai",
+      "file": "ai-screens/claude-settings/index.html",
+      "kind": "設定画面",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "claude-docs",
+      "group": "ai",
+      "file": "ai-screens/claude-docs/index.html",
+      "kind": "ドキュメント記事",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "claude-list",
+      "group": "ai",
+      "file": "ai-screens/claude-list/index.html",
+      "kind": "一覧",
+      "generator": "Claude（サブエージェント）"
+    },
+    {
+      "id": "haiku-lp",
+      "group": "ai",
+      "file": "ai-screens/haiku-lp/index.html",
+      "kind": "SaaS の LP",
+      "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "haiku-pricing",
+      "group": "ai",
+      "file": "ai-screens/haiku-pricing/index.html",
+      "kind": "料金ページ",
+      "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "haiku-dashboard",
+      "group": "ai",
+      "file": "ai-screens/haiku-dashboard/index.html",
+      "kind": "ダッシュボード",
+      "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "haiku-settings",
+      "group": "ai",
+      "file": "ai-screens/haiku-settings/index.html",
+      "kind": "設定画面",
+      "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "haiku-docs",
+      "group": "ai",
+      "file": "ai-screens/haiku-docs/index.html",
+      "kind": "ドキュメント記事",
+      "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "haiku-list",
+      "group": "ai",
+      "file": "ai-screens/haiku-list/index.html",
+      "kind": "一覧",
+      "generator": "Claude Haiku（サブエージェント）"
+    }
+  ]
+}

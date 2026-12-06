@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認証 | Ledgerline API ドキュメント</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#22211e; --muted:#6b675f; --line:#e3dfd5;
+  --accent:#1f5f4a; --accent-soft:#e6efe9; --code-bg:#1d2421; --code-fg:#e8ece9;
+  --warn-bg:#fbf1dc; --warn-line:#c28a1b;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171917;--fg:#e7e5de;--muted:#a09c91;--line:#33362f;--accent:#7fc4a6;--accent-soft:#1f2b25;--code-bg:#0f1210;--code-fg:#e2e6e3;--warn-bg:#2d2616;--warn-line:#c9983a;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif}
+a{color:var(--accent)}
+header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+header strong{font-size:17px;letter-spacing:.02em}
+header nav{display:flex;gap:18px;font-size:14px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a[aria-current]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 190px;gap:40px;max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+aside h2{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
+aside ul{list-style:none;margin:0 0 24px;padding:0;font-size:14px}
+aside li a{display:block;padding:4px 10px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+aside li a[aria-current]{border-color:var(--accent);color:var(--fg);font-weight:600}
+.toc{position:sticky;top:24px;align-self:start}
+article{max-width:700px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 6px}
+h1{font-size:30px;line-height:1.35;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 28px}
+h2.s{font-size:21px;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 4px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+.code{position:relative;margin:14px 0}
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);padding:14px 16px;border-radius:4px;overflow-x:auto;font:13.5px/1.6 Consolas,"Cascadia Mono",monospace}
+pre code{background:none;padding:0}
+.tabs{display:flex;gap:2px;margin-top:14px}
+.tabs button{font:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);border-bottom:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:4px 4px 0 0}
+.tabs button[aria-selected=true]{background:var(--code-bg);color:var(--code-fg);border-color:var(--code-bg)}
+.tabs+.code{margin-top:0}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;padding:2px 10px;background:transparent;color:var(--code-fg);border:1px solid #55605a;border-radius:3px;cursor:pointer}
+.copy:hover{background:#2c3631}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn-line);padding:10px 16px;margin:18px 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .side{order:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Ledgerline Developers</strong>
+  <nav aria-label="メイン">
+    <a href="#">ガイド</a>
+    <a href="#" aria-current="page">API リファレンス</a>
+    <a href="#">変更履歴</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="side" aria-label="ドキュメント目次">
+    <h2>はじめに</h2>
+    <ul>
+      <li><a href="#">概要</a></li>
+      <li><a href="#" aria-current="page">認証</a></li>
+      <li><a href="#">リクエストとレスポンス</a></li>
+    </ul>
+    <h2>リソース</h2>
+    <ul>
+      <li><a href="#">請求書</a></li>
+      <li><a href="#">取引先</a></li>
+      <li><a href="#">Webhook</a></li>
+    </ul>
+  </aside>
+
+  <article>
+    <p class="crumb">API リファレンス / はじめに</p>
+    <h1>認証</h1>
+    <p class="lead">Ledgerline API へのリクエストは、すべて API キーまたは OAuth 2.0 のアクセストークンで認証します。このページでは、それぞれの使い方と、よくあるエラーの原因を説明します。</p>
+
+    <h2 class="s" id="api-key">API キーを使う</h2>
+    <p>サーバー間の連携では API キーを使います。キーはダッシュボードの「設定」から発行でき、<code>Authorization</code> ヘッダーに <code>Bearer</code> スキームで付けて送ります。</p>
+
+    <div class="tabs" role="tablist" aria-label="言語">
+      <button role="tab" aria-selected="true" data-lang="curl">curl</button>
+      <button role="tab" aria-selected="false" data-lang="js">JavaScript</button>
+      <button role="tab" aria-selected="false" data-lang="py">Python</button>
+    </div>
+    <div class="code">
+      <button class="copy" type="button">コピー</button>
+<pre><code id="sample">curl https://api.ledgerline.example/v1/invoices \
+  -H "Authorization: Bearer $LEDGERLINE_API_KEY"</code></pre>
+    </div>
+
+    <div class="note"><strong>キーはサーバー側だけで保管してください。</strong>ブラウザのコードやモバイルアプリに埋め込むと、第三者に読み取られます。漏れた疑いがあるときは、すぐにダッシュボードで失効させてください。</div>
+
+    <h2 class="s" id="oauth">OAuth 2.0 を使う</h2>
+    <p>ユーザーに代わってデータへアクセスするアプリは、認可コードフローを使います。利用者の同意後に受け取ったコードを、アクセストークンに交換します。</p>
+    <div class="code">
+      <button class="copy" type="button">コピー</button>
+<pre><code>POST /oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code
+&amp;code=AUTH_CODE
+&amp;redirect_uri=https%3A%2F%2Fapp.example%2Fcallback
+&amp;client_id=CLIENT_ID
+&amp;client_secret=CLIENT_SECRET</code></pre>
+    </div>
+    <p>アクセストークンの有効期間は 1 時間です。期限が切れたら、同時に返された <code>refresh_token</code> で新しいトークンを取得します。</p>
+
+    <h3 id="scopes">スコープ</h3>
+    <table>
+      <thead><tr><th>スコープ</th><th>できること</th></tr></thead>
+      <tbody>
+        <tr><td><code>invoices:read</code></td><td>請求書の取得と一覧</td></tr>
+        <tr><td><code>invoices:write</code></td><td>請求書の作成、更新、削除</td></tr>
+        <tr><td><code>customers:read</code></td><td>取引先情報の取得</td></tr>
+        <tr><td><code>webhooks:manage</code></td><td>Webhook の登録と削除</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="s" id="errors">認証エラー</h2>
+    <p>認証に失敗すると、次のいずれかのステータスが返ります。</p>
+    <table>
+      <thead><tr><th>ステータス</th><th>原因と対処</th></tr></thead>
+      <tbody>
+        <tr><td><code>401</code></td><td>キーやトークンがない、または無効です。ヘッダーの書式と、キーが失効していないかを確認してください。</td></tr>
+        <tr><td><code>403</code></td><td>認証は通っていますが、必要なスコープがありません。付与するスコープを見直してください。</td></tr>
+        <tr><td><code>429</code></td><td>短時間にリクエストしすぎています。<code>Retry-After</code> ヘッダーの秒数だけ待ってから再試行してください。</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="pn" aria-label="前後のページ">
+      <a href="#">← 概要</a>
+      <a href="#">リクエストとレスポンス →</a>
+    </nav>
+  </article>
+
+  <nav class="toc" aria-label="このページの内容">
+    <aside>
+      <h2>このページの内容</h2>
+      <ul>
+        <li><a href="#api-key">API キーを使う</a></li>
+        <li><a href="#oauth">OAuth 2.0 を使う</a></li>
+        <li><a href="#scopes">スコープ</a></li>
+        <li><a href="#errors">認証エラー</a></li>
+      </ul>
+    </aside>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var samples={
+    curl:'curl https://api.ledgerline.example/v1/invoices \\\n  -H "Authorization: Bearer $LEDGERLINE_API_KEY"',
+    js:'const res = await fetch("https://api.ledgerline.example/v1/invoices", {\n  headers: { Authorization: `Bearer ${process.env.LEDGERLINE_API_KEY}` },\n});\nconst data = await res.json();',
+    py:'import os, requests\n\nres = requests.get(\n    "https://api.ledgerline.example/v1/invoices",\n    headers={"Authorization": f"Bearer {os.environ[\'LEDGERLINE_API_KEY\']}"},\n)\ndata = res.json()'
+  };
+  var out=document.getElementById('sample');
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(t){t.setAttribute('aria-selected',String(t===b));});
+      out.textContent=samples[b.dataset.lang];
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.parentNode.querySelector('code').textContent;
+      var done=function(){btn.textContent='コピーしました';setTimeout(function(){btn.textContent='コピー';},1500);};
+      if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,done);}else{done();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
