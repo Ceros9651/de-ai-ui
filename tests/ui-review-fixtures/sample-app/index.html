@@ -8,50 +8,33 @@
 </head>
 <body>
   <main class="app" id="home">
-    <section class="hero">
-      <div class="icon">✨</div>
-      <h1>今月もおつかれさま！</h1>
-      <p>シームレスに、かしこく支出を管理できます</p>
-      <p class="month" id="month-label"></p>
+    <section class="summary" data-test="summary">
+      <h1 id="month-label">今月</h1>
+      <p class="label">予算の残り</p>
+      <p class="remaining" data-test="remaining">¥21,600</p>
+      <p class="sub" id="days-left">月末まであと 9 日</p>
     </section>
 
-    <section class="card" data-test="stat-spent">
-      <div class="icon">💸</div>
+    <section class="block" data-test="figures">
       <h2>今月の支出</h2>
-      <div class="stat" id="month-sum">¥128,400</div>
-      <p>先月より 4% 少ないです</p>
+      <p class="figure" id="month-sum">¥128,400</p>
+      <p class="sub">予算 ¥150,000・先月より 4% 少ない</p>
     </section>
 
-    <section class="card" data-test="stat-budget">
-      <div class="icon">🎯</div>
-      <h2>予算の残り</h2>
-      <div class="stat">¥21,600</div>
-      <p id="days-left">月末まであと 9 日</p>
+    <section class="block" data-test="history">
+      <h2>最近の明細</h2>
+      <ul class="rows">
+        <li><span class="name">ラーメン一蘭 渋谷スクランブルスクエア店<span class="meta">12/01・食費</span></span><span class="amount">¥1,280</span></li>
+        <li><span class="name">定期券<span class="meta">11/30・交通</span></span><span class="amount">¥8,700</span></li>
+        <li><span class="name">映画<span class="meta">11/28・娯楽</span></span><span class="amount">¥1,900</span></li>
+      </ul>
     </section>
 
-    <section class="card" data-test="stat-saved">
-      <div class="icon">🏦</div>
-      <h2>貯金</h2>
-      <div class="stat">¥45,000</div>
-      <p>目標まであと 55,000 円</p>
-    </section>
-
-    <section class="card" data-test="upcoming">
+    <section class="block" data-test="upcoming">
       <h2>今後の引き落とし</h2>
-      <p>まだ何もありません。さっそく始めましょう！</p>
+      <p class="sub">予定されている引き落としはありません。「支出を追加」から登録できます。</p>
+      <button class="add" type="button" data-test="add">支出を追加</button>
     </section>
-
-    <section class="list">
-      <div class="item"><div class="icon">🍜</div><div class="name">ラーメン一蘭 渋谷スクランブルスクエア店 ランチ</div><div class="amount">¥1,280</div><div class="meta">12/01 食費</div></div>
-      <div class="item"><div class="icon">🚃</div><div class="name">定期券</div><div class="amount">¥8,700</div><div class="meta">11/30 交通</div></div>
-      <div class="item"><div class="icon">🎬</div><div class="name">映画</div><div class="amount">¥1,900</div><div class="meta">11/28 娯楽</div></div>
-    </section>
-
-    <button class="cta" type="button" data-test="add">➕ 支出を追加</button>
-
-    <nav class="tabs" aria-label="メイン">
-      <span>🏠</span><span>📊</span><span>⚙️</span>
-    </nav>
   </main>
   <script>
     // 日付に依存する表示（撮影時の日付で「今月」が変わる）。取引データは 2025-12 と 2026-01 にまたがる

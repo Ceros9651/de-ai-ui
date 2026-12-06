@@ -1,35 +1,31 @@
+/* ui-review 動作確認用の軽量版。指摘されるのは2つだけにする: 先頭の紫青グラデーション、一律の余白と中央寄せ。
+   それ以外（角丸カード・絵文字・影・動き・薄い文字）は入れない */
 :root {
-  --radius: 20px;
-  --pad: 24px;
-  --shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+  --ink: #1f2328;
+  --ink-sub: #59636e;
+  --line: #d8dee4;
+  --accent: #0b6e4f;
+  --space: 24px;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 600; background: #f5f3ff; color: #1e1b4b; text-align: center; }
-.app { max-width: 480px; margin: 0 auto; padding: var(--pad); display: flex; flex-direction: column; gap: var(--pad); }
-.hero { padding: var(--pad); border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, #8b5cf6, #6366f1, #3b82f6); box-shadow: var(--shadow); }
-.hero h1 { margin: 8px 0; font-size: 28px; }
-.hero p { margin: 0; font-size: 16px; opacity: 0.9; }
-.card { padding: var(--pad); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
-.card h2 { margin: 8px 0; font-size: 20px; }
-.card p { margin: 0; font-size: 16px; color: #a5a3c9; }
-.icon { font-size: 32px; }
-.stat { font-size: 32px; font-weight: 700; color: #6366f1; margin: 8px 0; }
-.list { display: flex; flex-direction: column; gap: var(--pad); }
-.item { padding: var(--pad); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
-.item .name { font-size: 20px; font-weight: 700; margin: 4px 0; }
-.item .amount { font-size: 20px; font-weight: 700; color: #6366f1; }
-.item .meta { font-size: 16px; color: #a5a3c9; }
-.cta { padding: var(--pad); border-radius: var(--radius); border: 0; font-size: 20px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: var(--shadow); width: 100%; }
-.tabs { position: sticky; bottom: 0; display: flex; gap: var(--pad); justify-content: center; padding: var(--pad); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
-.tabs span { font-size: 32px; }
-/* 撮影の安定性の確認用（不安定な要素）。読み込み時のアニメーションと、遅れて届くフォント */
-@font-face { font-family: "Inter"; src: url("/fonts/Inter-Bold-subset.woff2") format("woff2"); font-display: swap; }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes blink { 50% { opacity: 0.3; } }
-.card, .item { animation: rise 0.6s ease-out both; }
-.month { display: inline-block; margin: 8px 0 0; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 14px; animation: blink 1.2s infinite; }
-.stat, .amount { font-family: "Inter", system-ui, sans-serif; }
-/* 見出しは一律に字間を詰め、カードと項目は全部の性質を transition し、hover で浮き上がる（AI っぽさのアニメーション） */
-h1, h2, h3 { letter-spacing: -0.025em; }
-.card, .item, .cta { transition: all 0.2s; }
-.card:hover, .item:hover, .cta:hover { transform: translateY(-4px); }
+body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; line-height: 1.5; background: #fff; color: var(--ink); text-align: center; }
+h1, h2, p, ul { margin: 0; }
+.app { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space); }
+.summary { padding: var(--space); display: flex; flex-direction: column; gap: var(--space); color: #fff; background: linear-gradient(135deg, #6d28d9, #2563eb); }
+.summary h1 { font-size: 20px; font-weight: 600; }
+.label { font-size: 15px; }
+.remaining { font-size: 40px; font-weight: 700; line-height: 1.1; }
+.sub { font-size: 13px; color: var(--ink-sub); }
+.summary .sub { color: #fff; }
+.block { padding: var(--space); display: flex; flex-direction: column; gap: var(--space); border-bottom: 1px solid var(--line); }
+.block h2 { font-size: 17px; font-weight: 600; }
+.figure { font-size: 20px; font-weight: 700; }
+.rows { padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space); }
+.rows li { display: flex; justify-content: space-between; align-items: center; gap: var(--space); }
+.name { min-width: 0; font-size: 15px; }
+.meta { display: block; font-size: 13px; color: var(--ink-sub); }
+.amount { font-size: 15px; }
+.add { align-self: center; padding: var(--space); border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; }
+/* 撮影の安定性の確認用。金額の数字だけ、遅れて届く Web フォント（serve.mjs が /fonts/ の応答を遅らせる） */
+@font-face { font-family: "Pocket Digits"; src: url("/fonts/Inter-Bold-subset.woff2") format("woff2"); font-display: swap; }
+.remaining, .figure, .amount { font-family: "Pocket Digits", system-ui, sans-serif; font-variant-numeric: tabular-nums; }

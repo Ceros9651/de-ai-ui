@@ -2,13 +2,13 @@
 
 ## 1. A: 通しの確認を標準にしないルール
 
-- [ ] 1.1 `openspec/config.yaml` に `rules.tasks` を足し、「確認は `node --test`・`claude plugin validate`・途中で打ち切る小さな確認（関数を1回呼ぶ、1幅だけ撮るなど）を基本にする」「`/ui-review` の通しの実行（review → 起票 → `--verify`）をエージェントのタスクにしない。必要なら【ユーザー】と明記したユーザー実行のタスクにするか、実行前に費用の目安を伝えて承認を得ると書いたタスクにする」を書く（design A）。`openspec instructions tasks --change reduce-ui-review-cost --json` の `rules` にその文面が出ることを確認する
+- [x] 1.1 `openspec/config.yaml` に `rules.tasks` を足し、「確認は `node --test`・`claude plugin validate`・途中で打ち切る小さな確認（関数を1回呼ぶ、1幅だけ撮るなど）を基本にする」「`/ui-review` の通しの実行（review → 起票 → `--verify`）をエージェントのタスクにしない。必要なら【ユーザー】と明記したユーザー実行のタスクにするか、実行前に費用の目安を伝えて承認を得ると書いたタスクにする」を書く（design A）。`openspec instructions tasks --change reduce-ui-review-cost --json` の `rules` にその文面が出ることを確認する
 
 ## 2. B: 確認用の見本を軽量版にする
 
-- [ ] 2.1 `tests/ui-review-fixtures/sample-app/index.html` と `styles.css` を軽量版に書き換える: 兆候は先頭の結論エリアの紫青のグラデーション背景と、全体の均一な余白・中央寄せの2つだけ。ほかは `careful-app` と同じ丁寧な組み方（カードなし・絵文字なし・コントラストは基準以上・アニメーションなし）。「今月（<n>月）」の見出しと集計の script は残す（design B）。`node --test "tests/ui-review-metrics/*.test.mjs"` が通る（`serve-source-attr.test.mjs` の「属性の数が20を超える」を含む）ことを確認する
-- [ ] 2.2 `node tests/ui-review-fixtures/sample-app/serve.mjs 5173 --source-attr` で起動し、`curl` で 200 が返り、配信された HTML に `data-insp-path` が付くことを確かめる（ブラウザでの撮影はしない）
-- [ ] 2.3 `.ui-review/project.md` の冒頭の説明と「アプリの概要」「技術スタック」（兆候の列挙・トークン・アイコン）を軽量版に合わせ、`README.md`・`README.en.md` の見本の説明（指摘の件数や兆候の列挙があれば）も直す。日英で内容が一致することを読み比べて確認する
+- [x] 2.1 `tests/ui-review-fixtures/sample-app/index.html` と `styles.css` を軽量版に書き換える: 兆候は先頭の結論エリアの紫青のグラデーション背景と、全体の均一な余白・中央寄せの2つだけ。ほかは `careful-app` と同じ丁寧な組み方（カードなし・絵文字なし・コントラストは基準以上・アニメーションなし）。「今月（<n>月）」の見出しと集計の script は残す（design B）。`node --test "tests/ui-review-metrics/*.test.mjs"` が通る（`serve-source-attr.test.mjs` の「属性の数が20を超える」を含む）ことを確認する
+- [x] 2.2 `node tests/ui-review-fixtures/sample-app/serve.mjs 5173 --source-attr` で起動し、`curl` で 200 が返り、配信された HTML に `data-insp-path` が付くことを確かめる（ブラウザでの撮影はしない）
+- [x] 2.3 `.ui-review/project.md` の冒頭の説明と「アプリの概要」「技術スタック」（兆候の列挙・トークン・アイコン）を軽量版に合わせ、`README.md`・`README.en.md` の見本の説明（指摘の件数や兆候の列挙があれば）も直す。日英で内容が一致することを読み比べて確認する
 
 ## 3. 【ユーザー】変更前の測定
 
