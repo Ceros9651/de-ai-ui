@@ -23,7 +23,7 @@
 
 ### Modified Capabilities
 
-- `grill-me-skill`: `.claude/` のコピーを前提にした呼び出し・同梱・出典の要件を、プラグインでの配布に合わせる
+- `grill-me-skill`: `.claude/` のコピーを前提にした呼び出し・同梱・出典の要件を、プラグインでの配布に合わせる。上流との一致は、呼び出し先のスキル名の置き換えを例外にする
 - `ui-review-capture-stability`: 撮影の固定日時を、プロジェクト設定の値から読んで固定する
 
 ## Impact

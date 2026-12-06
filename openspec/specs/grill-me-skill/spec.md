@@ -1,7 +1,7 @@
 # grill-me-skill Specification
 
 ## Purpose
-de-ai-ui の `.claude/` に、計画や設計を質問攻めで詰める `/grill-me` スキル（上流 mattpocock/skills の取り込み）を同梱し、開発者と配布先の利用者が同じ手順で使えるようにする。
+de-ai-ui プラグインに、計画や設計を質問攻めで詰める `/grill-me` スキル（上流 mattpocock/skills の取り込み）を同梱し、開発者と配布先の利用者が同じ手順で使えるようにする。
 
 ## Requirements
 

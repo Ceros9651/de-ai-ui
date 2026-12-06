@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { breakage } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { breakage } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
-const SCRIPT = fileURLToPath(new URL("../../.claude/skills/ui-review/fixtures/metrics.mjs", import.meta.url));
+const SCRIPT = fileURLToPath(new URL("../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs", import.meta.url));
 
 const sig = (overflowX = 0, clippedText = 0, overlappingText = 0, contrastFailing = 0) => ({
   overflowX,

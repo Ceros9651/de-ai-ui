@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { deflateSync } from "node:zlib";
-import { samePng, decodePng } from "../../.claude/skills/ui-review/fixtures/metrics.mjs";
+import { samePng, decodePng } from "../../plugins/de-ai-ui/skills/ui-review/fixtures/metrics.mjs";
 
 // テスト用の PNG を組み立てる（フィルタは行ごとに変える）
 const crc32 = (buf) => {

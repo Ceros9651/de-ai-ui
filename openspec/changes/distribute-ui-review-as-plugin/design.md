@@ -63,7 +63,7 @@ plugins/de-ai-ui/
 
 - `ui-reviewer` の `tools` と本文の MCP ツール名を `mcp__plugin_de-ai-ui_playwright__browser_*` にする。
 - サブエージェントの呼び出しは `de-ai-ui:ui-reviewer`。利用者向けの案内文のコマンド名は `/de-ai-ui:ui-review` にする。
-- `grill-me/SKILL.md` は上流と一致させる要件があるので変えない。本文の `"grilling"` が同じプラグインの `grilling` に解決されることを、移動の直後に実機で確かめる。解決されなければ、実装を止めて利用者に扱いを聞く。
+- `grill-me/SKILL.md` の呼び出し先だけを `de-ai-ui:grilling` に置き換える。上流のままの `"grilling"` は、利用者に同名のスキルがあるとそちらに解決されることを実機で確認した。上流との違いはこの1行だけにし、`SOURCE.md` の更新手順に置き換えのコマンドを入れる。
 
 ### 5. 旧導入の引き継ぎ
 

@@ -1,9 +1,9 @@
-# /ui-review のプロジェクト設定
+# /de-ai-ui:ui-review のプロジェクト設定
 
 <!-- status: unconfigured -->
 
-このファイルは `/ui-review` を初めて実行したときに、リポジトリを調べて自動で埋められる。
-手で直してもよい。`status` が `unconfigured` のあいだは、/ui-review は最初にこのファイルの設定を行う。
+このファイルは `/de-ai-ui:ui-review` を初めて実行したときに、リポジトリを調べて自動で埋められる。
+手で直してもよい。`status` が `unconfigured` のあいだは、/de-ai-ui:ui-review は最初にこのファイルの設定を行う。
 
 ## アプリの概要
 
@@ -44,7 +44,7 @@
 | code-inspector-plugin | `data-insp-path` | `{file}:{line}:{col}:{tag}` |
 | vite-plugin-vue-inspector | `data-v-inspector` | `{file}:{line}:{col}` |
 
-- プラグインの導入は利用者が行う（/ui-review はアプリの依存関係とビルド設定を変更しない）。手順は README の「ソース位置の取得（任意）」。
+- プラグインの導入は利用者が行う（/de-ai-ui:ui-review はアプリの依存関係とビルド設定を変更しない）。手順は README の「ソース位置の取得（任意）」。
 - 属性は dev サーバーでだけ付く。dev サーバーでプラグインが無効だと、ページに属性が1件も無いので、レポートにその旨が出て grep で特定される。
 
 ## ビューポート
@@ -69,16 +69,16 @@
 
 撮影用のブラウザ（Playwright）は利用者の端末とは別で、データが空のことが多い。空のままでは空状態しか撮れない画面がある場合、撮影前にデータを用意する方法をここに書く。
 
-- 方法: <なし / 開発用のシード（例: npm run db:seed） / ログイン用のテストアカウント / ブラウザで実行するスクリプト（例: .claude/skills/ui-review/fixtures/seed.js を browser_evaluate で実行）>
+- 方法: <なし / 開発用のシード（例: npm run db:seed） / ログイン用のテストアカウント / ブラウザで実行するスクリプト（例: .ui-review/seed.js を browser_evaluate で実行）>
 - 手順: <具体的な手順>
 - 注意: 利用者の本番データには触れない方法に限る。
 
 ## 撮影の固定日時
 
-撮影中の日付は `.claude/skills/ui-review/fixtures/freeze-clock.js` で固定する（Playwright MCP の `--init-script` で読ませる。`.mcp.json` の設定）。Before と After を別の日に撮っても「今月」の見出しや集計が揃うよう、ここに固定日時を書いておく。
+撮影中の日付は、プラグインの Playwright MCP が起動するときにこの節の固定日時を読んで固定する。Before と After を別の日に撮っても「今月」の見出しや集計が揃うよう、ここに固定日時を書いておく。
 
 - 固定日時: `<例: 2026-01-15T12:00:00>`（ローカル時刻。月の中旬・正午で、月末や日付の境目を避ける）
-- 変え方: `freeze-clock.js` の `NOW` を書き換え、この欄も同じ値にして、Claude Code（Playwright MCP）を再起動する。
+- 変え方: この欄だけを書き換えて、Claude Code を再起動する（プラグインのファイルは編集しない）。値は `YYYY-MM-DDTHH:MM:SS` で書く。欄が無いか日時として読めなければ、`2026-01-15T12:00:00` で固定する。
 - データが実際の日付に依存するアプリでは、データに合う日時にする。
 - 固定できているかは、撮影ごとに stabilize.js の `clock` で確かめる（レポートの「日付の固定」）。
 
@@ -90,4 +90,4 @@
   - 使わない場合: `docs/ui-reviews/ui-refine-<画面>/` に proposal.md / tasks.md / screenshots/ を書き出す。
 - テスト・lint のコマンド: <コマンド / なし>
   - コマンドは1つずつバッククォートで囲んで書く（例: `npm run lint`、`npm test`）。どちらも無いプロジェクトは、バッククォートなしで「なし」と書く。
-  - `/ui-review --verify` がリポジトリ直下でそのまま実行するので、ファイルを書き換えず、自分で終了する形にする（`--fix` やウォッチモードを付けない）。
+  - `/de-ai-ui:ui-review --verify` がリポジトリ直下でそのまま実行するので、ファイルを書き換えず、自分で終了する形にする（`--fix` やウォッチモードを付けない）。

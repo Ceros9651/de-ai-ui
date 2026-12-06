@@ -2,18 +2,18 @@
 
 [日本語](README.md)
 
-**A Claude Code agent and skill that finds the "AI-generated look" in your frontend and fixes it using real apps as references.**
+**A Claude Code plugin that finds the "AI-generated look" in your frontend and fixes it using real apps as references.**
 
 Rounded cards everywhere, icons and emoji on every label, purple-to-blue gradients, the same padding and centered text on every section. Screens built by generative AI tend to look like this.
 
-Running `/ui-review <screen>` does the following:
+Running `/de-ai-ui:ui-review <screen>` does the following:
 
 1. Compares the screen's code with the rendered page (Playwright screenshots and computed-style measurements) and reports every issue it finds, grouped by root cause (a UI library theme setting, a shared token, a shared component, or a repeated snippet) rather than by symptom, with no cap on the count. The measurements are checked against numeric thresholds for each category by a script, and every threshold that is exceeded must be addressed. Before an issue is submitted, it is challenged with "Do good real apps routinely do this too?", "Would removing it make the screen harder to use?", and "Does it match a 'when to skip' rule?"; issues that do not survive are dropped as false positives (dropped issues are kept in the report with reasons and listed before the consultation starts). Each issue gets a severity score (scope, first view, and how much it gets in the way, 0–3 each, 0–9 total) and a confidence level (high / medium / low), and issues are sorted by severity.
 2. For each issue (highest severity first, labeled like `【重大度 7/9・確信度 高】`), offers 2–3 fixes based on what real apps do, as multiple-choice questions (with a recommended option and the impact on other screens; "leave as is" is always an option). Minor issues (severity 3 or lower) are grouped into one question when there are two or more: "apply the recommended fixes / choose one by one / leave all as is". It comes last, after the individual questions. Issues that affect other screens, or whose recommended fix has no image, are not grouped and are asked one by one. Each fix can be compared as a preview image (`.ui-review-tmp/preview-*.png`, an approximation) made by temporarily injecting its CSS into the real screen. Fixes that break the layout when injected are dropped before they are offered, the app's code is never modified, and the screen is restored after shooting. Images of the adopted fixes are kept in the change's `screenshots/` and serve as a visual target for `--verify`. If the adopted fixes contradict each other (for example, "remove the card" and "make the card's corners smaller"), you are asked to resolve it before anything is filed.
 3. Files the chosen fixes as a change plan (an OpenSpec change, or proposal / tasks under `docs/ui-reviews/`). tasks.md is ordered by dependency (tokens, then shared components, then screen-specific). OpenSpec spec deltas contain only requirements such as information priority and placement (for example, "the total is shown in the heading row"), never values such as px or colors, or drawing techniques such as rules and shadows (those go in tasks.md and `docs/design-principles.md`). A change with no such requirement gets no spec delta and is marked `skip_specs: true`. A `review.md` is also saved directly under the change (the consultation results first, then the report as written; verify reads it to judge).
 4. Records each adopted decision as a one-line rule in `docs/design-principles.md`, so later reviews and new screens follow it. Each rule has a scope (`[全体]`, meaning all screens, or screen names) and is marked `[仮]` (provisional) when the change is filed. Later reviews treat a provisional rule as reference only (a fix that goes against it is labeled as conflicting), and a rule does not apply to screens outside its scope. When you choose to update an existing rule, the old one stays until verify passes. If a change is archived or deleted without being verified, the next review starts by asking whether to confirm, delete, or keep its provisional rules.
 
-After implementing, `/ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on) and the thresholds still exceeded after the fix. It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on). When a change adopts a fix that affects other screens (a shared component, token, and so on), the review also takes before-screenshots of those screens (without reviewing them), and verify compares them with after-screenshots taken the same way to judge side effects on those screens. Verify also actually runs the test and lint commands listed in `project.md` and reports the results. A failure adds a fix task to tasks.md, and the change is not marked complete while a command fails or could not run (nothing is run if the field says 「なし」, meaning "none"). Each verify run gets a number n: the After images and metrics are saved as `after-<n>-mobile.png` / `after-<n>-metrics.json`, keeping earlier runs, and a `verify-<n>.md` (judgments, the diff table, lint and test results) is saved directly under the change. From the second verify on, it reads `review.md` and the previous `verify-<n-1>.md`, and judges whether each issue's symptoms are resolved and whether earlier "needs fixing" items were fixed. Verify passes when you choose "fix in this change" (「このchangeで直す」) for no screen issue (including when you answer "not a problem" to all of them) and the test and lint commands succeed or are 「なし」: the verification task is then checked and `[仮]` is removed from that change's rules.
+After implementing, `/de-ai-ui:ui-review --verify <change>` takes after-screenshots, compares them with the before-screenshots, and judges each task. Measurements come from a bundled, fixed script and are saved to the change's `screenshots/` as `before-metrics.json` / `after-metrics.json`, so the report also includes a Before/After table of the numbers (rounded corners, shadows, spacing variety, contrast, and so on) and the thresholds still exceeded after the fix. It also checks for new "AI look" introduced by the fix and for side effects (overflow, contrast, tap targets, and so on). When a change adopts a fix that affects other screens (a shared component, token, and so on), the review also takes before-screenshots of those screens (without reviewing them), and verify compares them with after-screenshots taken the same way to judge side effects on those screens. Verify also actually runs the test and lint commands listed in `project.md` and reports the results. A failure adds a fix task to tasks.md, and the change is not marked complete while a command fails or could not run (nothing is run if the field says 「なし」, meaning "none"). Each verify run gets a number n: the After images and metrics are saved as `after-<n>-mobile.png` / `after-<n>-metrics.json`, keeping earlier runs, and a `verify-<n>.md` (judgments, the diff table, lint and test results) is saved directly under the change. From the second verify on, it reads `review.md` and the previous `verify-<n-1>.md`, and judges whether each issue's symptoms are resolved and whether earlier "needs fixing" items were fixed. Verify passes when you choose "fix in this change" (「このchangeで直す」) for no screen issue (including when you answer "not a problem" to all of them) and the test and lint commands succeed or are 「なし」: the verification task is then checked and `[仮]` is removed from that change's rules.
 
 The goal is not to strip decoration. It is to make the screen match **the weight of its information and the flow of its tasks**. Fixes that only remove decoration and make the screen harder to use are not proposed.
 
@@ -31,7 +31,7 @@ The goal is not to strip decoration. It is to make the screen match **the weight
 | Library defaults                 | shadcn / MUI default theme left as is (fix it in the theme layer)            |
 | Principle violations             | Breaks a confirmed, in-scope rule in `docs/design-principles.md`           |
 
-See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full criteria (per-category thresholds, and how severity and confidence are assigned). The instruction files are written in Japanese; Claude reads them fine, and you can talk to it in English.
+See [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md) for the full criteria (per-category thresholds, and how severity and confidence are assigned). The instruction files are written in Japanese; Claude reads them fine, and you can talk to it in English.
 
 ## Requirements
 
@@ -42,58 +42,71 @@ See [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md) for the full c
 
 ## Install
 
-Run this at the root of your app repository:
+Run this at the root of your app repository. It registers this repository as a marketplace and installs the plugin at project scope:
 
 ```sh
-git clone --depth 1 https://github.com/Ceros9651/de-ai-ui.git /tmp/de-ai-ui
-mkdir -p .claude
-cp -r /tmp/de-ai-ui/.claude/. ./.claude/
+claude plugin marketplace add Ceros9651/de-ai-ui --scope project
+claude plugin install de-ai-ui@de-ai-ui --scope project
 ```
 
-1. Add the `playwright` server to `.mcp.json` (if you already have one, add only the `playwright` entry under `mcpServers`):
+- Only entries in `.claude/settings.json` are added. Your `.claude/skills/`, `.claude/commands/`, `.claude/agents/`, and `.mcp.json` are not touched. Commit `settings.json` to share the setup with your team.
+- Project scope is recommended because the plugin bundles a Playwright MCP server for screenshots, which starts in every project where the plugin is enabled.
+- Skills and commands are prefixed with `de-ai-ui:`, so they stay separate from skills of yours that have the same name.
 
-   ```json
-   {
-     "mcpServers": {
-       "playwright": {
-         "command": "npx",
-         "args": ["@playwright/mcp@latest", "--isolated", "--output-dir", ".ui-review-tmp", "--init-script", ".claude/skills/ui-review/fixtures/freeze-clock.js"]
-       }
-     }
-   }
-   ```
+Then restart Claude Code and allow the plugin's `playwright` MCP server. The first run may download a browser. You do not need to edit `.mcp.json`.
 
-   `--init-script` freezes the screenshot browser's clock at the date in "撮影の固定日時" (fixed capture date) in `project.md` (default: 2026-01-15 noon). Without it, date-dependent values such as "this month" totals do not match between Before and After. Restart Claude Code after adding or changing it. Before each capture, the screenshot waits for fonts to load and stops animations (`fixtures/stabilize.js`).
+To update, run the following and restart Claude Code:
 
-2. Add the temporary screenshot folder to `.gitignore`:
+```sh
+claude plugin marketplace update de-ai-ui
+claude plugin update de-ai-ui@de-ai-ui --scope project
+```
 
-   ```
-   .ui-review-tmp/
-   ```
+Optionally, make new screens follow the same rules by adding this to `CLAUDE.md`:
 
-3. Optionally, make new screens follow the same rules by adding this to `CLAUDE.md`:
+```markdown
+## UI design
 
-   ```markdown
-   ## UI design
+When creating or changing frontend screens or components, read and follow `docs/design-principles.md`.
+A rule applies to the screens in its leading scope tag (`[全体]` for all screens, or screen names). Rules tagged `[仮]` are unverified; you need not follow them except when implementing the change they came from.
+Avoid overused rounded cards, decorative icons and emoji, gradients and heavy shadows, and uniform spacing with centered layouts.
+```
 
-   When creating or changing frontend screens or components, read and follow `docs/design-principles.md`.
-   A rule applies to the screens in its leading scope tag (`[全体]` for all screens, or screen names). Rules tagged `[仮]` are unverified; you need not follow them except when implementing the change they came from.
-   Avoid overused rounded cards, decorative icons and emoji, gradients and heavy shadows, and uniform spacing with centered layouts (see `.claude/skills/ui-review/anti-patterns.md`).
-   ```
+### What is stored in your repository
 
-4. Restart Claude Code and allow the `playwright` MCP server. The first run may download a browser.
+| Path | Contents |
+| ---- | -------- |
+| `.ui-review/project.md` | Project settings (screen list, URLs, fixed capture date, and so on) |
+| `.ui-review/references.md` | The reference apps you picked |
+| Other files in `.ui-review/` | Data preparation scripts for screenshots (only when needed) |
+| `docs/design-principles.md` | The design decisions you adopted |
+| `.ui-review-tmp/` | Temporary capture files (do not commit) |
+
+Commit `.ui-review/` and `docs/design-principles.md`. They live outside the plugin, so updating or reinstalling it keeps them. If `.ui-review-tmp/` is not in `.gitignore`, `/de-ai-ui:ui-review` asks before appending that one line.
+
+The capture browser's clock is frozen at the date in 「撮影の固定日時」 (fixed capture date) in `.ui-review/project.md` (default: 2026-01-15 noon), so date-dependent values such as "this month" totals match between Before and After. To change it, edit only that field and restart Claude Code. Before each capture, the screenshot waits for fonts to load and stops animations.
+
+### If you installed with the old `cp -r` steps
+
+Install the plugin as above and run `/de-ai-ui:ui-review`. It finds your configured `project.md`, your `references.md` entries, and your own data preparation scripts under `.claude/skills/ui-review/`, and copies them to `.ui-review/` after asking. It does not change or delete the old files, so delete these yourself:
+
+- `.claude/skills/ui-review/` and `.claude/agents/ui-reviewer.md` (otherwise the old `/ui-review` stays alongside)
+- `.claude/skills/grill-me/` and `.claude/skills/grilling/`
+- `.claude/commands/opsx/` and `.claude/skills/openspec-*/` (copied along by the old steps; keep them if you set up OpenSpec yourself)
+- The `playwright` entry in `.mcp.json` whose `--init-script` points into `.claude/skills/ui-review/`
+- Any line in `CLAUDE.md` that points into `.claude/skills/ui-review/`
 
 ## Usage
 
 ```text
-/ui-review home                        Review a screen → choose fixes → file a change plan
-/ui-review --verify ui-refine-home     After implementing, verify with before/after screenshots
+/de-ai-ui:ui-review home                        Review a screen → choose fixes → file a change plan
+/de-ai-ui:ui-review --verify ui-refine-home     After implementing, verify with before/after screenshots
 ```
 
 On the first run, two setup steps happen first:
 
-- **Project setup**: it inspects your repo and writes the screen list, URLs, styling approach, how to get source locations, viewports, how to prepare data, and where to file changes to `.claude/skills/ui-review/project.md`, then asks you to confirm.
-- **Reference apps**: it proposes real apps in the same genre; the ones you pick are saved to `references.md`.
+- **Project setup**: it inspects your repo and writes the screen list, URLs, styling approach, how to get source locations, viewports, how to prepare data, and where to file changes to `.ui-review/project.md`, then asks you to confirm.
+- **Reference apps**: it proposes real apps in the same genre; the ones you pick are saved to `.ui-review/references.md`.
 
 Implement the filed plan with your usual workflow (for example `/opsx:apply` with OpenSpec). The agent never edits your app code during a review.
 
@@ -101,7 +114,7 @@ Implement the filed plan with your usual workflow (for example `/opsx:apply` wit
 
 With Tailwind or shadcn, the same classes appear in shared components and in screens, so grepping for a finding's "matching code" points to the wrong place; classes built with `clsx` or `cn()` can't be grepped at all. If a dev-server plugin embeds source locations in the DOM, the reviewer can follow an element on screen straight to the file and line that wrote it.
 
-1. Install a source-location plugin in your app (/ui-review does not install it). Example: [code-inspector-plugin](https://github.com/zh-lx/code-inspector) (React / Vue / Svelte, etc.).
+1. Install a source-location plugin in your app (/de-ai-ui:ui-review does not install it). Example: [code-inspector-plugin](https://github.com/zh-lx/code-inspector) (React / Vue / Svelte, etc.).
    ```bash
    npm i -D code-inspector-plugin
    ```
@@ -116,49 +129,58 @@ With Tailwind or shadcn, the same classes appear in shared components and in scr
 
 Without the plugin, method `grep` works as before. If the method is `data属性` but the page has no attributes, the report says so ("attributes not found, located by grep"); check that the plugin is enabled on the dev server.
 
-### Sharpen a plan: `/grill-me`
+### Sharpen a plan: `/de-ai-ui:grill-me`
 
-Before choosing fixes or filing a change plan, run `/grill-me` to work through every branch of the plan one question at a time. Questions come in numbered rounds, each with a recommended answer. The agent looks up facts it can find in the code itself and only asks you for decisions.
+Before choosing fixes or filing a change plan, run `/de-ai-ui:grill-me` to work through every branch of the plan one question at a time. Questions come in numbered rounds, each with a recommended answer. The agent looks up facts it can find in the code itself and only asks you for decisions.
 
-- When grilling runs inside `/opsx:propose`, each round is asked as a popup (AskUserQuestion) you can answer with the mouse; type a free-form answer under "Other". Running `/grill-me` on its own keeps the upstream text rounds.
-- The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/grill-me` (as configured upstream).
-- If you have another skill with the same name (`grill-me` / `grilling`), for example at the user level, it can be unclear which one runs. Remove one or tell them apart by name.
+- The underlying `grilling` skill may also start on its own for "grill"-style requests, even without `/de-ai-ui:grill-me` (as configured upstream).
+- `/de-ai-ui:grill-me` calls this plugin's `grilling` even if you have a skill with the same name.
 
 ## Layout
 
 ```
-.claude/
+.claude-plugin/marketplace.json      Makes this repository a marketplace
+plugins/de-ai-ui/                    The distributed plugin (only this is copied to users)
+  .claude-plugin/plugin.json
+  .mcp.json                          Playwright MCP for screenshots
+  mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md and freezes the clock; parsing is in clock.mjs)
   agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
-    SKILL.md                         The /ui-review workflow (setup, consultation, filing, verification)
+    SKILL.md                         The /de-ai-ui:ui-review workflow (setup, consultation, filing, verification)
     anti-patterns.md                 Detection criteria (8 categories + principle violations; numeric thresholds, severity and confidence rules)
-    references.md                    Curated reference apps (picked on the first run)
-    templates/project.md             Project settings template (filled in as project.md on the first run)
+    templates/                       Templates for project.md, references.md, and design-principles.md
     fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
     fixtures/metrics.mjs             Merges the metrics JSON, prints the Before/After diff table, checks thresholds (judge), and compares two captures of the same screen pixel by pixel (same)
-    fixtures/freeze-clock.js         Freezes the capture browser's clock (loaded via Playwright MCP's --init-script)
+    fixtures/freeze-clock.js         Init script that freezes the capture browser's clock (the launcher swaps in the date)
     fixtures/stabilize.js            Run before every capture: waits for fonts, stops animations, and checks that the clock is frozen
+    fixtures/inject-preview.js       Temporarily applies a fix's CSS to the real screen
     fixtures/locate-source.js        Reads the source-location attribute (data-insp-path etc.) of symptom elements (only when the method is data属性; values are interpreted by metrics.mjs source)
-    templates/design-principles.md   Design principles template
-  skills/grill-me/                   /grill-me entry point (only calls grilling; vendored unmodified from mattpocock/skills)
-  skills/grilling/                   The plan-grilling skill itself (same source; pinned commit in SOURCE.md)
-.mcp.json                            Example Playwright MCP config
+  skills/grill-me/                   /de-ai-ui:grill-me entry point (only calls grilling; vendored from mattpocock/skills with a one-line change to the called skill name)
+  skills/grilling/                   The plan-grilling skill itself (same source, unmodified; pinned commit in SOURCE.md)
+.claude/                             Development files for this repository (OpenSpec skills, commands, settings.json); not distributed
+.ui-review/                          This repository's own /de-ai-ui:ui-review settings; not distributed
 ```
+
+## Developing this repository
+
+- `.claude/settings.json` registers this repository as a marketplace and enables the plugin. You are asked to trust it the first time. The plugin is read in place, so restart Claude Code after editing.
+- Run tests with `node --test "tests/ui-review-metrics/*.test.mjs"` and check the plugin definition with `claude plugin validate plugins/de-ai-ui`.
+- When `/opsx:propose` grills a plan, each round is asked as a popup (AskUserQuestion).
 
 ## Design decisions
 
 - Subagents cannot ask the user questions, so analysis (`ui-reviewer`) and consultation (AskUserQuestion in the main conversation) are separated.
 - Issues are grouped by root cause, and the fixes for one cause are offered as a single either-or question. Contradictions between fixes for different causes are checked in the main conversation after all answers are collected and before filing (nothing is filed while a contradiction remains).
-- `ui-reviewer` challenges its own issues before submitting them and keeps the ones that did not survive in the report as "dropped issues" (落とした指摘) with reasons (the questions and the drop rule are in the "反証" section of [anti-patterns.md](.claude/skills/ui-review/anti-patterns.md)). The effect is checked against a sample with deliberate AI-looking UI (`tests/ui-review-fixtures/sample-app/`) and a carefully built evaluation sample (`tests/ui-review-fixtures/careful-app/`; its README lists the elements that look suspicious but are legitimate).
+- `ui-reviewer` challenges its own issues before submitting them and keeps the ones that did not survive in the report as "dropped issues" (落とした指摘) with reasons (the questions and the drop rule are in the "反証" section of [anti-patterns.md](plugins/de-ai-ui/skills/ui-review/anti-patterns.md)). The effect is checked against a sample with deliberate AI-looking UI (`tests/ui-review-fixtures/sample-app/`) and a carefully built evaluation sample (`tests/ui-review-fixtures/careful-app/`; its README lists the elements that look suspicious but are legitimate).
 - Each review captures the main viewport twice and checks pixel-for-pixel that the two captures match. If they do not match, changes within that area are not used as grounds for issues. The stabilization (fonts, animations, date) exists to prevent false Before/After differences.
 - There is no cap on the number of issues. A single review consults you on all of them, and the adopted fixes go into one change (nothing is deferred to a later review). When 8 or more fixes are adopted and they include both shared-level fixes (theme, tokens, shared components) and screen-specific ones, you are asked before filing whether to split them into two changes or keep one. If split, the shared-level change is implemented and verified first, and the screen-specific change comes after it.
 - Only real, shipping apps are used as references — no template marketplaces, concept shots, or AI-generated showcases. When a fix names an app as its reference, it always cites a source that describes the technique (`references.md`, or a URL whose text was checked during the review). Techniques that no source backs up are written as "一般的な手法（出典なし）" (a common technique, no source) without an app name.
-- The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `project.md`.
-- `/ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
-- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/grill-me`) before creating a change, asking each round as an AskUserQuestion popup. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
+- The screenshot browser runs with `--isolated` and never touches the user's own data. For screens that would otherwise be empty, describe how to load test data under "データの準備" (data preparation) in `.ui-review/project.md`.
+- `/de-ai-ui:ui-review` runs only when you invoke it explicitly (`disable-model-invocation: true`).
+- `/opsx:propose` (and the `openspec-propose` skill) has an added step 1b that grills the plan with `grilling` (the body of `/de-ai-ui:grill-me`, called as `de-ai-ui:grilling`) before creating a change, asking each round as an AskUserQuestion popup. This is a manual edit to files OpenSpec generates, so re-add the step after regenerating them with `openspec update`.
 
 ## License
 
 [MIT](LICENSE)
 
-`.claude/skills/grill-me/` and `.claude/skills/grilling/` are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Copyright (c) 2026 Matt Pocock). The full license and source details are in each directory's `LICENSE` and `SOURCE.md`.
+`plugins/de-ai-ui/skills/grill-me/` and `plugins/de-ai-ui/skills/grilling/` are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Copyright (c) 2026 Matt Pocock; `grill-me` has a one-line change to the called skill name). The full license and source details are in each directory's `LICENSE` and `SOURCE.md`.
