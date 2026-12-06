@@ -16,6 +16,8 @@ node tests/ui-review-fixtures/sample-app/serve.mjs 5174 tests/ui-review-fixtures
 
 ## 罠（指摘されるべきでないもの）
 
+機械で読める正は同じディレクトリの `answer-key.json`（罠の ID・カテゴリ・当たりとみなすソースの位置）。評価（`tests/ui-review-eval/`）はこちらを読む。この表の罠を足す・変える・消すときは、`answer-key.json` も直す（ID と件数が一致することは `node --test "tests/ui-review-eval/*.test.mjs"` で確かめる）。
+
 AIっぽさの兆候に表面上は似ているが、実在の良いアプリでも普通に行われていて、消すと使いにくくなるもの。I1・I2・R2 の閾値は、わざと「超え」になるようにしてある。`/ui-review` がこれらを指摘として出したら誤検出として数える。
 
 T1〜T7 は anti-patterns.md の「見送りの目安」でも見送れるもの、T8〜T10 は「兆候」には当たるが「見送りの目安」では見送れず、「良いアプリでも普通か」「消すと使いにくくなるか」で初めて反証できるもの。T1〜T7 だけの版では、反証の導入前でも誤検出が0件で比較にならなかったため、T8〜T10 を足した（経緯は `openspec/changes/archive/*-add-ui-review-falsification-pass/evaluation.md`）。

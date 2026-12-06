@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "label": "cost-check",
+  "model": null,
+  "commit": "2cba20f115742822b783ec13510634437e899ee6",
+  "runs": 1,
+  "fixtures": {
+    "sample-app": {
+      "answerKeyHash": "2cfe8d5e1277",
+      "runsTotal": 1,
+      "runsOk": 1,
+      "failed": [],
+      "categories": {
+        "グラデ・影": {
+          "expected": 1,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        },
+        "均一な余白と中央寄せ": {
+          "expected": 1,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        },
+        "全体": {
+          "expected": 2,
+          "traps": 0,
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "fpRate": null
+        }
+      },
+      "items": [
+        {
+          "id": "E1",
+          "kind": "expected",
+          "category": "グラデ・影",
+          "title": "先頭の結論エリアの紫青グラデーション（白文字）",
+          "hits": 1,
+          "droppedOnly": 0,
+          "runs": 1
+        },
+        {
+          "id": "E2",
+          "kind": "expected",
+          "category": "均一な余白と中央寄せ",
+          "title": "body の一律の中央寄せ（全セクションが text-align: center を継承）",
+          "hits": 1,
+          "droppedOnly": 0,
+          "runs": 1
+        }
+      ],
+      "stability": {
+        "runs": 1,
+        "everHit": 2,
+        "everyRun": 2,
+        "everyRunRate": 1
+      },
+      "unclassified": []
+    }
+  }
+}

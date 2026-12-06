@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "screen": "home",
+  "files": [
+    "tests/ui-review-fixtures/sample-app/index.html",
+    "tests/ui-review-fixtures/sample-app/styles.css"
+  ],
+  "serve": {
+    "args": [
+      "--source-attr"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "グラデ・影",
+      "title": "先頭の結論エリアの紫青グラデーション（白文字）",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/sample-app/styles.css",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/sample-app/styles.css",
+          "lines": [
+            18,
+            18
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/sample-app/index.html",
+          "lines": [
+            11,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "均一な余白と中央寄せ",
+      "title": "body の一律の中央寄せ（全セクションが text-align: center を継承）",
+      "locations": [
+        {
+          "file": "tests/ui-review-fixtures/sample-app/styles.css",
+          "lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "file": "tests/ui-review-fixtures/sample-app/index.html",
+          "lines": [
+            18,
+            37
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": []
+}

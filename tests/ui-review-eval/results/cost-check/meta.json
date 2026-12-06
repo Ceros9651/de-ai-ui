@@ -1,0 +1,23 @@
+{
+  "label": "cost-check",
+  "model": null,
+  "runs": 1,
+  "commit": "2cba20f115742822b783ec13510634437e899ee6",
+  "dirty": true,
+  "hashes": {
+    "plugins/de-ai-ui/agents/ui-reviewer.md": "7ee9d5d8506b98b41e1b58f3a6f5ed18d613d9e03394d40178e6c4ddb1458fde",
+    "plugins/de-ai-ui/skills/ui-review/anti-patterns.md": "ca0ebc13944e651ff02c340e4517696ecdd9b84950a546d7d94fb4f6384329e6"
+  },
+  "startedAt": "2026-12-06T10:35:04.487Z",
+  "finishedAt": "2026-12-06T10:37:49.532Z",
+  "fixtures": {
+    "sample-app": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 165,
+        "costUsd": 0.03859441
+      }
+    ]
+  }
+}
