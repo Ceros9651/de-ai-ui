@@ -2,7 +2,7 @@ async () => {
   // /ui-review の固定計測スクリプト。
   // ui-reviewer はこのファイルの全文を加工せずに browser_evaluate の function に渡す。
   // 計測ロジックを変えたら VERSION を上げる（metrics.mjs diff がバージョン違いを警告する）。
-  const VERSION = "3";
+  const VERSION = "4";
 
   // ---- レイアウトを落ち着かせる ----
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -239,6 +239,51 @@ async () => {
     return bg;
   };
 
+  // ---- BEGIN counted-style ----
+  // G1・G2 で数えるグラデーション・影の判定。getComputedStyle の文字列だけを受け取る純粋な関数（DOM・canvas に依存しない）。
+  // tests/ui-review-metrics/gradient-shadow.test.mjs がこのブロックを取り出して確かめる。
+  const splitTop = (str) => {
+    const out = [];
+    let depth = 0, cur = "";
+    for (const ch of String(str)) {
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  };
+  // 色（rgb()/rgba()/transparent/その他の色関数/色名）を取り出す。rgb 系は alpha が 0 のとき透明。読めない表記は「見える」とする
+  const COLOR_RE = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\([^)]*\)|\btransparent\b/gi;
+  const isTransparentColor = (c) => {
+    if (/^transparent$/i.test(c)) return true;
+    const m = /^rgba?\(\s*[\d.]+[,\s]+[\d.]+[,\s]+[\d.]+(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i.exec(c);
+    if (!m || m[1] === undefined) return false;
+    return (m[1].endsWith("%") ? parseFloat(m[1]) / 100 : parseFloat(m[1])) === 0;
+  };
+  const countedGradient = (bg) => {
+    if (!bg || bg === "none") return false;
+    for (const layer of splitTop(bg)) {
+      if (!layer.includes("gradient(")) continue;
+      const colors = layer.match(COLOR_RE);
+      if (!colors || colors.some((c) => !isTransparentColor(c))) return true;
+    }
+    return false;
+  };
+  const countedShadow = (bs) => {
+    if (!bs || bs === "none") return false;
+    for (const sh of splitTop(bs)) {
+      if (/\binset\b/.test(sh)) continue;
+      const colors = sh.match(COLOR_RE);
+      if (colors && colors.every(isTransparentColor)) continue;
+      const lengths = sh.replace(COLOR_RE, " ").match(/-?[\d.]+(?:px)?/g) || [];
+      const blur = lengths.length >= 3 ? parseFloat(lengths[2]) : 0;
+      if (blur > 0) return true;
+    }
+    return false;
+  };
+  // ---- END counted-style ----
+
   const visit = (el, w, h, area, top, s) => {
     add(m.elements, area);
 
@@ -251,8 +296,8 @@ async () => {
         if (r >= 8) add(m.radiusGe8, area);
       }
     }
-    if (s.boxShadow && s.boxShadow !== "none") add(m.shadow, area);
-    if (s.backgroundImage && s.backgroundImage.includes("gradient(")) add(m.gradient, area);
+    if (countedShadow(s.boxShadow)) add(m.shadow, area);
+    if (countedGradient(s.backgroundImage)) add(m.gradient, area);
     const bf = s.backdropFilter || s.webkitBackdropFilter;
     if (bf && bf !== "none") add(m.backdrop, area);
 
