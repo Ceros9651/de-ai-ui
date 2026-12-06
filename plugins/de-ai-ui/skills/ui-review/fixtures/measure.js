@@ -2,7 +2,7 @@ async () => {
   // /ui-review の固定計測スクリプト。
   // ui-reviewer はこのファイルの全文を加工せずに browser_evaluate の function に渡す。
   // 計測ロジックを変えたら VERSION を上げる（metrics.mjs diff がバージョン違いを警告する）。
-  const VERSION = "2";
+  const VERSION = "3";
 
   // ---- レイアウトを落ち着かせる ----
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -152,7 +152,9 @@ async () => {
   const HEADINGS = new Set(["H1", "H2", "H3", "H4", "H5", "H6"]);
   const H1_H3 = new Set(["H1", "H2", "H3"]);
   const LANDMARKS = new Set(["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER"]);
-  const EMOJI = /\p{Extended_Pictographic}/gu;
+  // 絵文字として表示される文字だけを数える（© ® ™ ↗ や、FE0F の無い ⚙ ❤ のような文字表示が既定の文字は数えない）。
+  // tests/ui-review-metrics/emoji.test.mjs がこの1行を取り出して試すので、`const EMOJI = /…/フラグ;` の形を保つ。
+  const EMOJI = /\p{Emoji_Presentation}|\p{Emoji}️/gu;
 
   const m = {
     elements: agg(),

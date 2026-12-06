@@ -79,7 +79,7 @@ test("window.__uiReview に4関数と version が入る", () => {
     injectPreview: readVersion(f.injectPreview, "injectPreview"),
     locateSource: readVersion(f.locateSource, "locateSource"),
   });
-  assert.deepEqual(version, { stabilize: "1", measure: "2", injectPreview: "2", locateSource: "1" });
+  assert.deepEqual(version, { stabilize: "1", measure: "3", injectPreview: "2", locateSource: "1" });
 });
 
 test("stabilize・measure の本文は原本のまま埋め込まれる", () => {
@@ -110,7 +110,7 @@ test("プレースホルダの式が無い原本ではエラー", () => {
 
 test("VERSION が無い原本ではエラー", () => {
   const f = fixtures();
-  f.measure = f.measure.replace('const VERSION = "2";', "");
+  f.measure = f.measure.replace('const VERSION = "3";', "");
   assert.throws(() => buildUiReviewInitScript(f, DEFAULT_ISO), /VERSION/);
 });
 
