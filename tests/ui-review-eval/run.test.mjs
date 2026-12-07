@@ -15,6 +15,9 @@ function env() {
   mkdirSync(join(root, "plugins/de-ai-ui/skills/ui-review"), { recursive: true });
   writeFileSync(join(root, "plugins/de-ai-ui/agents/ui-reviewer.md"), "a");
   writeFileSync(join(root, "plugins/de-ai-ui/skills/ui-review/anti-patterns.md"), "b");
+  mkdirSync(join(root, "plugins/de-ai-ui/skills/ui-review/reviewer"), { recursive: true });
+  writeFileSync(join(root, "plugins/de-ai-ui/skills/ui-review/reviewer/review.md"), "c");
+  writeFileSync(join(root, "plugins/de-ai-ui/skills/ui-review/spec-requirements.md"), "d");
   return { root, resultsDir: join(root, "results") };
 }
 const fakeServer = () => ({ url: "http://localhost:1/", stop() { this.stopped = true; } });
@@ -41,7 +44,9 @@ test("2回目の失敗を記録して3回目を続ける。レポートは run-<
   assert.equal(saved.model, "m1");
   assert.equal(saved.runs, 3);
   assert.equal(saved.startedAt, "2026-12-06T00:00:00.000Z");
-  assert.match(saved.hashes["plugins/de-ai-ui/agents/ui-reviewer.md"], /^[0-9a-f]{64}$/);
+  for (const f of ["agents/ui-reviewer.md", "skills/ui-review/anti-patterns.md", "skills/ui-review/reviewer/review.md", "skills/ui-review/spec-requirements.md"]) {
+    assert.match(saved.hashes[`plugins/de-ai-ui/${f}`], /^[0-9a-f]{64}$/, f);
+  }
   // 集計につながる: 失敗の回は回数に含めない
   const s = scoreLabel("t", { resultsDir, only: ["sample-app"] });
   assert.equal(s.fixtures["sample-app"].runsOk, 2);

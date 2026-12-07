@@ -173,9 +173,12 @@ plugins/de-ai-ui/                    配布するプラグイン（利用者に�
   .claude-plugin/plugin.json
   .mcp.json                          撮影用の Playwright MCP
   mcp/playwright.mjs                 起動スクリプト（.ui-review/project.md の固定日時を読んで時計を止め、撮影用の関数 window.__uiReview を読み込む。組み立ては clock.mjs）
-  agents/ui-reviewer.md              分析担当のサブエージェント（コード読解・スクショ・計測・案作成。編集しない）
+  agents/ui-reviewer.md              分析担当のサブエージェントの、全 mode 共通の指示（コード読解・スクショ・計測・案作成。編集しない）
   skills/ui-review/
-    SKILL.md                         /de-ai-ui:ui-review の流れ（設定・相談・起票・検証）
+    SKILL.md                         /de-ai-ui:ui-review の流れのうち毎回使う部分（準備・相談）
+    steps/                           その場面でだけ読む手順（setup.md 初回設定 / file.md 起票 / verify.md 検証）
+    reviewer/                        ui-reviewer が自分の mode の分だけ読む手順と返却書式（review / verify / capture / seed-references）
+    spec-requirements.md             spec 要件に書くこと・書かないこと（起票・検証と ui-reviewer の両方が読む）
     anti-patterns.md                 検出基準（8カテゴリ＋方針違反。数値の閾値、重大度と確信度の基準）
     templates/                       project.md・references.md・design-principles.md のひな形
     fixtures/measure.js              固定の計測スクリプト（表示中の要素だけを件数と面積で集計。コントラスト比も測る）
@@ -232,7 +235,7 @@ node tests/ui-review-eval/run.mjs --label <名前> [--runs 3] [--model <モデ�
 - 評価の条件: ui-reviewer に手順9（プレビュー撮影と崩れ確認）を省略させ、見本の README・`answer-key.json`・`tests/ui-review-eval/`・過去の evaluation.md を読ませない。比べるのは指摘の集合だけなので、これで結果は変わらず、費用と時間が下がる
 - 見本と回は**順に**回す。ui-reviewer は `.ui-review-tmp/` に決まった名前で書くので、並列にすると上書きし合う。実行前に `.ui-review-tmp/` に中身があれば止まる（作業中のファイルを消さないため。消してよければ `--clean-tmp`）。各回の前に空にする
 - ui-reviewer の Bash の許可は `Bash(node *)` で、プロンプトで `${CLAUDE_PLUGIN_ROOT}` を絶対パスに置き換えさせる（変数展開を含むコマンドは許可リストに合わず拒否され、`judge` などが実行できなくなるため）
-- 同じラベルは上書きしない。`results/<ラベル>/meta.json` に、モデル・コミット（未コミットの変更の有無）・`ui-reviewer.md` と `anti-patterns.md` の sha256・回数・日時・回ごとの成否と費用を記録する。改善の前後を比べるときは、同じ `--model` と `--runs` を使う（`compare` は違うと警告する）
+- 同じラベルは上書きしない。`results/<ラベル>/meta.json` に、モデル・コミット（未コミットの変更の有無）・`ui-reviewer.md`・`anti-patterns.md`・`reviewer/review.md`・`spec-requirements.md` の sha256・回数・日時・回ごとの成否と費用を記録する。改善の前後を比べるときは、同じ `--model` と `--runs` を使う（`compare` は違うと警告する）
 - 画像は保存しない。レポートの原文と `summary.json` だけ残る
 
 ### 基準値（`results/baseline/`）
