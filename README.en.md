@@ -173,9 +173,12 @@ plugins/de-ai-ui/                    The distributed plugin (only this is copied
   .claude-plugin/plugin.json
   .mcp.json                          Playwright MCP for screenshots
   mcp/playwright.mjs                 Launcher (reads the fixed date in .ui-review/project.md, freezes the clock, and loads the capture helper window.__uiReview; assembly is in clock.mjs)
-  agents/ui-reviewer.md              Analysis subagent (reads code, screenshots, measures, proposes; never edits)
+  agents/ui-reviewer.md              Instructions the analysis subagent uses in every mode (reads code, screenshots, measures, proposes; never edits)
   skills/ui-review/
-    SKILL.md                         The /de-ai-ui:ui-review workflow (setup, consultation, filing, verification)
+    SKILL.md                         The part of the /de-ai-ui:ui-review workflow used on every run (preparation, consultation)
+    steps/                           Steps read only when needed (setup.md first-time setup / file.md filing / verify.md verification)
+    reviewer/                        Per-mode steps and report formats; ui-reviewer reads only its own mode (review / verify / capture / seed-references)
+    spec-requirements.md             What to write (and not write) in spec requirements (read by filing, verification, and ui-reviewer)
     anti-patterns.md                 Detection criteria (8 categories + principle violations; numeric thresholds, severity and confidence rules)
     templates/                       Templates for project.md, references.md, and design-principles.md
     fixtures/measure.js              Fixed measurement script (counts visible elements only, by count and area; includes contrast ratios)
@@ -232,7 +235,7 @@ For every fixture with an `answer-key.json`, it starts `serve.mjs` on a free por
 - Evaluation conditions: ui-reviewer is told to skip step 9 (preview capture and breakage check) and not to read the fixture README, `answer-key.json`, `tests/ui-review-eval/`, or past evaluation.md files. Only the set of findings is compared, so results are unaffected while cost and time drop
 - Fixtures and runs go **sequentially**: ui-reviewer writes fixed file names into `.ui-review-tmp/`, so parallel runs would overwrite each other. It refuses to start if `.ui-review-tmp/` has contents (to protect work in progress; pass `--clean-tmp` to allow clearing), and empties it before each run
 - ui-reviewer's Bash is allowed as `Bash(node *)`, and the prompt makes it replace `${CLAUDE_PLUGIN_ROOT}` with an absolute path (commands with variable expansion do not match the allow list and are denied, which breaks `judge` and friends)
-- An existing label is never overwritten. `results/<label>/meta.json` records the model, commit (and whether the tree was dirty), sha256 of `ui-reviewer.md` and `anti-patterns.md`, run count, timestamps, and per-run success and cost. When comparing before/after, use the same `--model` and `--runs` (`compare` warns otherwise)
+- An existing label is never overwritten. `results/<label>/meta.json` records the model, commit (and whether the tree was dirty), sha256 of `ui-reviewer.md`, `anti-patterns.md`, `reviewer/review.md` and `spec-requirements.md`, run count, timestamps, and per-run success and cost. When comparing before/after, use the same `--model` and `--runs` (`compare` warns otherwise)
 - No images are kept; only the verbatim reports and `summary.json`
 
 ### Baseline (`results/baseline/`)

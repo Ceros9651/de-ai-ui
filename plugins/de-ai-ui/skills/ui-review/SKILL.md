@@ -21,16 +21,26 @@ disable-model-invocation: true
 
 プラグインのファイル（`${CLAUDE_PLUGIN_ROOT}/skills/ui-review/` 配下。プラグインの更新で置き換わるので、利用者の状態を書き込まない）:
 
-- `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/anti-patterns.md` … 検出基準
+- `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/anti-patterns.md` … 検出基準（`ui-reviewer` が読む）
 - `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/` … 計測・撮影のスクリプト
 - `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/templates/` … `project.md`・`references.md`・`docs/design-principles.md` のひな形
+
+場面ごとの手順は次のファイルに分けてある。**その場面に入ったときだけ** Read し、書かれたとおりに行う。先にまとめて読まない。読めなければ、手順を推測せず、読めなかったパスを伝えて止まる。
+
+| 場面 | ファイル |
+| --- | --- |
+| `.ui-review/` の `project.md`・`references.md` が無い、`project.md` が未設定、参考アプリが0件 | `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/steps/setup.md` |
+| 相談の後、起票に進む | `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/steps/file.md` |
+| 引数が `--verify` | `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/steps/verify.md` |
+
+分けたファイルの中の `<PLUGIN>` は `${CLAUDE_PLUGIN_ROOT}` を指す。コマンドやパスでは置き換えて使う。
 
 ## 0. 準備（毎回）
 
 1. 引数を解釈する。
-   - `--verify <change名>` → 「検証フロー」へ。
+   - `--verify <change名>` → `steps/verify.md` を読み、その検証フローへ。
    - それ以外 → 引数を画面名として「レビューフロー」へ。
-2. 下の「利用者の状態の用意」を行う。そのうえで `project.md` に `<!-- status: unconfigured -->` が残っていれば、先に「プロジェクト設定」を行う。
+2. `.ui-review/project.md` か `.ui-review/references.md` が無ければ、`steps/setup.md` を読んで「利用者の状態の用意」を行う。そのうえで `project.md` に `<!-- status: unconfigured -->` が残っていれば、`steps/setup.md` の「プロジェクト設定」を先に行う。どちらにも当たらなければ `steps/setup.md` は読まない。
 3. 画面名から `project.md` の画面一覧で URL を決める。
    - 一覧に無い名前なら、ルーティング定義を読み直して近い画面を探す。決められなければ一覧の画面を AskUserQuestion で選ばせる（4択まで。残りは「その他」で受ける）。
    - 引数が空なら、同じように画面一覧から選ばせる。
@@ -49,64 +59,13 @@ disable-model-invocation: true
    - `functions` が `null` なら撮影用の関数が読み込まれていない（プラグインを更新した後に Claude Code を再起動していない、または起動スクリプトが古い）。撮影を始めず、Claude Code を再起動してプラグインの Playwright MCP を使うよう伝えて止める。自分で起動した dev サーバーがあれば止める。
    - 期待する値は `project.md` の「撮影の固定日時」の固定日時。欄が無い、ひな形の `<…>` のまま、`YYYY-MM-DDTHH:MM:SS` の日時として読めない場合は `2026-01-15T12:00:00`（読めない値が書かれているときは、書き方を直すことも伝える）。
    - 値が違う（`null` を含む）場合は、撮影中の固定日時と `project.md` の値を伝え、固定日時はサーバーの起動時に読むことを添えて、AskUserQuestion で「Claude Code を再起動する（推奨）」「このまま続ける」を聞く。「再起動する」なら、自分で起動した dev サーバーを止めて終了する。
-6. `references.md` に参考アプリが1件も無ければ「参考リスト初期化」を先に行う。
+6. `references.md` に参考アプリが1件も無ければ、`steps/setup.md` の「参考リスト初期化」を先に行う。
 7. `docs/design-principles.md` が無ければ、`${CLAUDE_PLUGIN_ROOT}/skills/ui-review/templates/design-principles.md` をコピーして作る。
 8. 撮影の一時フォルダを用意する。
    - `.ui-review-tmp/` に前回の残りがあれば削除しておく。
    - `git check-ignore -q .ui-review-tmp/probe` を実行する。終了コード 1（ignore されていない）なら、AskUserQuestion で「`.gitignore` に追記する（推奨）」「追記しない」を聞く。0（ignore 済み）と、それ以外（git のリポジトリでないなど）では何も聞かない。
    - 「追記する」なら、`.gitignore` の末尾に `.ui-review-tmp/` の1行だけを足す（ファイルが改行で終わっていなければ先に改行を足し、`.gitignore` が無ければ作る）。既存の行は書き換えない。
    - 承認されなければ `.gitignore` は変えず、撮影の一時ファイルが git の差分に出ることを伝えて、そのまま続ける。
-
-## 利用者の状態の用意（毎回）
-
-次の順に行う。**`.ui-review/` に既にあるファイルは、どの手順でも上書きしない。**
-
-### 旧導入の引き継ぎ
-
-以前の導入手順（`.claude/` のコピー）では、利用者の状態が `.claude/skills/ui-review/` にあった。次のうち「`.ui-review/` に無く、旧位置にある」ものを調べる。どれも無ければ、何も伝えずに「ひな形から作る」へ進む。
-
-- `project.md`: `.ui-review/project.md` が無く、`.claude/skills/ui-review/project.md` に `<!-- status: configured -->` がある。
-- `references.md`: `.ui-review/references.md` が無く、`.claude/skills/ui-review/references.md` の「ここから下に追記」より下に、見出し2（`##`）の項目が1件以上ある。
-- データ準備スクリプト: 上の `project.md` を引き継ぐときだけ調べる。`.claude/skills/ui-review/fixtures/` のファイルのうち、`${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/` に同じ名前が無いもの。
-
-手順:
-
-1. 見つかったもの（コピー元とコピー先。参考アプリは件数とアプリ名）を伝え、AskUserQuestion で「`.ui-review/` にコピーする（推奨）」「コピーせず、新しく設定する」を聞く。「コピーせず」なら何もコピーせず「ひな形から作る」へ進む。
-2. 見つかったファイルを `.ui-review/` にコピーする（移動しない）。同じ名前がコピー先にあれば、そのファイルはコピーしない。
-3. コピーした `.ui-review/project.md` を直す（旧位置のファイルは直さない）。
-   - コピーしたスクリプトを指す `.claude/skills/ui-review/fixtures/<名前>` は、`.ui-review/<名前>` にする。
-   - 「撮影の固定日時」の節の説明は、ひな形の同じ節の文面にし、固定日時の値は残す。
-   - 旧 `.claude/skills/ui-review/fixtures/freeze-clock.js` の `NOW` が `project.md` の固定日時と違う場合（`project.md` に節が無ければ、`NOW` がひな形の例の `2026-01-15T12:00:00` と違う場合）は、どちらの日時を書くかを AskUserQuestion で聞く。節が無ければ、ひな形の節を足して値を書く。
-4. 手で削除してよい旧コピーを、実際にあるものだけ一覧で伝える。**このスキルは旧ファイルを削除も変更もしない。**
-   - `.claude/skills/ui-review/` と `.claude/agents/ui-reviewer.md`。残すと、旧 `/ui-review` が `/de-ai-ui:ui-review` と並んで残る。
-   - `.claude/skills/grill-me/`、`.claude/skills/grilling/`、`.claude/commands/opsx/`、`.claude/skills/openspec-*/`。旧手順で一緒にコピーされたものだが、利用者自身が入れたものかもしれないので、心当たりを確かめてから消すよう添える。
-   - `.mcp.json` の `playwright` の項目で、`--init-script` が `.claude/skills/ui-review/` を指すもの。プラグインが同じ役目のサーバーを持つので削除してよい（ほかの用途で使っているなら `--init-script` の指定だけ外す）。
-   - `CLAUDE.md` に `.claude/skills/ui-review/` を指す記述があれば、その行を直すよう伝える。
-
-### ひな形から作る
-
-- `.ui-review/project.md` が無ければ、`${CLAUDE_PLUGIN_ROOT}/skills/ui-review/templates/project.md` をコピーして作る。
-- `.ui-review/references.md` が無ければ、`${CLAUDE_PLUGIN_ROOT}/skills/ui-review/templates/references.md` をコピーして作る。
-
-## プロジェクト設定（初回のみ）
-
-1. `.ui-review/project.md`（「利用者の状態の用意」で作ったもの）を開く。
-2. リポジトリを調べて各欄を埋める。
-   - `package.json`（scripts、依存関係）、README、ルーティング定義、スタイルの設定（Tailwind 設定・グローバル CSS・テーマファイル・UI ライブラリ）、アイコンの import、ビルドツールの設定（`base` やポート）。
-   - `openspec/` があれば OpenSpec を使う。CLI があれば `openspec --version` を記録し、spec 差分が必須かを確かめる（既存の change が `specs/` を持っているか、`.openspec.yaml` に `skip_specs` があるかを見る）。
-   - 撮影用のブラウザで空状態しか撮れない画面があるかを調べ、データの準備方法（開発用のシード、テストアカウント、ブラウザで実行するスクリプトなど）を探す。見つからなければ「なし」とし、必要なら後でユーザーが足せるように書いておく。スクリプトを新しく作る場合は `.ui-review/` に置き、利用者の本番データに触れないもの（撮影用ブラウザの中だけで完結するもの）に限る。
-   - ソース位置の取得方法: `package.json` の依存と、`vite.config.*` などビルド設定の import を、`templates/project.md` の「既知のプラグイン」の表と照らす。見つかれば方式 `data属性` と、そのプラグインの属性名・書式を記入し、モノレポなど Vite の root がリポジトリ直下でなければ「パスの基準」も記入する。見つからなければ方式 `grep`。**プラグインの導入や、依存関係・ビルド設定の変更はしない**（導入は利用者が README の手順で行う）。
-   - 主な画面幅（スマホ中心か、デスクトップ中心か）を、レイアウトの `max-width` やビューポート設定、README から判断してビューポート表を調整する。
-   - 撮影時の API 接続先（節「撮影時の API 接続先」）: 環境変数ファイル（`.env*`）の API の URL と、`vite.config.*` などの dev サーバーの proxy 設定から、種別（モック / ローカル専用 / 共有 / 本番 / なし）と接続先 URL を推定して下書きする。ホストが `localhost` / `127.0.0.1` で、モック用の設定（MSW など）があればモック、それ以外の外部ホストは共有または本番として**仮に**書く。推定できなければ種別を聞く。**推定の結果は利用者の確認を経てから記入する**（手順3で一緒に確かめる）。
-   - テスト・lint のコマンド: `package.json` の scripts、README、CI の設定などから調べ、`templates/project.md` の書式（1コマンドずつバッククォートで囲む。ファイルを書き換えない形）で埋める。テストも lint も無ければ「なし」と書く。ひな形の `<…>` のまま残さない。
-3. 埋めた内容の要点（画面一覧、dev サーバー、撮影時の API 接続先（推定した種別と接続先 URL）、ソース位置の取得方法、ビューポート、データの準備、起票先、テスト・lint のコマンド）を短く示し、AskUserQuestion で「この設定で進める（推奨）／直したい点がある」を聞く。直したい点があれば反映する。
-4. テスト・lint のコマンドの欄がコマンドか「なし」になっていることを確かめてから、`<!-- status: unconfigured -->` を `<!-- status: configured -->` に書き換える。
-
-## 参考リスト初期化（初回のみ）
-
-1. `ui-reviewer` を `mode: seed-references` で呼ぶ。
-2. 返ってきた候補を AskUserQuestion（`multiSelect: true`、1問4択まで。候補が5件以上なら複数問に分ける）で提示し、気に入ったものを選ばせる。各選択肢の description に「参考になる点」を入れる。
-3. 選ばれたものだけを references.md の書式で追記する（追加日は今日の日付）。1件も選ばれなければ、references.md は空のまま、レビューでは Web 検索の参考だけを使う。
 
 ## レビューフロー
 
@@ -120,7 +79,7 @@ disable-model-invocation: true
      - 一括の1問の直前の本文に、一括の対象を1指摘1行で並べる（F 番号・要約・重大度と確信度・推奨案・参考欄の文字列をそのまま・推奨案の方針ルールと範囲・画像リンク）。
      - `header`: `軽微 <n>件`。`question`: 先頭に `【軽微 <n>件・重大度 <最小>〜<最大>/9】` を付け、「一括の対象の推奨案をまとめて採りますか？」と書く。
      - `options`: 「推奨案で一括採用（推奨）」「個別に選ぶ」「すべてそのままにする」。「推奨案で一括採用」の `preview` には、対象の一覧を表にして入れる。
-     - 回答の扱い: 一括採用は対象の全件を推奨案で採用する。すべてそのままは全件「そのままにする」とする。個別に選ぶは対象を並び順のまま1指摘＝1問で聞き直す。「その他」は指摘ごとの扱いを自分の言葉で言い直して確かめる。一括で採った案も、手順4の矛盾・依存・重複の確認と「起票の後」の仮ルールの対象にする。
+     - 回答の扱い: 一括採用は対象の全件を推奨案で採用する。すべてそのままは全件「そのままにする」とする。個別に選ぶは対象を並び順のまま1指摘＝1問で聞き直す。「その他」は指摘ごとの扱いを自分の言葉で言い直して確かめる。一括で採った案も、手順4の矛盾・依存・重複の確認と、起票の後の仮ルールの対象にする。
    - 最初の質問の前の本文で、レポートの「対象」の撮影の状態を伝える。「日付の固定: なし」なら、撮影中は日付が固定されていないので、今日の日付に依存する表示（「今月」の集計など）は Before/After の差分として出ることがあると伝え、Claude Code の再起動と、直らなければ `/mcp` でプラグインの `playwright` サーバーを確かめることを案内する。「撮影の安定: 差分あり」なら、その範囲の変化は指摘の根拠にしていないことを伝える。「フォント: 読み込み失敗」があれば、その名前を伝える。「ソース位置」が「data属性の設定だがページに属性が無く grep で特定」なら、ソース位置の属性が dev サーバーに出ていないので、プラグインが dev サーバーで有効か（本番ビルドを見ていないか）を確かめるよう伝える。指摘はすべて grep で特定したものとして、そのまま相談に進む（止めない）。
    - `header`: 指摘の短縮名（12文字以内）
    - `question`: 「【重大度 <n>/9・確信度 <高|中|低>】<原因の要約>が原因で、<症状>。どう直しますか？」＋原因箇所を1文。症状が多いときは代表的なものを2〜3個挙げ、「ほか n 件」と書く。各案で症状がどう変わるかは、description と `preview` に書く。
@@ -144,208 +103,7 @@ disable-model-invocation: true
    3. 残った画面の URL ごとに、`project.md` の起動確認（dev サーバーが画面ごとに別ならその起動確認）で確かめ、動いていなければ準備の4と同じ手順で起動する（自分で起動したものはフローの最後に止める）。起動できない画面は「未撮影（dev サーバーを起動できない）」と控え、渡さない。
    4. 撮る画面が残っていれば、`git status --porcelain` を実行して控え、`ui-reviewer` を `mode: capture`、`screens: <英字名> (<URL>), ...` で呼ぶ。呼び出しが終わったら、もう一度 `git status --porcelain` を実行して控えと比べ、差があれば差のあるファイルを利用者に伝えて止まる（手順1と同じ）。
    5. 返ってきた「撮影結果」の未撮影の画面と理由も控える。控えた画面ごとの結果（撮れた／未撮影と理由）は、起票の proposal.md の Impact と、最後の伝達に使う。
-8. 採用が1件以上あれば、分けなかった場合（6で分割を聞かなかった場合を含む）は採用した指摘をすべて1つの change にまとめて「起票」へ。分けた場合は2つの change を「起票」へ。どちらも次回のレビューに先送りしない。
-
-## 起票（1回のレビュー＝1 change。分けた場合は2つ）
-
-change 名は `project.md` の画面一覧の change 名（無ければ `ui-refine-<画面名のkebab-case>`）。同名が既にあれば末尾に `-2`, `-3` を付ける。起票先は `project.md` の「変更の起票先」に従う。
-
-### 分けた場合（共通層と画面固有の2つ）
-
-- 共通層の change を先に、上の規則で名付けて起票する。画面固有の change は、同じ規則（同名があれば連番）で後に起票する。どちらも OpenSpec を使うかどうかの手順に従う。
-- 画面固有の proposal.md の「Why」の直後と、tasks.md の先頭に、「この change は `<共通層の change名>` の実装と verify 通過の後に行う。verify の Before/After の差分には共通層の変化も含まれる」と書く。画面固有の tasks.md で共通層の結果を前提にするタスクには、「（`<共通層の change名>` の <番号> の後に行う）」と書く。
-- 各 change の tasks.md には、その change の層のタスクだけを置く（共通層: テーマ・トークン・共通部品。画面固有: 画面固有）。確認の節（lint・テストと verify）は両方に置く。
-- 対象画面の Before（`before-*.png` と `before-metrics.json`）は両方の `screenshots/` に入れる（1つは移動し、もう1つは複製する）。影響画面の Before と、proposal.md の Impact の「影響する他画面」は共通層の change だけに書く。
-- プレビュー画像は、各案を入れた change の `screenshots/` にだけ移す。
-- `review.md` は両方の change の直下に、同じ全文で置く。相談結果の各行には、その指摘を入れた change 名を書く（「書く内容」の `review.md` を参照）。
-
-### OpenSpec を使う場合
-
-1. 既存の change（`openspec/changes/` と `openspec/changes/archive/`）を1つ読み、書式と文体を合わせる。
-2. `openspec new change <change名>` で作る。
-3. 下の「書く内容」を作成する。spec 差分が必須のプロジェクトでは、下の「spec 要件に書くこと・書かないこと」に従う。
-   - 採用案で守る目的（情報の優先順位・配置・判別・操作など）があれば、`specs/<capability>/spec.md` に `## ADDED Requirements` で足す（各要件に `#### Scenario:` を1つ以上）。既存要件と名前が重ならないようにする。
-   - 既存要件の書き換えが必要なら、`## MODIFIED Requirements` に既存の要件全文をコピーしてから直し、コピーに含まれる見た目の値と手段も外す。外すと目的が残らない要件は、`## REMOVED Requirements` に理由（Reason）と移行先（Migration: `docs/design-principles.md` の方針ルール）を書く。採用案で触らない既存要件は、値が入っていても書き換えない。
-   - どの採用案にも守る目的が無く、書き換え・削除する既存要件も無ければ、spec 差分を作らず、change の `.openspec.yaml` に `skip_specs: true` を足す。proposal.md の `## Capabilities` の節は「なし」とする。validate を通すためだけの要件は作らない。2つの change に分けた場合は、change ごとに判断する。
-4. spec 差分を書いたら、読み返して見た目の値と手段が残っていないことを確かめる。残っていれば目的の要件に書き直し、目的が無ければその要件を削除する（要件が1つも残らなければ手順3の `skip_specs: true` にする）。そのうえで `openspec validate <change名> --strict` を実行し、通るまで直す。`skip_specs: true` を付けても spec 差分が無いことで通らない場合は、要件を作らず、利用者に伝えて扱いを聞く。
-
-#### spec 要件に書くこと・書かないこと
-
-spec の要件は、デザインの値や描き方を変えても壊れないように書く。要件名・本文・Scenario のすべてに当てる。`ui-reviewer` の「spec 要件案」だけでなく、相談の「その他」で決まった案と、検証フローで spec 差分に反映する内容にも当てる。
-
-- **書かないもの**:
-  - 見た目の値: px・rem・% などの長さや割合、色コード・色の関数表記・色名・色のトークン名、文字のサイズ・太さ・字間の数値、コントラスト比やタップ領域などのアクセシビリティの基準値（例外なし）
-  - 見た目の手段: 罫線・影・角丸・カード・背景の塗り・グラデーションなど、どう描くかの指定
-- **書くもの**: 情報の優先順位、配置、順序、まとまり、表示の有無、読み取れること、区別できること、操作できること。画面の幅は `project.md` のビューポート名で指す。表示する件数のような見た目でない数は書いてよい。
-- **例**（迷ったら「描き方や値を別のものに替えても、この要件はそのまま成り立つか」で確かめる）:
-
-  | NG | OK |
-  | --- | --- |
-  | 明細の区切りは1pxの罫線でなければならない | 明細は1件ごとに区別できなければならない |
-  | 合計は 24px の太字でなければならない | 合計は見出し行に表示されなければならない |
-  | 補足の文字は 4.5:1 以上の灰色でなければならない | 補足の文字は背景の上で読み取れなければならない |
-
-- 値と手段は、`docs/design-principles.md` の方針ルールと tasks.md に従来どおり具体的に書く。spec に書かないことを理由に省かない。
-
-### OpenSpec を使わない場合
-
-1. `docs/ui-reviews/<change名>/` を作り、下の「書く内容」の proposal.md / tasks.md / review.md / screenshots/ を置く（spec 差分は作らない）。
-
-### 書く内容
-
-**`proposal.md`**
-
-```markdown
-# Proposal
-
-## Why
-
-<検出されたAIっぽさと、それが利用者にとって何の問題か（読む順番が分からない、押せる所が分からない等）>
-
-## What Changes
-
-- <採用した案ごとに1項目。変更内容に、レポートの参考欄の文字列（`参考: <アプリ名>: <箇所>（出典: references.md / <URL>）` か `参考: 一般的な手法: <手法>（出典なし）`）を添える>
-- データや操作（保存される値、画面遷移）は変えない。
-
-## Impact
-
-- <変えるファイル・クラス・トークン・コンポーネント>
-- 影響する他画面: <共通部品・トークンを変える場合に、レビューフローの手順7の結果を画面ごとに1行で列挙（下の形）。無ければ「なし（この画面だけ）」>
-  - <英字名>（<URL>）: Before `screenshots/before-<英字名>-*.png` / `screenshots/before-full-<英字名>-*.png`
-  - <画面名>: 未撮影（<理由>）
-- テスト: <見た目の変更で期待値が変わりそうなテストがあれば挙げる>
-- 検証: `/de-ai-ui:ui-review --verify <change名>` の Before/After スクショと実機で確認する。
-- 参考スクショ: `screenshots/before-*.png`（計測値: `screenshots/before-metrics.json`）
-- 撮影の固定日時: <レポートの「日付の固定」の clock.iso（固定できていなければ「なし」）>。verify で照合するため、必ず1行書く
-- 目標の見た目: `screenshots/preview-*.png`（採用案の CSS を実画面に一時注入した近似。注入前は `preview-F<n>-before.png`）
-```
-
-OpenSpec の書式に `## Capabilities` などの節があれば、それも合わせて書く。
-
-**`tasks.md`**
-
-```markdown
-# Tasks
-
-## 1. 【テーマ】<採用した案>（UI ライブラリのテーマ設定の採用案があるときだけ）
-
-- [ ] 1.1 <テーマ設定の変更。ライブラリの設定ファイル・CSS 変数の名前まで書く>。開発者ツールで <ビューポート> にして <確認すること> を確認する
-
-## 2. 【トークン】<採用した案>
-
-- [ ] 2.1 （1 の後に行う）<具体的な変更。対象のファイルとクラス名・コンポーネント名まで書く>。開発者ツールで <ビューポート> にして <確認すること> を確認する
-
-## 3. 【共通部品】<採用した案>
-
-- [ ] 3.1 （2 の後に行う）<具体的な変更>。…
-
-## 4. 【画面固有】<採用した案>
-
-...
-
-## N. 確認
-
-- [ ] N.1 <lint・テストのコマンド> が通ることを確認する
-- [ ] N.2 （ユーザーが実行）`/de-ai-ui:ui-review --verify <change名>` で Before/After を確認する。実装担当はこのタスクにチェックを付けない
-```
-
-確認の節の書き方:
-
-- N.1 は lint・テストの確認タスク。`<lint・テストのコマンド>` には `project.md` の「テスト・lint のコマンド」のコマンドをすべて書く。欄が「なし」なら、このタスクは作らず、検証タスクを N.1 にする。欄が未記入なら、「`project.md` のテスト・lint のコマンドが通ることを確認する」と書く（コマンドは検証フローで聞く）。
-- 最後は検証タスク（`/de-ai-ui:ui-review --verify`）。
-
-tasks.md の並べ方:
-
-- 見出しは層の順（テーマ → トークン → 共通部品 → 画面固有）に並べ、同じ層の中では `ui-reviewer` が返した順（重大度スコア順）にする。最後に「確認」を置く。採用案がない層の見出しは作らない。見出しには層を付ける（`【テーマ】`・`【トークン】` など）。
-- 手順4で記録した依存のうち、層をまたぐものは、後に行うタスクの先頭に「（<番号> の後に行う）」と書く。同じ層の中の依存は、前提になるタスクを先に置いて表す。重複は1つのタスクにまとめる。
-- proposal.md の What Changes も、同じ順に並べる。
-- 検証フローで追記するタスクはこの並べ替えの対象にしない（検証タスクの直前に追記する）。
-
-**`review.md`**（change 直下。`screenshots/` へ画像を移した後に書く）
-
-- 先頭に、画面と URL、起票の日付を書く。続けて `## 相談結果` の節を置き、指摘（F 番号）ごとに1行で扱いを書く: 採用した案（`F1: 案A を採用（<change名>）`）、`F2: そのままにする`、軽微の一括で採ったもの、「その他」で決まった内容（言い直して確かめた文）。矛盾の解消があれば `矛盾の解消: F1 案A と F5 案B → F1 案A を採る` のように書く。分けた場合は `（<change名>）` を付ける。
-- 続けて `## レポート（ui-reviewer の原文）` の節を置き、ui-reviewer の返却（review の形）を**原文のまま**貼る。要約・言い換え・省略はしない。変えてよいのは、`screenshots/` へ移した画像のパスを `screenshots/<ファイル名>` に書き換えることだけ。移さなかった画像のパス（採用しなかった案の画像など）は書き換えず、そのまま残す。
-- 分けた場合は、両方の change に同じ全文を置く。相談結果の各行に、その指摘を入れた change 名を書く。
-- 注記として、`.ui-review-tmp/` を指すパスの画像は保存していないと1行書く。
-
-**`screenshots/`**: `.ui-review-tmp/` の `before-*.png` と `before-metrics.json` をここへ移動する（`mkdir -p` してから `mv`）。`recheck-*.png`（2回撮りの確認用）は移さない（`.ui-review-tmp/` ごと消える）。
-
-- レビューフローの手順7で撮った影響画面の `before-<英字名>-<ビューポート名>.png` / `before-full-<英字名>-<ビューポート名>.png` も、同じく `before-*.png` として移す。
-- `before-metrics.json` は、ui-reviewer がビューポートごとに保存した計測値をまとめて作る: `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" merge before .ui-review-tmp`。ビューポート別の一時ファイル（`before-metrics-<ビューポート名>.json`）は移さない。
-- merge が失敗した（読めないファイルがある）場合や Node.js が無い場合は、`before-metrics.json` を作らずに起票を続け、最後にその旨を伝える。計測値を手で書き写して作らない。
-- 採用0件で終わる場合は作らない（`.ui-review-tmp/` ごと消す）。
-- プレビュー画像は、**採用した案**の `preview-F<n>-<案>.png` と、その指摘の `preview-F<n>-before.png` だけを `screenshots/` へ移す。不採用の案・採用しなかった指摘の画像、`preview-*.json`、`preview-metrics-*.json`、`preview-restore.json` は移さない（`.ui-review-tmp/` ごと消える）。採用案に画像が無い（画像なし）場合は何も移さない。proposal.md の Impact の「目標の見た目」の行は、移した画像がある場合だけ書く。
-
-- `design.md` は、共通部品やデザイントークンを変えて他画面に影響する場合だけ作り、影響する画面ごとの見た目の変化と、採らなかった案とその理由を書く。
-
-### 起票の後
-
-1. `docs/design-principles.md` の該当する節に、採用した案の「方針ルール」を `- [仮][<範囲>] <ルール>（<change名>）` の形で追記する。`<範囲>` は `全体` か `project.md` の画面一覧の画面名（複数は `, ` で区切る）。起票の時点のルールはすべて仮で、`[仮]` は検証フローを通るまで外さない。分けた場合は、各案を入れた change 名（`（<change名>）`）で書く。
-   - ファイルの冒頭に `[仮]` と適用範囲の説明が無ければ（以前のひな形から作られたファイル）、`templates/design-principles.md` の冒頭の説明に合わせて足す。既存のルールの行は変えない。
-   - 適用範囲が重なる既存ルール（確定でも仮でも。タグの無いルールは `[全体]`）と重複・矛盾する場合は、そのまま追記せず、AskUserQuestion で「既存ルールを更新する／今回は例外とする」を聞く。範囲が重ならないルールどうしは矛盾とみなさない。選択肢の description には、「更新する」は新ルールが新旧を合わせた範囲に当たること、旧ルールの範囲の一部だけを変えたいなら「例外とする」を選ぶことを書く。
-     - **更新する**: 既存ルールの行は消さず、書き換えない。新ルールを `- [仮][<新旧を合わせた範囲>] <ルール>（<change名>）（置換予定: <旧ルールの本文>）` の形で追記する。旧ルールの本文は、行頭のタグと末尾の change 名を除いた部分。
-     - **例外とする**: 「例外」の節に、同じ `[仮][<範囲>]` の形で書く。
-2. `.ui-review-tmp/` を空にする（ディレクトリごと削除してよい）。自分で起動した dev サーバーがあれば止める。
-3. 最後に、change のパスと「実装後に `/de-ai-ui:ui-review --verify <change名>` を実行する」ことだけを短く伝える。分けた場合は、両方の change のパス、どちらが共通層か画面固有か、実装と verify の順序（共通層が先）を伝える。分けなかった理由（採用8件以上で層が片方だけだった場合）も1行で伝える。レビューフローの手順7で未撮影の影響画面があれば、その画面名と理由も伝える（verify ではその画面は Before なしで判定される）。実装はしない。
-
-## 検証フロー（--verify）
-
-1. change のディレクトリ（`openspec/changes/<change名>/` または `docs/ui-reviews/<change名>/`）が存在し、`screenshots/before-*.png` があることを確認する。無ければ理由を伝えて止める。
-   - 回数 n を決める: `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" round <change のディレクトリ>` の出力（1行の数字）を n とする。実行できなければ（Node.js が無いなど）、理由を伝えて止める（回数が決まらないまま保存すると前の回を上書きするため）。数えて決めない。
-2. change 名と proposal.md から対象画面を特定し、`project.md` の画面一覧で URL を決める。準備の2・4・4b・5・8を行う（2の「利用者の状態の用意」は、`project.md` を読む前に行う。4b の接続先の確認は、撮影の前に必ず行う）。proposal.md の Impact の「影響する他画面」に画面があれば（「未撮影」の画面を含む）、画面一覧で URL が決まる画面ごとに準備の4（起動確認と起動）も行う。
-3. `ui-reviewer` を `mode: verify`、`screen: <画面名> (<URL>)`、`change: <change のディレクトリ>`、`round: <n>` で呼ぶ。（ui-reviewer は `.ui-review-tmp/` へ従来どおり `after-*` の名前で撮る。回数はメイン側が手順5で付ける。）
-4. 計測値をまとめ、差分を出す:
-   1. `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" merge after .ui-review-tmp` で `after-metrics.json` を作る。
-   2. change の `screenshots/before-metrics.json` があれば、`node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" diff <change>/screenshots/before-metrics.json .ui-review-tmp/after-metrics.json` を実行し、出力（Markdown の差分表）を手を加えずに控えておく。差分を自分で計算したり、値を書き換えたりしない。
-   3. 差分表を出せない場合は、その理由を控えておく: `before-metrics.json` が無い（計測導入前に起票された change）／Node.js が無い／merge が失敗した（エラーに出たファイル名も）。
-   4. merge できていれば、`node "${CLAUDE_PLUGIN_ROOT}/skills/ui-review/fixtures/metrics.mjs" judge .ui-review-tmp/after-metrics.json` を実行し、出力（閾値判定の表と「超えた閾値」の行）を手を加えずに控えておく。実行できない場合（Node.js が無い／merge が失敗した）は、その理由を控えておく。
-5. after 画像と `after-metrics.json` を `.ui-review-tmp/` から change の `screenshots/` へ、回数 n を付けた名前で移動し、`.ui-review-tmp/` を空にする。`after-` の直後に `<n>-` を入れる（例: n が2のとき、`after-mobile.png` → `after-2-mobile.png`、`after-full-mobile.png` → `after-2-full-mobile.png`、`after-dark-mobile.png` → `after-2-dark-mobile.png`、`after-metrics.json` → `after-2-metrics.json`、影響画面の `after-home-careful-mobile.png` → `after-2-home-careful-mobile.png`）。移す先に同名があれば上書きせず、そこで止めて理由を伝える（`round` が正しければ起きない）。ビューポート別の一時ファイル（`after-metrics-<VP>.json`）と `recheck-*` は移さない。前の回のファイルは変えない。
-   - 4 の差分と judge は `.ui-review-tmp/after-metrics.json` で行うので、手順4は変えない（移した `after-<n>-metrics.json` と中身は同じ）。
-6. **lint・テストを実行する**（verify のたびに、このメインの会話で実行する。ui-reviewer の判定、過去の実行結果、tasks.md のチェックの有無で省かない）:
-   1. `project.md` の「テスト・lint のコマンド」の欄を読む。
-      - 値が「なし」なら何も実行せず、結果を「なし」と控える。
-      - バッククォートで囲まれた各部分を1つのコマンドとする。
-      - 欄が無い、空、ひな形の `<…>` のまま、バッククォートで囲まれたコマンドが無い場合は未記入として扱う。`package.json` の scripts や README などから候補を挙げて AskUserQuestion で聞き（候補と「なし」。他は「その他」で受ける）、回答を `templates/project.md` の書式で `project.md` に書いてから、その内容に従う。
-   2. 書かれた順に、リポジトリ直下で1コマンドずつ別々の Bash 呼び出しで、書かれたとおりに実行する（タイムアウトは 600000 ミリ秒）。1つが失敗しても残りをすべて実行する。
-   3. コマンドごとに、検査が走ったかで分類して控える。
-      - **成功**: 終了コード 0。テスト件数など、出力の要約の行も控える。
-      - **失敗**: 検査が走り、問題を報告して 0 以外で終わった。終了コードと、失敗したテスト名やエラーの位置を控える。
-      - **未実行**: 検査が走らず結果が出なかった（コマンドが見つからない、指定したスクリプトが無い、依存が未インストール、時間内に終わらない）。終了コード（得られなければその理由）、エラーの要点、直し方（例: 依存を入れる、`project.md` のコマンドを直す、短いコマンドに分ける）を控える。
-      - 「失敗」か「未実行」か判断できなければ「失敗」にする。
-   4. 未実行を解消するための依存の導入や、失敗を直すためのコードの修正はしない。
-7. 結果を伝える。どの場合も、最初に「計測値の差分」として 4 で控えた差分表（出せなかった場合はその理由）を載せ、その下に「閾値判定（After）」として 4 で控えた judge の出力（出せなかった場合はその理由）、その下に「lint・テスト」として 6 の結果を載せる。「lint・テスト」はコマンドごとに1項目で、成功は要約の行、失敗は終了コードとエラーの要点、未実行は終了コードかその理由・エラーの要点・直し方を書く（欄が「なし」なら「なし」の1行）。lint・テストの結果がどうでも、画面の判定の報告と相談は省かない。
-   - **lint・テストの確認タスク**（tasks.md の「lint・テストのコマンドが通ることを確認する」タスク。番号は change ごとに違う）があれば、6 の結果に合わせて直す。すべて成功ならチェックを付ける。1つでも失敗ならチェックを外す。失敗が無く未実行があれば、新たにチェックを付けない（付いているチェックはそのまま）。欄が「なし」なら触らない。ui-reviewer が `[メイン側で確認]` としたタスクはこの結果で判定し、指摘として質問しない。
-   - **lint・テストの失敗**は、直すかを聞かずに、失敗したコマンドごとに修正タスク（コマンド、終了コード、失敗の内容、確認方法として同じコマンドが通ること）を tasks.md の検証タスクの直前に追記する。失敗した箇所が proposal.md の Impact に挙がったファイルと関係なさそうでも追記し、「change と無関係に見える」と書き添える。同じコマンドの同じ失敗を扱う未チェックのタスクがすでにあれば追記せず、内容が変わっていればそのタスクを書き直す。lint・テストの失敗は spec 差分と proposal には反映しない。
-   - **未実行**については修正タスクを追記せず、理由と直し方を伝え、直してからもう一度 verify するよう案内する。
-   - 画面の判定に要修正・新たなAIっぽさ・副作用・その他の気になる点があれば、全件を1件＝1問で AskUserQuestion にかけ（「このchangeで直す（推奨）」「問題ない」。1回4問まで、超えたら複数回に分ける）、「このchangeで直す」を選んだものを、具体的な変更と確認方法を書いたタスクとして tasks.md の検証タスクの直前に追記する。仕様に関わるもの（並び順など）は spec 差分と proposal にも反映する。spec 差分は起票の「spec 要件に書くこと・書かないこと」に従い、見た目の値や描き方だけの修正は tasks.md にだけ書く。`skip_specs: true` の change に目的の要件が必要になったら、`.openspec.yaml` の `skip_specs: true` を外して spec 差分を足し、proposal.md の `## Capabilities` の節も合わせる。
-   - **通過の判定**（上の質問をすべて聞き終えてから行う）: 「このchangeで直す」を選んだものが1件も無く（画面の判定がすべてOKで質問が無かった場合と、すべて「問題ない」だった場合を含む）、**かつ** lint・テストがすべて成功か「なし」なら通過。「その他」の自由記述は、意図が「問題ない」と確かめられたものだけを「直す」に数えない。
-     - 通過: tasks.md の検証タスクにチェックを付け、「仮ルールの確定」を行い、完了と確定したルールを伝える（アーカイブは通常のフローで行う）。
-     - 通過でない: 検証タスクはチェックしないまま残し、`docs/design-principles.md` は変えない。
-   - tasks.md や spec 差分を直し終えたら、OpenSpec なら `validate --strict` を通す。spec 差分を直したときは、validate の前に読み返して、見た目の値と手段が残っていないことを確かめる（起票の「OpenSpec を使う場合」の手順4と同じ）。
-   - **verify-<n>.md の保存**（通過の判定、tasks.md・spec 差分の修正、validate の後に行う）: change のディレクトリの直下に `verify-<n>.md` を書く。書式は次のとおり。差分表・閾値判定・lint・テストの出力は、控えたものを手を加えずに貼る。
-
-     ```markdown
-     # Verify <n>
-
-     - 日付: <実行日> / 結果: 通過 ／ 通過でない（<理由: 直すタスク n 件、lint・テストの失敗・未実行>）
-
-     ## 計測値の差分
-     <手順4-2 の表、または出せなかった理由>
-
-     ## 閾値判定（After）
-     <手順4-4 の出力、または出せなかった理由>
-
-     ## lint・テスト
-     <手順6 の結果（コマンドごと。欄が「なし」なら「なし」）>
-
-     ## 相談結果
-     - <質問した項目ごとに「このchangeで直す」「問題ない」「その他（内容）」と、追記したタスク番号>
-
-     ## レポート（ui-reviewer の原文）
-     <ui-reviewer の verify の返却を原文のまま>
-     ```
-
-8. 自分で起動した dev サーバーがあれば止める。
+8. 採用が1件以上あれば、`steps/file.md` を読んで起票へ進む。分けなかった場合（6で分割を聞かなかった場合を含む）は採用した指摘をすべて1つの change にまとめる。分けた場合は2つの change にする。どちらも次回のレビューに先送りしない。
 
 ## 仮ルールの確定
 

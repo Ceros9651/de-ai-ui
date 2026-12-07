@@ -125,7 +125,12 @@ export async function runEval({
     startedAt: now().toISOString(), finishedAt: null,
     fixtures: {},
   };
-  for (const f of ["plugins/de-ai-ui/agents/ui-reviewer.md", "plugins/de-ai-ui/skills/ui-review/anti-patterns.md"]) {
+  for (const f of [
+    "plugins/de-ai-ui/agents/ui-reviewer.md",
+    "plugins/de-ai-ui/skills/ui-review/anti-patterns.md",
+    "plugins/de-ai-ui/skills/ui-review/reviewer/review.md",
+    "plugins/de-ai-ui/skills/ui-review/spec-requirements.md",
+  ]) {
     const p = join(root, f);
     meta.hashes[f] = existsSync(p) ? sha256File(p) : null;
   }

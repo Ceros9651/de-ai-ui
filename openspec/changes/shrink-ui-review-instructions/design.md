@@ -31,12 +31,12 @@
 
 | ファイル | 中身 | 読む場面 |
 | --- | --- | --- |
-| `skills/ui-review/SKILL.md` | 冒頭・ファイル一覧、準備（毎回）、場面の振り分け、レビューフロー（相談まで）、やらないこと | 毎回（起動時） |
+| `skills/ui-review/SKILL.md` | 冒頭・ファイル一覧、場面の振り分け、準備（毎回）、レビューフロー（相談まで）、仮ルールの確定（review の手順0でも使う）、やらないこと | 毎回（起動時） |
 | `skills/ui-review/steps/setup.md` | 利用者の状態の用意（旧導入の引き継ぎ・ひな形から作る）、プロジェクト設定、参考リスト初期化 | `.ui-review/project.md` が無い・旧導入がある・参考リストが空のとき |
 | `skills/ui-review/steps/file.md` | 起票（分けた場合・OpenSpec あり/なし・spec 要件・Proposal と Tasks のひな形・確認・起票の後） | 相談で1つ以上の案を採用し、起票に進むとき |
-| `skills/ui-review/steps/verify.md` | 検証フロー（`--verify`）、仮ルールの確定 | 引数が `--verify` のとき |
+| `skills/ui-review/steps/verify.md` | 検証フロー（`--verify`） | 引数が `--verify` のとき |
 
-- 振り分けは SKILL.md の準備の直後に書く:「`--verify` なら steps/verify.md を Read して従う」「設定が無ければ steps/setup.md を Read」「起票に進むときに steps/file.md を Read」。パスは既存の書き方に合わせて `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/steps/...` とする。
+- 振り分けは SKILL.md の準備の直後に書く:「`--verify` なら steps/verify.md を Read して従う」「設定が無ければ steps/setup.md を Read」「起票に進むときに steps/file.md を Read」。本体からのパスは `${CLAUDE_PLUGIN_ROOT}/skills/ui-review/steps/...` とする。`${CLAUDE_PLUGIN_ROOT}` は本体の読み込み時にだけ展開され、Read で読むファイルでは展開されない（Bash の環境変数も空）ので、分割先では `<PLUGIN>` と書き、本体に置き換え方を書く（ui-reviewer の mode のファイルも同じ）。
 - 「準備（毎回）」のうち、初回・旧導入のときだけの説明は setup.md に寄せ、SKILL.md には判定の条件だけ残す。
 - 代案: 起票を SKILL.md に残す → review の後はほぼ起票に進むが、「起票しない」で終わる実行もあり、15KB を毎回読む理由にならないので分ける（グリルで決定）。
 
@@ -55,6 +55,8 @@
 - 分析側の内容は ui-reviewer 側に残し、SKILL 側は「レポートの『指摘』節の各指摘の〜」のように節名で参照する。やり取り・ファイル作成・起票の書式は SKILL 側に残し、ui-reviewer 側からは消す。
 - 両方の会話で本当に必要な短い取り決め（例: `.ui-review-tmp/` の置き場所）は、一方を正とし、他方は1行の参照にする。
 
+- 実装時の洗い出しの結果: SKILL 側に撮影・計測・レポート書式の写しは無かった。両方の会話で使う「spec 要件に書くこと・書かないこと」は `skills/ui-review/spec-requirements.md` の1本にし、起票・`--verify` と ui-reviewer の review が読む。review の手順6のうち anti-patterns.md の「反証」の写しは消した。
+
 ### 4. anti-patterns.md の削り方
 
 - 変えない（文字単位で残す）: 各カテゴリの「閾値」の表、「計測の目安」「見送りの目安」、「反証（提出前の自己検証）」、「重大度と確信度」（重大度スコア・確信度・確信度の上限がある閾値と根拠・並び順）。
@@ -64,7 +66,7 @@
 ### 5. 読み込み漏れを防ぐテストとハーネス
 
 - `tests/ui-review-instructions/refs.test.mjs` を加える: SKILL.md・steps/*.md・ui-reviewer.md・reviewer/*.md から `${CLAUDE_PLUGIN_ROOT}/...` の参照を拾い、プラグイン内にファイルがあることを確かめる。加えて、reviewer/ に4つの mode のファイルがあること、SKILL.md が steps/ の3ファイルを参照していることを確かめる。
-- `tests/ui-review-eval/lib/run.mjs` のハッシュ対象に `skills/ui-review/reviewer/review.md` を加える（評価は mode: review だけを使う）。`run.test.mjs` を合わせて直す。
+- `tests/ui-review-eval/lib/run.mjs` のハッシュ対象に `skills/ui-review/reviewer/review.md` と `spec-requirements.md` を加える（評価は mode: review だけを使う）。`run.test.mjs` を合わせて直す。
 - README（日英）のファイル構成の図に steps/・reviewer/ を加える。
 
 ### 6. 測定と記録
@@ -74,8 +76,8 @@
   - 起票: 上に steps/file.md を足す（影響画面があれば capture 1回分: ui-reviewer.md ＋ reviewer/capture.md も足す）
   - `--verify`: SKILL.md ＋ steps/verify.md ＋ ui-reviewer.md ＋ reviewer/verify.md ＋ anti-patterns.md
   - 変更前は、どの経路も 3ファイルの全体（ui-reviewer を複数回呼べばその分）。
-- 実行での値: 【ユーザー】軽量版の home で、実装前（このブランチで指示ファイルを変える前）と実装後に、新しいセッションで `/ui-review home` → 起票 → `/ui-review --verify <change名>` を1回ずつ通しで実行する。同じ固定日時、参考アプリ未登録（初期化は飛ばす）、相談では同じ選択（推奨案）にする。記録するのは CLI 表示の費用（`/cost` などの表示）と、`ui-reviewer` の各呼び出しのトークン数・ツール呼び出し回数・時間。
-- 成果物の退避: 実装前の実行で作られた `.ui-review-tmp/` の成果物（レポート、計測 JSON、画像）、起票された change、`--verify` の結果を、リポジトリの外の作業用フォルダへ退避する。退避したら作られた change と `docs/design-principles.md` などの変更は元に戻す（コミットしない）。
+- 実行での値: 【ユーザー】軽量版の home で、実装前（このブランチで指示ファイルを変える前）と実装後に、新しいセッションで `/ui-review home` → 起票 → `/opsx:apply ui-refine-home` で実装 → `/ui-review --verify ui-refine-home` を1回ずつ通しで実行する（`--verify` は実装後の画面を判定するため。実装の消費は比較に入れない）。モデルは前後で同じにする。同じ固定日時、参考アプリ未登録（初期化は飛ばす）、相談では同じ選択（推奨案）にする。記録するのは CLI 表示の費用（`/cost` などの表示）と、`ui-reviewer` の各呼び出しのトークン数・ツール呼び出し回数・時間。
+- 成果物の退避: 実装前の実行で起票された change ディレクトリ一式（`review.md`、`verify-<n>.md`、`screenshots/` の画像と計測 JSON、tasks.md）と実装の `git diff` を、リポジトリの外の作業用フォルダへ退避する。退避したら作られた change、`sample-app` の実装、`docs/design-principles.md` などの変更は元に戻す（コミットしない）。
 - 「結果が同じ」の判定: 指摘の件数と原因（中央寄せ・紫青グラデーションの2件）、`metrics.mjs diff` で全指標の増減 0、超えた閾値（G1・S3）、起票された change のタスクの構成（層と件数）、`--verify` の閾値判定（After）とタスク別判定が一致すること。案の中身・層・症状の数・文の言い回しの揺れは記録するが、不一致とはしない（PBI-29 でも同じ指示ファイルで揺れた）。
 - 不一致が出た場合は、原因が分割（読み落とし）か揺れかを、レポートと読んだファイルから調べて記録し、分割が原因なら直して再実行の要否を利用者と決める。
 - 記録先: `openspec/changes/shrink-ui-review-instructions/evaluation.md`。
