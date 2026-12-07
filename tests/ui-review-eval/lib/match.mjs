@@ -1,10 +1,10 @@
 // パース済みのレポートと正解リストの照合（決定的）
 const overlaps = (loc, range) => loc.file === range.file && loc.lines[0] <= range.lines[1] && range.lines[0] <= loc.lines[1];
 
-// レポートはファイル名だけ（styles.css:10）で書くことがあるので、正解リストの見本のファイルに解決する。
+// レポートはファイル名だけ（styles.css:10）や途中からのパス（lp-3/index.html:10）で書くことがあるので、
+// 正解リストの見本のファイルに、末尾の一致で解決する。
 // 候補が1つに決まらないときは解決しない（あいまいな一致で当てない）
 export function resolveFile(file, key) {
-  if (file.includes("/")) return file;
   const known = new Set([...(key.files ?? []), ...[...key.expected, ...key.traps].flatMap((i) => i.locations.map((l) => l.file))]);
   const hits = [...known].filter((k) => k === file || k.endsWith("/" + file));
   return hits.length === 1 ? hits[0] : file;

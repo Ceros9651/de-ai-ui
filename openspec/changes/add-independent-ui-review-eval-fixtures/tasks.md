@@ -34,17 +34,17 @@
 
 ## 6. 残りの 2 回を当てて 1 つにまとめる
 
-- [ ] 6.1 1 回目の実績の費用から残り 36 回の費用を見積もり、ユーザーに示して了解を得てから、同じ条件で `--label independent-rest --runs 2` を実行する
-- [ ] 6.2 Decision 5 の手順で `tests/ui-review-eval/results/independent-v1/` にまとめ（rest の run-1・2 を run-2・3 に）、合わせた `meta.json`（`runs: 3`、`mergedFrom`、両方のコミット）を書く。2 つの meta の `ui-reviewer.md`・`anti-patterns.md` のハッシュが同じことを確かめる。`independent-try`・`independent-rest` を消す
-- [ ] 6.3 `node tests/ui-review-eval/score.mjs score independent-v1` で、18 見本 × 3 回が集計され、`summary.json` ができることを確かめる
+- [x] 6.1 1 回目の実績の費用から残り 36 回の費用を見積もり、ユーザーに示して了解を得てから、同じ条件で `--label independent-rest --runs 2` を実行する
+- [x] 6.2 Decision 5 の手順で `tests/ui-review-eval/results/independent-v1/` にまとめ（rest の run-1・2 を run-2・3 に）、合わせた `meta.json`（`runs: 3`、`mergedFrom`、両方のコミット）を書く。2 つの meta の `ui-reviewer.md`・`anti-patterns.md` のハッシュが同じことを確かめる。`independent-try`・`independent-rest` を消す
+- [x] 6.3 `node tests/ui-review-eval/score.mjs score independent-v1` で、18 見本 × 3 回が集計され、`summary.json` ができることを確かめる
 
 ## 7. 群ごとの表と記録
 
-- [ ] 7.1 `tests/ui-review-eval/results/independent-v1/group-table.mjs` を書き、群 × カテゴリの再現率・誤検出率（平均・最小・最大）、ぶれ、良い画面ごとの F の数を出す。1 見本で手計算した値と一致することを確かめる
-- [ ] 7.2 `tests/ui-review-eval/results/independent-v1/README.md` に、群ごとの表、見本ごとの表、良い画面の F の数、未分類の一覧（正当かどうかの判断つき）、正解リストを直した記録、モデルと費用、限界（Claude 系だけ、良い画面も Claude 製、正解リストも Claude 製、読んだかの確認の範囲）を書く。過去の評価（AI 版・丁寧版の baseline）との違いも短く書く
-- [ ] 7.3 結果から次に直す点（閾値・反証の基準・見本の作り方など）を 1 件以上、PBI の形（タイトル・説明・受入条件）で README に書き、ユーザーに見せる
-- [ ] 7.4 【ユーザー】次に直す点を Jisaku-Jira に起票し、番号を伝える。受け取った番号を README に書き足す
+- [x] 7.1 `tests/ui-review-eval/results/independent-v1/group-table.mjs` を書き、群 × カテゴリの再現率・誤検出率（平均・最小・最大）、ぶれ、良い画面ごとの F の数を出す。1 見本で手計算した値と一致することを確かめる
+- [x] 7.2 `tests/ui-review-eval/results/independent-v1/README.md` に、群ごとの表、見本ごとの表、良い画面の F の数、未分類の一覧（正当かどうかの判断つき）、正解リストを直した記録、モデルと費用、限界（Claude 系だけ、良い画面も Claude 製、正解リストも Claude 製、読んだかの確認の範囲）を書く。過去の評価（AI 版・丁寧版の baseline）との違いも短く書く
+- [x] 7.3 結果から次に直す点（閾値・反証の基準・見本の作り方など）を 1 件以上、PBI の形（タイトル・説明・受入条件）で README に書き、ユーザーに見せる
+- [x] 7.4 【ユーザー】次に直す点を Jisaku-Jira に起票し、番号を伝える。受け取った番号を README に書き足す
 
 ## 8. 仕上げ
 
-- [ ] 8.1 `node --test "tests/ui-review-eval/*.test.mjs"` と `node --test "tests/ui-review-metrics/*.test.mjs"`、`openspec validate add-independent-ui-review-eval-fixtures --strict` が通ること、PBI-27 の受入条件 4 つをそれぞれ満たすファイルがあることを確かめる
+- [x] 8.1 `node --test "tests/ui-review-eval/*.test.mjs"` と `node --test "tests/ui-review-metrics/*.test.mjs"`、`openspec validate add-independent-ui-review-eval-fixtures --strict` が通ること、PBI-27 の受入条件 4 つをそれぞれ満たすファイルがあることを確かめる

@@ -18,7 +18,7 @@
 **Non-Goals:**
 
 - `ui-reviewer`・`anti-patterns.md`・閾値の変更（結果から分かった点は起票だけ）。
-- `score.mjs` と `lib/` の変更（照合・指標の定義は PBI-21 のまま）。
+- 照合・指標の定義の変更（PBI-21 のまま）。ただし、実行後に見つけた照合の不具合は直す（Decision 7）。
 - 良い画面 6 枚の PBI-26 の計測への追加。v0・Bolt など Claude 以外の生成ツールの画面。
 
 ## Decisions
@@ -81,6 +81,10 @@ tests/ui-review-fixtures/<種類>-<番号>/
 - `tests/ui-review-eval/results/independent-v1/group-table.mjs`（Node 標準のみ。`summary.json` と `calibration/screens.json` を読むだけ）で、群（AI・良い画面）× カテゴリの表を出す。群の値は、群の中の全項目を合わせて数える（再現率 = 群の expected の当たった数の合計 ÷ expected の数の合計を回ごとに出し、平均・最小・最大）。ぶれは群の中の項目を合わせて「1 回以上当たったうち 3 回とも当たった割合」。良い画面ごとの F の数は各回のレポートの `### F` を数える。
 - `tests/ui-review-eval/results/independent-v1/README.md` に、群ごとの表、見本ごとの表（`score.mjs` の出力）、良い画面ごとの F の数、未分類の一覧（正当かどうかの判断つき）、正解リストを直した記録、費用、限界、次に直す点を書く。次に直す点は PBI の形（タイトル・説明・受入条件）で書き、ユーザーが Jisaku-Jira に起票した番号を書き足す。
 - `run.mjs` は `tests/ui-review-eval/` を `ui-reviewer` に読ませないので、結果をここに置いても評価に漏れない。
+
+### 7. 照合の不具合の修正（実行後に追加。ユーザーと合意済み）
+
+`lib/match.mjs` は、レポートの位置がファイル名だけ（`styles.css:10`）なら正解リストのファイルに解決していたが、途中からのパス（`lp-3/index.html:10`）は解決せず、当たりが未分類になっていた。末尾の一致（`/` 区切り）で、候補が 1 つに決まるときは解決するように直し、テストを足した。保存済みのレポートを再集計するだけで、review の再実行はしない。影響は `independent-v1` の lp-3 run-2 だけで（E1・T1・T2 が当たりになり、未分類が 3 件減る）、`baseline`・`baseline-haiku` の数値は変わらない。
 
 ## Risks / Trade-offs
 

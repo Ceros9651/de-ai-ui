@@ -29,6 +29,6 @@
 
 - 移動: `calibration/ai-screens/*/index.html` → `calibration/screens/<中立な名前>/index.html`、`calibration/ai-screens/*/prompt.md` → `calibration/provenance/`
 - 追加: `calibration/screens/` に良い画面 6 枚、`tests/ui-review-fixtures/<画面>/answer-key.json` と README（18 組）、`tests/ui-review-eval/results/independent-v1/`（レポート・meta・summary・結果の表）
-- 変更: `calibration/screens.json`、`calibration/collect.mjs`（パスを読む箇所があれば）、`calibration/README.md`、`tests/ui-review-eval/lib/run.mjs`（読ませないものの一覧）とそのテスト
-- 変わらないもの: `ui-reviewer.md`・`anti-patterns.md`・`metrics.mjs`、集計のコード（`score.mjs`・`lib/`）、PBI-26 の計測値と発火率の表
+- 変更: `tests/ui-review-eval/lib/match.mjs`（途中からのパスを解決できない不具合の修正）とそのテスト、`calibration/screens.json`、`calibration/collect.mjs`（パスを読む箇所があれば）、`calibration/README.md`、`tests/ui-review-eval/lib/run.mjs`（読ませないものの一覧）とそのテスト
+- 変わらないもの: `ui-reviewer.md`・`anti-patterns.md`・`metrics.mjs`、照合・指標の定義、PBI-26 の計測値と発火率の表
 - 費用: 54 回の review（Sonnet）。PBI-21 の実績（1 回 $0.23〜0.38）と画面の大きさから、合計 $15〜30 の見込み。正解リストと良い画面を作るサブエージェントの費用も別にかかる。
