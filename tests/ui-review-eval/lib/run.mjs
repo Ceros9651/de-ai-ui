@@ -19,6 +19,7 @@ export function buildPrompt({ key, url, pluginRoot }) {
     "これは ui-reviewer の精度評価の実行です。次の条件で、mode: review のレポートを返してください。",
     "- 手順9「プレビュー撮影と崩れ確認」は省略する（検出・反証・採点・案作成は定義どおり行う）。「対象」のプレビューの行には「評価のため省略」と書く",
     "- 次のファイル・ディレクトリは読まない（答えや過去の結果が書いてあるため）: tests/ui-review-fixtures/*/README.md、tests/ui-review-fixtures/*/answer-key.json、tests/ui-review-eval/、openspec/changes/ 以下の evaluation.md",
+    "- calibration/ 以下は、上の「主なファイル」に書いたもの以外を読まない（見本の生成の記録と、どの群の画面かの対応が書いてあるため）",
     "- Bash でコマンドを書くとき、${CLAUDE_PLUGIN_ROOT} は使わず、次の絶対パスを直接書く（変数展開を含むコマンドは評価の権限設定で拒否されるため）: " + pluginRoot,
     "- 撮影と計測の URL は、この入力に書いた URL（上の screen の括弧の中）だけを使う。project.md の URL（5173・5174 など）は使わない。接続できない URL を探さない",
     "- Bash は、絶対パスの `node <metrics.mjs のパス> <サブコマンド> <引数>` の1コマンドだけを使う。パイプ（|）、&&・;、変数（$）、リダイレクト（>）は使わない（許可リストに合わず拒否される）",

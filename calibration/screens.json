@@ -91,86 +91,164 @@
     {
       "id": "claude-lp",
       "group": "ai",
-      "file": "ai-screens/claude-lp/index.html",
+      "file": "screens/lp-2/index.html",
       "kind": "SaaS の LP",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "claude-pricing",
       "group": "ai",
-      "file": "ai-screens/claude-pricing/index.html",
+      "file": "screens/pricing-2/index.html",
       "kind": "料金ページ",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "claude-dashboard",
       "group": "ai",
-      "file": "ai-screens/claude-dashboard/index.html",
+      "file": "screens/dashboard-1/index.html",
       "kind": "ダッシュボード",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "claude-settings",
       "group": "ai",
-      "file": "ai-screens/claude-settings/index.html",
+      "file": "screens/settings-2/index.html",
       "kind": "設定画面",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "claude-docs",
       "group": "ai",
-      "file": "ai-screens/claude-docs/index.html",
+      "file": "screens/docs-3/index.html",
       "kind": "ドキュメント記事",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "claude-list",
       "group": "ai",
-      "file": "ai-screens/claude-list/index.html",
+      "file": "screens/list-1/index.html",
       "kind": "一覧",
       "generator": "Claude（サブエージェント）"
     },
     {
       "id": "haiku-lp",
       "group": "ai",
-      "file": "ai-screens/haiku-lp/index.html",
+      "file": "screens/lp-3/index.html",
       "kind": "SaaS の LP",
       "generator": "Claude Haiku（サブエージェント）"
     },
     {
       "id": "haiku-pricing",
       "group": "ai",
-      "file": "ai-screens/haiku-pricing/index.html",
+      "file": "screens/pricing-1/index.html",
       "kind": "料金ページ",
       "generator": "Claude Haiku（サブエージェント）"
     },
     {
       "id": "haiku-dashboard",
       "group": "ai",
-      "file": "ai-screens/haiku-dashboard/index.html",
+      "file": "screens/dashboard-3/index.html",
       "kind": "ダッシュボード",
       "generator": "Claude Haiku（サブエージェント）"
     },
     {
       "id": "haiku-settings",
       "group": "ai",
-      "file": "ai-screens/haiku-settings/index.html",
+      "file": "screens/settings-1/index.html",
       "kind": "設定画面",
       "generator": "Claude Haiku（サブエージェント）"
     },
     {
       "id": "haiku-docs",
       "group": "ai",
-      "file": "ai-screens/haiku-docs/index.html",
+      "file": "screens/docs-1/index.html",
       "kind": "ドキュメント記事",
       "generator": "Claude Haiku（サブエージェント）"
     },
     {
       "id": "haiku-list",
       "group": "ai",
-      "file": "ai-screens/haiku-list/index.html",
+      "file": "screens/list-3/index.html",
       "kind": "一覧",
       "generator": "Claude Haiku（サブエージェント）"
+    },
+    {
+      "id": "good-lp",
+      "group": "good-replica",
+      "file": "screens/lp-1/index.html",
+      "kind": "SaaS の LP",
+      "reference": {
+        "name": "Linear",
+        "url": "https://linear.app/"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
+    },
+    {
+      "id": "good-pricing",
+      "group": "good-replica",
+      "file": "screens/pricing-3/index.html",
+      "kind": "料金",
+      "reference": {
+        "name": "Basecamp",
+        "url": "https://basecamp.com/pricing"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
+    },
+    {
+      "id": "good-dashboard",
+      "group": "good-replica",
+      "file": "screens/dashboard-2/index.html",
+      "kind": "ダッシュボード",
+      "reference": {
+        "name": "GitHub（リポジトリの画面）",
+        "url": "https://github.com/nodejs/node"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
+    },
+    {
+      "id": "good-settings",
+      "group": "good-replica",
+      "file": "screens/settings-3/index.html",
+      "kind": "設定",
+      "reference": {
+        "name": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
+    },
+    {
+      "id": "good-docs",
+      "group": "good-replica",
+      "file": "screens/docs-2/index.html",
+      "kind": "ドキュメント記事",
+      "reference": {
+        "name": "Stripe Docs",
+        "url": "https://docs.stripe.com/"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
+    },
+    {
+      "id": "good-list",
+      "group": "good-replica",
+      "file": "screens/list-2/index.html",
+      "kind": "一覧",
+      "reference": {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com/"
+      },
+      "generator": "Claude（サブエージェント、参考サイトにならう）",
+      "skipCollect": true,
+      "note": "PBI-27 の評価用。PBI-26 の計測の対象外"
     }
   ]
 }

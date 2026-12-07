@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "screen": "docs-1",
+  "files": [
+    "calibration/screens/docs-1/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/docs-1"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "注意・補足の囲みとコードブロックの角丸",
+      "reason": "注意喚起と実行可能なコード例を本文から分離する機能的な囲み。左線と色で種別を示しており装飾目的ではない",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            123,
+            130
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            163,
+            174
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            304,
+            307
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            323,
+            326
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            331,
+            336
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            425,
+            428
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            476,
+            479
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "飾りアイコン",
+      "title": "手順の番号付き丸バッジ",
+      "reason": "装飾アイコンではなく、手順の順序を示すカウンター",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            188,
+            209
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            316,
+            321
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            364,
+            379
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "タイポグラフィ",
+      "title": "見出しサイズ階層と等幅フォントのコード表記",
+      "reason": "技術文書として見出しレベルと本文・コードを使い分けており、日本語向けのフォントスタックも妥当",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            24,
+            26
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            93,
+            111
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            116,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "均一な余白と中央寄せ",
+      "title": "本文は左寄せで、中央寄せはフッターのみ",
+      "reason": "長文ドキュメントは左寄せが読みやすく、余白も見出し前後で差を付けている。フッターの中央寄せは慣例的",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            88,
+            114
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            220,
+            226
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "category": "アニメーション",
+      "title": "smooth スクロールと目次ハイライト",
+      "reason": "アンカー移動の位置把握を助ける機能的な動きで、演出ではない",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-1/index.html",
+          "lines": [
+            528,
+            545
+          ]
+        }
+      ]
+    }
+  ]
+}

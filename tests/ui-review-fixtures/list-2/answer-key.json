@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "screen": "list-2",
+  "files": [
+    "calibration/screens/list-2/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/list-2"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "コントラスト",
+      "title": "メタ情報・ドメイン・順位が #828282 の灰色で極小(7pt/8pt)のため、薄い背景 #f6f6ef 上で読みにくい",
+      "reason": "#828282 と #f6f6ef のコントラスト比は約 3.3:1 で本文基準の 4.5:1 に届かず、7pt(約 9px)の極小文字と重なって可読性が低い。訪問済みリンクや矢印(#9a9a9a)も同様に薄い。",
+      "locations": [
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            8,
+            8
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            28,
+            31
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            24,
+            24
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            23,
+            23
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            36,
+            36
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            124,
+            125
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "均一な余白と中央寄せ",
+      "title": "各記事を同じ間隔・左揃えで縦に並べた高密度の一覧",
+      "reason": "ニュース一覧は項目ごとに同じ間隔で左揃えに並べるのが目的に合った構成で、装飾的な量産パターンではない。中央寄せの強調もない。",
+      "locations": [
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            19,
+            22
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            26,
+            26
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            30,
+            30
+          ]
+        },
+        {
+          "file": "calibration/screens/list-2/index.html",
+          "lines": [
+            114,
+            125
+          ]
+        }
+      ]
+    }
+  ]
+}

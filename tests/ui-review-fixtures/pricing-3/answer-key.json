@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "screen": "pricing-3",
+  "files": [
+    "calibration/screens/pricing-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/pricing-3"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "コントラスト",
+      "title": "比較表の「—」（非対応）が薄い灰色 #aaa で白背景上に置かれ、読みにくい",
+      "reason": "#aaa と #fff のコントラスト比は約2.3:1で基準の4.5:1を大きく下回る。非対応を示す重要な情報が読み取りづらい。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            60,
+            60
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            139,
+            141
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "グラデ・影",
+      "title": "見出しの「ひとつの値段」に引いた linear-gradient の蛍光ペン風ハイライト",
+      "reason": "硬い境界の2色指定で、装飾的なぼかしではなく強調のための下線表現。目的があって妥当。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            26,
+            26
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            85,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "グラデ・影",
+      "title": "比較表の box-shadow: 0 0 0 3px はぼかしのない枠線の代用",
+      "reason": "border-radius と border-collapse を併用する際の外枠表現で、影の装飾ではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            54,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "飾りアイコン",
+      "title": "比較表の「✓」「—」と特典リストのチェックマーク",
+      "reason": "見出しに添えた飾りではなく、対応可否を示す機能的な記号。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            45,
+            45
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            59,
+            60
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            139,
+            141
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "均一な余白と中央寄せ",
+      "title": "ヒーロー・注記・CTA・フッターの中央寄せ",
+      "reason": "料金ページの導入部とCTAとして短い文を中央に置く構成は目的に合っており、本文の比較表やプラン内容は左寄せで使い分けている。",
+      "locations": [
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            24,
+            27
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            47,
+            47
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            69,
+            72
+          ]
+        },
+        {
+          "file": "calibration/screens/pricing-3/index.html",
+          "lines": [
+            73,
+            73
+          ]
+        }
+      ]
+    }
+  ]
+}

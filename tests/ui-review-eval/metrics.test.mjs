@@ -109,3 +109,10 @@ test("ファイル名だけの位置（styles.css:10）は、見本のファイ�
   const amb = { files: ["a/x.css", "b/x.css"], expected: [{ id: "E", category: "文言", locations: [loc("a/x.css", 1)] }], traps: [] };
   assert.deepEqual(matchReport(parsed([blk("F1", loc("x.css", 1))]), amb).hitsF, []);
 });
+
+test("途中からのパス（lp-3/index.html:10）も、末尾の一致で解決して当てる。別の見本のパスは当てない", () => {
+  const k = { files: ["calibration/screens/lp-3/index.html"], expected: [{ id: "E1", category: "角丸カード", locations: [loc("calibration/screens/lp-3/index.html", 10)] }], traps: [] };
+  assert.deepEqual(matchReport(parsed([blk("F1", loc("lp-3/index.html", 10))]), k).hitsF, ["E1"]);
+  assert.deepEqual(matchReport(parsed([blk("F1", loc("lp-2/index.html", 10))]), k).hitsF, []);
+  assert.deepEqual(matchReport(parsed([blk("F1", loc("-3/index.html", 10))]), k).hitsF, []);
+});

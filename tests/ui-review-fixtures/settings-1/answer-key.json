@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "screen": "settings-1",
+  "files": [
+    "calibration/screens/settings-1/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/settings-1"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "コントラスト",
+      "title": "「この端末」バッジの緑文字が薄緑の背景に載り、11px で読みにくい",
+      "reason": "#1f9d55 on #e6f6ec は約3.1:1で、小さい文字の基準4.5:1に届かない",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            339,
+            349
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            1114,
+            1119
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "設定項目をまとまりごとに角丸カードで囲んでいる",
+      "reason": "設定のグループ分けという目的があり、カード内は見出し・説明・項目で構造化されている",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            119,
+            126
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            471,
+            514
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            524,
+            581
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            686,
+            708
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "アニメーション",
+      "title": "スイッチ・保存バー・トーストの短い遷移",
+      "reason": "状態変化の伝達に必要な0.2s程度の控えめな動きで、装飾ではない",
+      "locations": [
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            305,
+            305
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            317,
+            317
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            377,
+            377
+          ]
+        },
+        {
+          "file": "calibration/screens/settings-1/index.html",
+          "lines": [
+            399,
+            399
+          ]
+        }
+      ]
+    }
+  ]
+}

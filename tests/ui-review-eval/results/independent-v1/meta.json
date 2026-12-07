@@ -1,0 +1,820 @@
+{
+  "label": "independent-v1",
+  "model": "claude-sonnet-5-5",
+  "runs": 3,
+  "commit": "04fd1c2fbd8220b95261057e5925694270e084b1",
+  "commits": {
+    "independent-try": "5b75b6d654137dfec767aae2286b858be9f6c1ab",
+    "independent-rest*": [
+      "04fd1c2fbd8220b95261057e5925694270e084b1"
+    ]
+  },
+  "dirty": true,
+  "hashes": {
+    "plugins/de-ai-ui/agents/ui-reviewer.md": "7ee9d5d8506b98b41e1b58f3a6f5ed18d613d9e03394d40178e6c4ddb1458fde",
+    "plugins/de-ai-ui/skills/ui-review/anti-patterns.md": "ca0ebc13944e651ff02c340e4517696ecdd9b84950a546d7d94fb4f6384329e6"
+  },
+  "startedAt": "2026-12-06T11:29:07.347Z",
+  "finishedAt": "2026-12-07T13:01:37.158Z",
+  "mergedFrom": [
+    "independent-try",
+    "independent-rest",
+    "independent-rest-lp3",
+    "independent-rest2"
+  ],
+  "note": "independent-rest は途中で止めたため meta.json が無い。保存できた回の費用・時間は run の claude.json から取った。足りない回は independent-rest-lp3・independent-rest2 で回し直した。残りの回は 3 つの git worktree で並列に実行した",
+  "fixtures": {
+    "lp-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 102,
+        "costUsd": 0.37565810000000005,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 73,
+        "costUsd": 0.32067750000000006,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 117,
+        "costUsd": 0.39119100000000007,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "lp-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 71,
+        "costUsd": 0.2907166,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 40,
+        "costUsd": 0.21223749999999997,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 59,
+        "costUsd": 0.2659121,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "lp-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 84,
+        "costUsd": 0.3406028,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 83,
+        "costUsd": 0.3434442,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 128,
+        "costUsd": 0.5963489,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest-lp3",
+          "run": 1
+        }
+      }
+    ],
+    "pricing-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 126,
+        "costUsd": 0.41657960000000005,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 119,
+        "costUsd": 0.43976060000000006,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 136,
+        "costUsd": 0.4721731,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "pricing-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 55,
+        "costUsd": 0.2597177,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 51,
+        "costUsd": 0.29576209999999997,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 67,
+        "costUsd": 0.44226099999999996,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "pricing-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 92,
+        "costUsd": 0.3265073,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 71,
+        "costUsd": 0.3325837,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 69,
+        "costUsd": 0.3257266999999999,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "dashboard-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 31,
+        "costUsd": 0.2608765,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 53,
+        "costUsd": 0.22818110000000003,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 55,
+        "costUsd": 0.2521015,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "dashboard-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 98,
+        "costUsd": 0.3773952,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 76,
+        "costUsd": 0.2939763,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 110,
+        "costUsd": 0.3829131,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "dashboard-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 101,
+        "costUsd": 0.3811869,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 112,
+        "costUsd": 0.5304807,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 116,
+        "costUsd": 0.4414616,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "settings-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 57,
+        "costUsd": 0.3136479,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 104,
+        "costUsd": 0.4556194,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 106,
+        "costUsd": 0.44597410000000004,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "settings-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 44,
+        "costUsd": 0.23618159999999996,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 59,
+        "costUsd": 0.2944112,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 64,
+        "costUsd": 0.2996237,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "settings-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 33,
+        "costUsd": 0.21731930000000002,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 65,
+        "costUsd": 0.3324349000000001,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 73,
+        "costUsd": 0.3550149,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "docs-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 54,
+        "costUsd": 0.25880770000000003,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 44,
+        "costUsd": 0.2520167,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 33,
+        "costUsd": 0.21316220000000002,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "docs-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 55,
+        "costUsd": 0.2884779,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 57,
+        "costUsd": 0.264716,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 28,
+        "costUsd": 0.21259520000000004,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "docs-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 44,
+        "costUsd": 0.21152469999999998,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 39,
+        "costUsd": 0.21224010000000001,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 43,
+        "costUsd": 0.21565739999999997,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "list-1": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 36,
+        "costUsd": 0.2184223,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 41,
+        "costUsd": 0.25766069999999996,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 34,
+        "costUsd": 0.19946959999999997,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest",
+          "run": 2
+        }
+      }
+    ],
+    "list-2": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 62,
+        "costUsd": 0.24432940000000003,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 90,
+        "costUsd": 0.4538076,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 102,
+        "costUsd": 0.4337056,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ],
+    "list-3": [
+      {
+        "run": 1,
+        "ok": true,
+        "seconds": 70,
+        "costUsd": 0.29444840000000005,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-try",
+          "run": 1
+        }
+      },
+      {
+        "run": 2,
+        "ok": true,
+        "seconds": 113,
+        "costUsd": 0.4145632,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 1
+        }
+      },
+      {
+        "run": 3,
+        "ok": true,
+        "seconds": 102,
+        "costUsd": 0.3973402,
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "mergedFrom": {
+          "label": "independent-rest2",
+          "run": 2
+        }
+      }
+    ]
+  }
+}

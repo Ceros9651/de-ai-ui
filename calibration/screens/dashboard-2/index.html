@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>acme-corp / taskboard · Dashboard</title>
+<style>
+:root{
+  --bg:#ffffff; --canvas-subtle:#f6f8fa; --border:#d0d7de; --border-muted:#d8dee4;
+  --fg:#1f2328; --fg-muted:#656d76; --accent:#0969da; --success:#1a7f37; --success-bg:#dafbe1;
+  --danger:#cf222e; --attention:#9a6700; --done:#8250df; --header:#24292f; --btn-bg:#f6f8fa;
+  --green-btn:#1f883d;
+}
+*{box-sizing:border-box}
+html{font-size:14px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,Helvetica,Arial,sans-serif;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+svg{fill:currentColor;vertical-align:text-bottom}
+
+/* top bar */
+.topbar{background:var(--header);color:#fff;display:flex;align-items:center;gap:16px;padding:16px 32px;height:62px}
+.topbar .logo{width:32px;height:32px;border-radius:6px;background:#fff;color:var(--header);display:grid;place-items:center;font-weight:700}
+.topbar .search{margin-left:4px;display:flex;align-items:center;border:1px solid #57606a;border-radius:6px;padding:0 10px;height:30px;color:#c9d1d9;width:272px;font-size:14px}
+.topbar nav a{color:#fff;font-weight:600;margin-left:16px}
+.topbar .sp{flex:1}
+.avatar{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#8250df,#0969da);display:inline-block}
+
+/* repo header */
+.repohead{background:var(--canvas-subtle);border-bottom:1px solid var(--border);padding-top:16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.titleline{display:flex;align-items:center;gap:8px;font-size:20px;flex-wrap:wrap}
+.titleline .name{font-weight:600}
+.badge{border:1px solid var(--border);border-radius:2em;padding:0 7px;font-size:12px;font-weight:500;color:var(--fg-muted);line-height:18px}
+.titleline .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid rgba(31,35,40,.15);border-radius:6px;background:var(--btn-bg);color:var(--fg);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;box-shadow:0 1px 0 rgba(31,35,40,.04)}
+.btn:hover{background:#eaeef2;text-decoration:none}
+.btn .count{background:rgba(175,184,193,.2);border-radius:2em;padding:0 6px;font-size:12px;line-height:18px}
+.btn.primary{background:var(--green-btn);color:#fff;border-color:rgba(31,35,40,.15)}
+.btn.primary:hover{background:#1a7f37}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;padding:0 8px;height:46px;color:var(--fg);font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{text-decoration:none}
+.tab:hover span.l{background:rgba(208,215,222,.32)}
+.tab span.l{padding:4px 8px;border-radius:6px;display:flex;gap:8px;align-items:center}
+.tab.sel{border-bottom-color:#fd8c73;font-weight:600}
+.tab .count{background:rgba(175,184,193,.2);border-radius:2em;padding:0 6px;font-size:12px;line-height:18px;font-weight:500}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;padding-top:24px;padding-bottom:48px}
+.box{border:1px solid var(--border);border-radius:6px;background:var(--bg);margin-bottom:16px}
+.box-h{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--canvas-subtle);border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;font-size:14px}
+.box-h h2{font-size:14px;margin:0;font-weight:600}
+.box-h .sp{flex:1}
+.muted{color:var(--fg-muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px;border:1px solid var(--border);border-radius:6px}
+.stat{padding:12px 16px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:0}
+.stat .k{font-size:12px;color:var(--fg-muted)}
+.stat .v{font-size:24px;font-weight:600;line-height:1.3}
+.stat .d{font-size:12px;color:var(--fg-muted)}
+.up{color:var(--success)} .down{color:var(--danger)}
+
+/* filter bar + list */
+.filters{display:flex;gap:8px;margin-bottom:16px}
+.filters .input{flex:1;display:flex;align-items:center;gap:8px;height:32px;border:1px solid var(--border);border-radius:6px;padding:0 12px;background:var(--canvas-subtle);color:var(--fg-muted);font-size:14px}
+.filters input{flex:1;border:0;background:transparent;font:inherit;color:var(--fg);outline:0}
+.filters .input:focus-within{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fff}
+.btn.lg{height:32px;font-size:14px}
+.row{display:flex;gap:8px;padding:8px 16px;border-top:1px solid var(--border-muted);align-items:flex-start}
+.row:first-of-type{border-top:0}
+.row:hover{background:var(--canvas-subtle)}
+.row .ico{margin-top:3px;flex:none}
+.row .main{flex:1;min-width:0}
+.row .t{font-weight:600;color:var(--fg);font-size:14px}
+.row .t:hover{color:var(--accent);text-decoration:none}
+.row .meta{font-size:12px;color:var(--fg-muted);margin-top:2px}
+.row .right{display:flex;align-items:center;gap:12px;color:var(--fg-muted);font-size:12px;flex:none;margin-top:2px}
+.label{display:inline-block;border-radius:2em;padding:0 7px;font-size:12px;font-weight:500;line-height:18px;border:1px solid transparent;margin-left:4px;vertical-align:1px}
+.l-bug{background:#ffebe9;color:#a40e26;border-color:#ff818266}
+.l-feat{background:#ddf4ff;color:#0550ae;border-color:#54aeff66}
+.l-docs{background:#fbefff;color:#6e40c9;border-color:#d8b9ff66}
+.l-ops{background:#fff8c5;color:#7d4e00;border-color:#d4a72c66}
+.l-ux{background:#dafbe1;color:#116329;border-color:#4ac26b66}
+.open{color:var(--success)} .closed{color:var(--done)}
+.list-tabs{display:flex;gap:16px;font-size:14px}
+.list-tabs a{color:var(--fg-muted)}
+.list-tabs a.sel{color:var(--fg);font-weight:600}
+
+/* progress */
+.milestone{padding:12px 16px;border-top:1px solid var(--border-muted)}
+.milestone:first-of-type{border-top:0}
+.milestone .top{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;border-radius:6px;background:#eaeef2;overflow:hidden;margin:6px 0 4px;display:flex}
+.bar i{display:block;height:100%}
+
+/* graph */
+.chart{padding:16px}
+.chart svg{width:100%;height:auto;display:block}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;padding:16px;overflow:hidden}
+.heat i{width:11px;height:11px;border-radius:2px;background:#ebedf0;outline:1px solid rgba(31,35,40,.06);outline-offset:-1px}
+.heat i.a1{background:#aceebb}.heat i.a2{background:#4ac26b}.heat i.a3{background:#2da44e}.heat i.a4{background:#116329}
+.legend{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-size:12px;color:var(--fg-muted);padding:0 16px 12px}
+.legend i{width:11px;height:11px;border-radius:2px;background:#ebedf0;display:inline-block}
+
+/* sidebar */
+.side h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.side .sec{padding:16px 0;border-bottom:1px solid var(--border-muted)}
+.side .sec:first-child{padding-top:0}
+.side p{margin:0 0 8px}
+.side .li{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--fg-muted);margin-top:8px}
+.side .li b{color:var(--fg);font-weight:600}
+.members{display:flex;flex-wrap:wrap;gap:4px}
+.members span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600;border:1px solid rgba(31,35,40,.15)}
+.topic{display:inline-block;background:#ddf4ff;color:var(--accent);border-radius:2em;padding:0 10px;font-size:12px;font-weight:500;line-height:22px;margin:0 4px 6px 0}
+.act{display:flex;gap:8px;font-size:12px;padding:6px 0;color:var(--fg-muted)}
+.act .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.act b{color:var(--fg);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:85%;background:rgba(175,184,193,.2);padding:.2em .4em;border-radius:6px}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;border:1px solid var(--border);border-bottom-color:#b4bcc4;border-radius:6px;padding:1px 5px;background:var(--canvas-subtle)}
+
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .topbar .search,.topbar nav{display:none}
+  .wrap,.topbar{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">T</div>
+  <div class="search">Type <kbd style="margin:0 6px;background:transparent;color:#c9d1d9;border-color:#57606a">/</kbd> to search</div>
+  <nav><a href="#">プロジェクト</a><a href="#">自分のタスク</a><a href="#">レビュー</a></nav>
+  <div class="sp"></div>
+  <span class="avatar"></span>
+</header>
+
+<div class="repohead">
+  <div class="wrap">
+    <div class="titleline">
+      <svg width="16" height="16" viewBox="0 0 16 16" class="muted"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+      <a href="#">acme-corp</a><span class="muted">/</span><a href="#" class="name">taskboard</a>
+      <span class="badge">Team</span>
+      <span class="sp"></span>
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16ZM3 5a5 5 0 0 1 10 0v2.947c0 .05.015.098.042.139l1.703 2.555A1.519 1.519 0 0 1 13.482 13H2.518a1.516 1.516 0 0 1-1.263-2.36l1.703-2.554A.255.255 0 0 0 3 7.947Z"/></svg>通知</button>
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>お気に入り <span class="count">48</span></button>
+    </div>
+    <p class="muted" style="margin:8px 0 0">チームのタスクとスプリントの進み具合をまとめて確認できます。</p>
+    <div class="tabs">
+      <a class="tab sel" href="#"><span class="l">概要</span></a>
+      <a class="tab" href="#"><span class="l">タスク <span class="count">42</span></span></a>
+      <a class="tab" href="#"><span class="l">ボード</span></a>
+      <a class="tab" href="#"><span class="l">スプリント <span class="count">3</span></span></a>
+      <a class="tab" href="#"><span class="l">レポート</span></a>
+      <a class="tab" href="#"><span class="l">設定</span></a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap layout">
+  <section>
+    <div class="stats">
+      <div class="stat"><div class="k">未完了</div><div class="v">42</div><div class="d"><span class="down">+5</span> 先週比</div></div>
+      <div class="stat"><div class="k">今週完了</div><div class="v">27</div><div class="d"><span class="up">+12</span> 先週比</div></div>
+      <div class="stat"><div class="k">期限超過</div><div class="v">4</div><div class="d"><span class="up">-2</span> 先週比</div></div>
+      <div class="stat"><div class="k">平均リードタイム</div><div class="v">3.4日</div><div class="d"><span class="up">-0.6日</span> 先週比</div></div>
+    </div>
+
+    <div class="filters">
+      <label class="input">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+        <input id="q" placeholder="is:open assignee:@me" aria-label="タスクを検索">
+      </label>
+      <button class="btn lg">ラベル</button>
+      <button class="btn lg primary">新規タスク</button>
+    </div>
+
+    <div class="box">
+      <div class="box-h">
+        <div class="list-tabs">
+          <a href="#" class="sel" data-f="open">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg> 42 件 オープン</a>
+          <a href="#" data-f="closed">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M10.28 6.28 7 9.56 5.72 8.28a.75.75 0 0 0-1.06 1.06l1.81 1.82a.75.75 0 0 0 1.06 0l3.81-3.82a.75.75 0 1 0-1.06-1.06Z" transform="translate(0 0)"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg> 318 件 クローズ</a>
+        </div>
+        <span class="sp"></span>
+        <span class="muted">担当者 ▾</span><span class="muted">ラベル ▾</span><span class="muted">並び替え ▾</span>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>週ごとの完了数</h2><span class="sp"></span><span class="muted">過去 12 週</span></div>
+      <div class="chart">
+        <svg viewBox="0 0 640 140" role="img" aria-label="週ごとの完了タスク数の棒グラフ" id="bars"></svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>過去 1 年の活動</h2><span class="sp"></span><span class="muted">1,284 件のタスク更新</span></div>
+      <div class="heat" id="heat"></div>
+      <div class="legend">少 <i></i><i style="background:#aceebb"></i><i style="background:#4ac26b"></i><i style="background:#2da44e"></i><i style="background:#116329"></i> 多</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="sec">
+      <h3>このボードについて</h3>
+      <p>プロダクトチーム用のタスクボード。スプリント計画とレビュー待ちを一か所で見る。</p>
+      <div style="margin-bottom:8px"><span class="topic">product</span><span class="topic">sprint</span><span class="topic">web</span><span class="topic">q4</span></div>
+      <div class="li"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.75.75 0 1 1 1.06 1.06Z"/></svg><span><b>86%</b> 今スプリントの達成率</span></div>
+      <div class="li"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z"/></svg><span><b>8 日</b> 残り</span></div>
+    </div>
+
+    <div class="sec">
+      <h3>マイルストーン</h3>
+      <div class="box" style="margin:0">
+        <div class="milestone"><div class="top"><a href="#"><b>Sprint 24</b></a><span class="muted">8 日残り</span></div>
+          <div class="bar"><i style="width:68%;background:var(--done)"></i></div><div class="muted" style="font-size:12px">68% 完了 · 17 件 / 25 件</div></div>
+        <div class="milestone"><div class="top"><a href="#"><b>Sprint 25</b></a><span class="muted">22 日後</span></div>
+          <div class="bar"><i style="width:12%;background:var(--done)"></i></div><div class="muted" style="font-size:12px">12% 完了 · 3 件 / 25 件</div></div>
+        <div class="milestone"><div class="top"><a href="#"><b>v2.0 リリース</b></a><span class="muted">期限 1/31</span></div>
+          <div class="bar"><i style="width:41%;background:var(--done)"></i></div><div class="muted" style="font-size:12px">41% 完了 · 33 件 / 80 件</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>ラベル別の内訳</h3>
+      <div class="bar" style="height:8px;margin:4px 0 10px">
+        <i style="width:34%;background:#0969da"></i><i style="width:24%;background:#cf222e"></i><i style="width:18%;background:#8250df"></i><i style="width:14%;background:#bf8700"></i><i style="width:10%;background:#1a7f37"></i>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px">
+        <span><span style="color:#0969da">●</span> <b>機能</b> <span class="muted">34%</span></span>
+        <span><span style="color:#cf222e">●</span> <b>バグ</b> <span class="muted">24%</span></span>
+        <span><span style="color:#8250df">●</span> <b>ドキュメント</b> <span class="muted">18%</span></span>
+        <span><span style="color:#bf8700">●</span> <b>運用</b> <span class="muted">14%</span></span>
+        <span><span style="color:#1a7f37">●</span> <b>UX</b> <span class="muted">10%</span></span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>メンバー <span class="badge">6</span></h3>
+      <div class="members">
+        <span style="background:#0969da">YT</span><span style="background:#8250df">MK</span><span style="background:#1a7f37">SH</span>
+        <span style="background:#bf8700">RN</span><span style="background:#cf222e">AO</span><span style="background:#57606a">KI</span>
+      </div>
+    </div>
+
+    <div class="sec" style="border-bottom:0">
+      <h3>最近の動き</h3>
+      <div class="act"><span class="dot" style="background:var(--done)"></span><div><b>MK</b> が <a href="#">#412</a> をクローズ<br>12 分前</div></div>
+      <div class="act"><span class="dot" style="background:var(--success)"></span><div><b>YT</b> が <a href="#">#431</a> を作成<br>1 時間前</div></div>
+      <div class="act"><span class="dot" style="background:var(--accent)"></span><div><b>SH</b> が <a href="#">#427</a> にコメント<br>3 時間前</div></div>
+      <div class="act"><span class="dot" style="background:var(--attention)"></span><div><b>RN</b> が <a href="#">#409</a> の期限を変更<br>昨日</div></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+const OPEN='<svg class="ico open" width="16" height="16" viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>';
+const DONE='<svg class="ico closed" width="16" height="16" viewBox="0 0 16 16"><path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"/></svg>';
+const LB={bug:['バグ','l-bug'],feat:['機能','l-feat'],docs:['ドキュメント','l-docs'],ops:['運用','l-ops'],ux:['UX','l-ux']};
+const tasks=[
+ {n:431,t:'通知設定画面でメール頻度を変更できるようにする',l:['feat','ux'],by:'YT',w:'1 時間前',c:2,s:'open'},
+ {n:427,t:'CSV エクスポートで日本語の列名が文字化けする',l:['bug'],by:'SH',w:'3 時間前',c:5,s:'open'},
+ {n:424,t:'スプリントレポートの集計処理をバッチ化する',l:['ops'],by:'MK',w:'昨日',c:1,s:'open'},
+ {n:419,t:'API リファレンスに認可スコープの一覧を追記',l:['docs'],by:'RN',w:'昨日',c:0,s:'open'},
+ {n:415,t:'ボードのカードをキーボードだけで移動できない',l:['bug','ux'],by:'AO',w:'2 日前',c:7,s:'open'},
+ {n:409,t:'繰り返しタスクの期限計算がうるう年でずれる',l:['bug'],by:'RN',w:'3 日前',c:4,s:'open'},
+ {n:412,t:'ダークモード用のトークンを整理する',l:['ux'],by:'MK',w:'12 分前',c:3,s:'closed'},
+ {n:405,t:'依存パッケージを更新する (月次)',l:['ops'],by:'KI',w:'2 日前',c:0,s:'closed'},
+ {n:398,t:'オンボーディングガイドの手順を最新化',l:['docs'],by:'SH',w:'4 日前',c:2,s:'closed'}
+];
+const list=document.getElementById('list'), q=document.getElementById('q');
+let filter='open';
+function render(){
+  const k=q.value.trim().toLowerCase();
+  const rows=tasks.filter(x=>x.s===filter && (!k||x.t.toLowerCase().includes(k)||String(x.n).includes(k)));
+  list.innerHTML=rows.length?rows.map(x=>`<div class="row">${x.s==='open'?OPEN:DONE}<div class="main"><a class="t" href="#">${x.t}</a>${x.l.map(l=>`<span class="label ${LB[l][1]}">${LB[l][0]}</span>`).join('')}<div class="meta">#${x.n} ${x.by} が ${x.w} に${x.s==='open'?'更新':'クローズ'}</div></div><div class="right">${x.c?`<span>💬 ${x.c}</span>`:''}</div></div>`).join(''):'<div class="row muted" style="padding:32px 16px;justify-content:center">一致するタスクはありません。</div>';
+}
+document.querySelectorAll('.list-tabs a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();filter=a.dataset.f;document.querySelectorAll('.list-tabs a').forEach(b=>b.classList.toggle('sel',b===a));render();}));
+q.addEventListener('input',render);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
+render();
+
+// bar chart
+const data=[14,18,12,21,17,23,19,16,24,20,22,27];
+const bars=document.getElementById('bars');
+let s='';
+for(let i=0;i<=3;i++){const y=10+i*35;s+=`<line x1="30" x2="640" y1="${y}" y2="${y}" stroke="#d8dee4"/><text x="24" y="${y+4}" font-size="10" text-anchor="end" fill="#656d76">${30-i*10}</text>`;}
+data.forEach((v,i)=>{const h=v/30*105,x=40+i*50;s+=`<rect x="${x}" y="${115-h}" width="34" height="${h}" rx="2" fill="${i===11?'#1a7f37':'#4ac26b'}"><title>${v} 件</title></rect><text x="${x+17}" y="132" font-size="10" text-anchor="middle" fill="#656d76">W${i+1}</text>`;});
+bars.innerHTML=s;
+
+// heat map (deterministic)
+const heat=document.getElementById('heat');let seed=7,h='';
+for(let i=0;i<53*7;i++){seed=(seed*9301+49297)%233280;const r=seed/233280;h+=`<i class="${r<.35?'':r<.6?'a1':r<.8?'a2':r<.93?'a3':'a4'}"></i>`;}
+heat.innerHTML=h;
+</script>
+</body>
+</html>

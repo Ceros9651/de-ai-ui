@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "screen": "docs-3",
+  "files": [
+    "calibration/screens/docs-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/docs-3"
+    ]
+  },
+  "expected": [],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "角丸カード",
+      "title": "コードブロックとタブが小さな角丸(3〜4px)の面で囲まれている",
+      "reason": "コードを本文から区別するための機能的な面で、角丸も控えめ。装飾目的のカードではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            36,
+            38
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            41,
+            42
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            44,
+            44
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            98,
+            102
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            108,
+            118
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "コントラスト",
+      "title": "コードブロックが暗い背景に明るい文字で表示される",
+      "reason": "コードを本文と区別する定番の見せ方で、文字と背景の差も十分に大きい。補助文字の色も読める濃さに調整されている。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            9,
+            11
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            14,
+            14
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            38,
+            39
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            44,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "タイポグラフィ",
+      "title": "h1/h2/h3、本文、表、補助文字でサイズと太さを段階的に使い分けている",
+      "reason": "ドキュメントの階層を示すための意図的な設計で、行間1.75も長文の日本語本文として妥当。",
+      "locations": [
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            17,
+            17
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            20,
+            21
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            31,
+            35
+          ]
+        },
+        {
+          "file": "calibration/screens/docs-3/index.html",
+          "lines": [
+            47,
+            49
+          ]
+        }
+      ]
+    }
+  ]
+}

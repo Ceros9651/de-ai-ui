@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "screen": "dashboard-3",
+  "files": [
+    "calibration/screens/dashboard-3/index.html"
+  ],
+  "serve": {
+    "args": [
+      "calibration/screens/dashboard-3"
+    ]
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "category": "角丸カード",
+      "title": "サマリーも各パネルも、同じ角丸12px＋薄い影の白カードで均一に囲んでいる",
+      "reason": "4枚の統計カードと4つのパネルがすべて同一の radius と shadow の白い箱で、内容の重みに関係なく同じ囲み方で並ぶ。ダッシュボードの量産テンプレートに見える。",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            22,
+            23
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            185,
+            190
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            218,
+            223
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            528,
+            547
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            552,
+            552
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            579,
+            579
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            586,
+            586
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            593,
+            593
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "コントラスト",
+      "title": "優先度ピルの文字色が薄い背景に対して低コントラスト（特に中=橙、低=緑）",
+      "reason": "12px の小さい文字に #d97706 on #fef3c7 や #16a34a on #dcfce7 を使っており、おおよそ3:1前後で読みにくい。ソフト背景＋同系色文字のパターンの既定的な配色。",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            16,
+            19
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            322,
+            332
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            771,
+            771
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "category": "アニメーション",
+      "title": "棒グラフと進捗バーの 0.3s ease の高さ・幅の変化",
+      "reason": "データ更新時に値の変化を伝えるための短い遷移で、装飾的な演出ではなく目的がある。",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            394,
+            394
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            433,
+            433
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "グラデ・影",
+      "title": "期限切れ件数・期限切れ日付を赤で強調している",
+      "reason": "状態の緊急度を示す意味のある色使いで、装飾ではない。",
+      "locations": [
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            341,
+            341
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            540,
+            540
+          ]
+        },
+        {
+          "file": "calibration/screens/dashboard-3/index.html",
+          "lines": [
+            772,
+            772
+          ]
+        }
+      ]
+    }
+  ]
+}
